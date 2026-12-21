@@ -71,6 +71,15 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 .plrow input[type=range]{grid-column:1/-1}
 .selbar{position:absolute;inset-inline:12px;inset-block-start:52px;display:flex;align-items:center;gap:10px;background:#ff7a2f;color:#1a0c02;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.86rem;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
 .selbar[hidden]{display:none}
+.cabbox{background:var(--panel);border:1.5px solid var(--acc);border-radius:14px;padding:10px 12px;margin-block-start:10px}
+.cabbox[hidden]{display:none}
+.cabbox h4{margin:0 0 6px;font-size:.92rem;display:flex;justify-content:space-between;gap:8px}
+.cabbox .rw{display:grid;grid-template-columns:62px 1fr 58px;gap:6px 8px;align-items:center;margin-block:6px;font-size:.84rem}
+.cabbox .rw output{text-align:end;font-weight:700}
+.cabbox .rw[hidden]{display:none}
+.cabbox .chips{margin-block:6px}
+.cabbox .lab{font-size:.8rem;color:var(--mut);margin-block-start:8px}
+.cabbox .acts{display:flex;flex-wrap:wrap;gap:6px;margin-block-start:8px}
 .selbar button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.7);border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer}
 .tg small{display:block;color:var(--mut);font-size:.76rem}
 .tg input:disabled+span,.tg:has(input:disabled){opacity:.55}
@@ -91,6 +100,19 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 <div class="sec"><h3>المقابض</h3><div class="chips" id="handles" role="radiogroup" aria-label="المقابض"></div></div>
 <div class="sec"><h3>الأرضية</h3><div class="chips" id="floors" role="radiogroup" aria-label="الأرضية"></div></div>
 <div class="sec"><h3>لون الحيطة</h3><div class="chips" id="walls" role="radiogroup" aria-label="لون الحيطة"></div></div>
+<div class="sec"><h3>الدواليب <small>اضغط على أي دولاب في المجسم يفتح</small></h3>
+<div class="cap" id="cab-hint">دوس على أي دولاب (سفلي أو علوي) في الصورة فوق: هيفتح ويتحدد، وبعدها تعدّل مقاسه ونوع الباب من هنا.</div>
+<div class="acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-block-start:8px"><button type="button" class="chip" id="cab-openall">افتح كل الدواليب</button><button type="button" class="chip" id="cab-closeall">اقفل الكل</button></div>
+<div class="cabbox" id="cabbox" hidden>
+<h4><span id="cab-title"></span></h4>
+<div class="rw"><label for="cab-w">العرض</label><input type="range" id="cab-w" min="30" max="120" step="1" dir="ltr"><output id="cab-w-o" class="num"></output></div>
+<div class="rw" id="cab-hrow"><label for="cab-h">الارتفاع</label><input type="range" id="cab-h" step="1" dir="ltr"><output id="cab-h-o" class="num"></output></div>
+<div class="rw" id="cab-drow"><label for="cab-d">العمق</label><input type="range" id="cab-d" step="1" dir="ltr"><output id="cab-d-o" class="num"></output></div>
+<div class="cap" id="cab-lock" hidden>الحوض والفرن مقاساتهم ثابتة (العرض بس بيتغير).</div>
+<div id="cab-doorbox"><div class="lab">شكل الباب</div><div class="chips" id="cab-doors" role="radiogroup" aria-label="شكل الباب"></div>
+<div id="cab-hingebox"><div class="lab">مكان المفصلة (الباب بيتفتح من)</div><div class="chips" id="cab-hinges" role="radiogroup" aria-label="مكان المفصلة"></div></div></div>
+<div class="acts"><button type="button" class="chip" id="cab-toggle">فتح / قفل</button><button type="button" class="chip" id="cab-reset">رجّع مقاس الدولاب</button></div>
+</div></div>
 <div class="sec"><h3>مكان الأجهزة <small>كل جهاز تقدر تحرّكه</small></h3>
 <p class="cap" style="margin:0 0 8px">اضغط على الثلاجة أو الحوض أو الفرن في المجسّم علشان تختارها، وبعدين اسحبها لأي مكان. أو اختار من هنا:</p>
 <div class="plrow"><b>الثلاجة</b><select id="pl-fridge-run" aria-label="حيطة الثلاجة"></select><input type="range" id="pl-fridge-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الثلاجة على الحيطة"></div>
@@ -152,8 +174,8 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 <button type="button" data-cam="front" aria-pressed="false">من قدام</button>
 </div>
 <button type="button" class="qbtn" id="q-btn" aria-label="جودة الرسم">الجودة: تلقائي</button>
-<div class="hint">اضغط على الثلاجة أو الحوض لتحريكها • لفّ بالسحب • قرّب بالسكرول</div>
-<div class="selbar" id="selbar" hidden><span>تحريك: <span id="selname"></span> — اسحبها لأي مكان</span><button type="button" id="sel-off">تمام</button></div>
+<div class="hint">دوس على أي دولاب يفتح • الثلاجة والحوض تتحرك بالسحب • لفّ بالسحب • قرّب بالسكرول</div>
+<div class="selbar" id="selbar" hidden><span id="seltxt"></span><button type="button" id="sel-off">تمام</button></div>
 <div class="dims" id="dims"></div>
 <div class="pricebar"><div><small>تقدير مبدئي للمطبخ</small><strong id="price-total">—</strong></div><a class="btn" href="#quote" id="goquote">اطلب عرض سعر</a></div>
 <div class="load" id="load">جاري تحميل المجسّم…</div>
@@ -238,7 +260,7 @@ var WALLS=[{id:'warm',n:'أوف وايت',c:0xeeeae3},{id:'grey',n:'رمادي �
 function ids(a){return a.map(function(x){return x.id})}
 function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return a[0]}
 
-var S={layout:'L',width:3.8,depth:3.6,finish:'anthracite',top:'quartz',handle:'profile',floor:'light',wall:'warm',uppers:true,fridge:true,island:false,night:false,placeAuto:true,place:{}};
+var S={layout:'L',width:3.8,depth:3.6,finish:'anthracite',top:'quartz',handle:'profile',floor:'light',wall:'warm',uppers:true,fridge:true,island:false,night:false,placeAuto:true,place:{},cab:{},cw:{},open:{}};
 var LAST={total:0};
 
 /* ============ الحالة والواجهة ============ */
@@ -478,31 +500,99 @@ function bottles(g,x,y,z){[0,.075].forEach(function(dx,i){M(g,lathe([[0,0],[.03,
 function stool(g,x,z){CYL(g,.2,.2,.014,MCHROME(),x,.007,z,32);CYL(g,.02,.02,.58,MCHROME(),x,.3,z,12);var f=M(g,own(new THREE.TorusGeometry(.14,.009,8,28)),MCHROME(),x,.26,z);f.rotation.x=Math.PI/2;RB(g,.38,.05,.38,.02,MSEAT(),x,.62,z)}
 
 /* --- cabinet run: local x along run, z=0 wall, z=.6 front. appliances are movable (fridgeT/sinkT/hobT = position 0..1) --- */
+var MINN=function(){return std('inn',{color:0xe4dfd4,roughness:.7})};
+var MOVIN=function(){return std('ovin',{color:0x1b1b1d,roughness:.9})};
+var ANIM=[],CELLS={};
+function clampN(v,a,b){return Math.max(a,Math.min(b,v))}
+function cellWidths(key,n,Lr){
+  var cw=[],fx=0,free=0,i;
+  for(i=0;i<n;i++){var v=S.cw[key+':'+i];if(typeof v==='number'){v=clampN(v,.3,1.2);cw.push(v);fx+=v}else{cw.push(null);free++}}
+  var m=0,f=1;
+  if(free>0){m=(Lr-fx)/free;if(m<.3){m=.3;f=fx>0?Math.max(.1,(Lr-.3*free)/fx):1}}else f=Lr/fx;
+  return cw.map(function(v){return v==null?m:v*f});
+}
+function carcass(p,cx,y0,h,w,d,sh,top){
+  var t=.018,m=MINN(),cy=y0+h/2,i;
+  B(p,t,h,d-.02,m,cx-w/2+t/2,cy,(d-.02)/2);B(p,t,h,d-.02,m,cx+w/2-t/2,cy,(d-.02)/2);
+  B(p,w-2*t,h,.012,m,cx,cy,.006,false);B(p,w-2*t,.018,d-.04,m,cx,y0+.009,(d-.04)/2,false);
+  if(top)B(p,w-2*t,.018,d-.04,m,cx,y0+h-.009,(d-.04)/2,false);
+  for(i=1;i<=sh;i++)B(p,w-2*t,.016,d-.08,m,cx,y0+h*i/(sh+1),(d-.08)/2,false);
+}
+function glassLeaf(g,w,h,cx,cy,zc){var f=.026,A=MALU();
+  RB(g,w,f,.022,.003,A,cx,cy+h/2-f/2,zc);RB(g,w,f,.022,.003,A,cx,cy-h/2+f/2,zc);RB(g,f,h-2*f,.022,.003,A,cx-w/2+f/2,cy,zc);RB(g,f,h-2*f,.022,.003,A,cx+w/2-f/2,cy,zc);
+  B(g,w-2*f,h-2*f,.006,MFROST(),cx,cy,zc,false)}
+function addAnim(obj,kind,c,o,key){var a={obj:obj,kind:kind,c:c,o:o,key:key};ANIM.push(a);setAnim(a,S.open[key]?o:c)}
+function setAnim(a,v){if(a.kind==='ry')a.obj.rotation.y=v;else if(a.kind==='rx')a.obj.rotation.x=v;else a.obj.position.z=v}
+function stepAnim(now){
+  if(!ANIM.length)return;var dt=animT?Math.min(.05,(now-animT)/1000):0;animT=now;var k=1-Math.exp(-dt*10);
+  for(var i=0;i<ANIM.length;i++){var a=ANIM[i],t=S.open[a.key]?a.o:a.c,cur=a.kind==='ry'?a.obj.rotation.y:(a.kind==='rx'?a.obj.rotation.x:a.obj.position.z);
+    if(cur===t)continue;var nv=cur+(t-cur)*k;if(Math.abs(t-nv)<.003)nv=t;setAnim(a,nv)}
+}
+var animT=0;
+/* doors of one cabinet; y0..y1 = face span, zc = door plane */
+function mkDoors(p,key,type,hinge,cx,w,y0,y1,zc,zf,upper,fin){
+  var h=y1-y0,cy=(y0+y1)/2,dz=zf-zc,TH=1.75,sg;
+  function leaf(px,lw,hg,glass){
+    var pg=new THREE.Group();pg.position.set(px,cy,zc);p.add(pg);sg=hg==='L'?1:-1;
+    if(glass)glassLeaf(pg,lw,h,sg*lw/2,0,0);else{RB(pg,lw,h,.02,.003,fin,sg*lw/2,0,0);addH(pg,S.handle,sg*lw/2,lw,h/2,-h/2,dz,upper)}
+    addAnim(pg,'ry',0,(hg==='L'?-1:1)*TH,key);
+  }
+  if(type==='double'){var lw=w/2-.002;leaf(cx-w/2,lw,'L');leaf(cx+w/2,lw,'R')}
+  else if(type==='glass')leaf(hinge==='R'?cx+w/2:cx-w/2,w,hinge==='R'?'R':'L',true);
+  else if(type==='up'){
+    var pg=new THREE.Group();pg.position.set(cx,y1,zc);p.add(pg);RB(pg,w,h,.02,.003,fin,0,-h/2,0);addH(pg,S.handle,0,w,0,-h,dz,true);addAnim(pg,'rx',0,-1.9,key)}
+  else leaf(hinge==='R'?cx+w/2:cx-w/2,w,hinge==='R'?'R':'L',false);
+}
+function mkDrawers(p,key,cx,w,y0,h,zc,zf,fin){
+  var pr=[.38,.37,.25],yb=y0,m=MINN();
+  for(var k=0;k<3;k++){
+    var hh=h*pr[k]-.004,dg=new THREE.Group();dg.position.set(cx,yb+hh/2,zc);p.add(dg);
+    RB(dg,w,hh,.02,.003,fin,0,0,0);addH(dg,S.handle,0,w,hh/2,-hh/2,zf-zc,false);
+    var th=Math.max(.06,hh*.6);
+    B(dg,w-.07,.012,.42,m,0,-hh/2+.05,-.22,false);B(dg,.012,th,.42,m,w/2-.04,-hh/2+.05+th/2,-.22,false);B(dg,.012,th,.42,m,-w/2+.04,-hh/2+.05+th/2,-.22,false);B(dg,w-.07,th,.012,m,0,-hh/2+.05+th/2,-.43,false);
+    addAnim(dg,'pz',zc,zc+.4,key);yb+=hh+.004;
+  }
+}
+function newCell(p,key,cx,y,z,w,h,d){
+  var cg=new THREE.Group();cg.userData.cab=key;p.add(cg);
+  var fr=new THREE.Mesh(UB,MINN());fr.scale.set(w,h,d);fr.position.set(cx,y,z);fr.visible=false;fr.raycast=function(){};cg.add(fr);cg.userData.frame=fr;return cg;
+}
 function buildRun(o){
-  var g=new THREE.Group(),dp=.6,H0=.1,BH=.72,TY=H0+BH,fw=.72,hasF=o.fridgeT!=null,Lr=o.L-(hasF?fw:0);
-  var n=Math.max(1,Math.round(Lr/.6)),mw=Lr/n,fin=finishMat(),car=MCAR(),zc=dp+.01,zf=dp+.02;
+  var g=new THREE.Group(),dp=.6,H0=.1,BH=.72,fw=.72,hasF=o.fridgeT!=null,Lr=o.L-(hasF?fw:0);
+  var n=Math.max(1,Math.round(Lr/.6)),fin=finishMat(),car=MCAR(),zc0=dp+.01;
+  var wArr=cellWidths(o.key,n,Lr);
   var fIdx=hasF?Math.max(0,Math.min(n,Math.round(o.fridgeT*n))):-1;
   var si=o.sinkT!=null?Math.max(0,Math.min(n-1,Math.round(o.sinkT*(n-1)))):-1;
   var hi=o.hobT!=null?Math.max(0,Math.min(n-1,Math.round(o.hobT*(n-1)))):-1;
   if(hi>=0&&hi===si)hi=(si+1<n)?si+1:(si-1>=0?si-1:-1);
-  var cells=[],x=0;
-  for(var q=0;q<=n;q++){if(hasF&&q===fIdx){cells.push({k:'f',x:x,w:fw});x+=fw}if(q<n){cells.push({k:'r',i:q,x:x,w:mw});x+=mw}}
-  var segs=[],cur=null;
-  cells.forEach(function(c){if(c.k==='r'){if(!cur){cur={x0:c.x,x1:c.x+c.w};segs.push(cur)}else cur.x1=c.x+c.w}else cur=null});
+  var cells=[],x=0,meta={};
+  for(var q=0;q<=n;q++){if(hasF&&q===fIdx){cells.push({k:'f',x:x,w:fw});x+=fw}if(q<n){
+    var bk=o.key+':'+q+':b',bc=S.cab[bk]||{},isH=q===hi,isS=q===si,dh=BH,dd=dp;
+    if(!isH&&!isS){if(typeof bc.h==='number')dh=clampN(bc.h,.4,2.1);if(typeof bc.d==='number')dd=clampN(bc.d,.35,.7)}
+    meta[q]={isH:isH,isS:isS,dh:dh,dd:dd,std:dh===BH&&dd===dp,tall:dh>.9};
+    cells.push({k:'r',i:q,x:x,w:wArr[q]});x+=wArr[q]}}
   var gF=new THREE.Group(),gS=new THREE.Group(),gH=new THREE.Group();gF.userData.appl='fridge';gS.userData.appl='sink';gH.userData.appl='hob';g.add(gF);g.add(gS);g.add(gH);
-  var bh=(o.uppers?1.45:1.5)-(TY+.04),tt=tileTex();
-  segs.forEach(function(sg){
-    var len=sg.x1-sg.x0,mx=(sg.x0+sg.x1)/2;
-    B(g,len,H0,.02,MPLI(),mx,H0/2,dp-.07);B(g,len,H0,dp-.1,car,mx,H0/2,(dp-.1)/2,false);
-    B(g,len,BH,dp-.02,car,mx,H0+BH/2,(dp-.02)/2);
-    RB(g,len,.04,dp+.025,.005,topMat(len,dp+.025),mx,TY+.02,(dp+.025)/2);
-    AO(g,len,.28,mx,.004,dp-.06+.14,-Math.PI/2,.55);
-    var tm=tt.map.clone(),tb=tt.bump.clone();tm.needsUpdate=tb.needsUpdate=true;tm.repeat.set(len/.6,bh/.6);tb.repeat.copy(tm.repeat);
-    var bmat=new THREE.MeshStandardMaterial({map:tm,bumpMap:tb,bumpScale:.0015,roughness:.12});tmp.push(tm,tb,bmat);
-    B(g,len,bh,.012,bmat,mx,TY+.04+bh/2,.006,false);
+  var tt=tileTex();
+  function topPart(len,mx,dh,dd,tall){
+    var TYc=H0+dh,bh=(o.uppers?1.45:1.5)-(TYc+.04);
+    B(g,len,H0,.02,MPLI(),mx,H0/2,dd-.07);B(g,len,H0,dd-.1,car,mx,H0/2,(dd-.1)/2,false);
+    if(tall){RB(g,len,.02,dd,.003,fin,mx,TYc+.01,dd/2);return}
+    RB(g,len,.04,dd+.025,.005,topMat(len,dd+.025),mx,TYc+.02,(dd+.025)/2);
+    AO(g,len,.28,mx,.004,dd-.06+.14,-Math.PI/2,.55);
+    if(bh>.05){var tm=tt.map.clone(),tb=tt.bump.clone();tm.needsUpdate=tb.needsUpdate=true;tm.repeat.set(len/.6,bh/.6);tb.repeat.copy(tm.repeat);
+      var bmat=new THREE.MeshStandardMaterial({map:tm,bumpMap:tb,bumpScale:.0015,roughness:.12});tmp.push(tm,tb,bmat);
+      B(g,len,bh,.012,bmat,mx,TYc+.04+bh/2,.006,false)}
+  }
+  /* tops: merge neighbouring standard cells, others on their own */
+  var cur=null;
+  cells.forEach(function(c){
+    if(c.k==='r'&&meta[c.i].std){if(!cur)cur={x0:c.x,x1:c.x+c.w};else cur.x1=c.x+c.w}
+    else{if(cur){topPart(cur.x1-cur.x0,(cur.x0+cur.x1)/2,BH,dp,false);cur=null}
+      if(c.k==='r'){var mt=meta[c.i];topPart(c.w,c.x+c.w/2,mt.dh,mt.dd,mt.tall)}}
   });
-  if(o.openEnd!=null){var ex=o.openEnd==='start'?-.01:Lr+(hasF?fw:0)+.01;RB(g,.02,TY,dp+.02,.003,fin,ex,TY/2,(dp+.02)/2);if(o.uppers)RB(g,.02,.7,.35,.003,fin,ex,1.8,.175)}
-  var regX={};
+  if(cur)topPart(cur.x1-cur.x0,(cur.x0+cur.x1)/2,BH,dp,false);
+  if(o.openEnd!=null){var ex=o.openEnd==='start'?-.01:Lr+(hasF?fw:0)+.01;RB(g,.02,H0+BH,dp+.02,.003,fin,ex,(H0+BH)/2,(dp+.02)/2);if(o.uppers)RB(g,.02,.7,.35,.003,fin,ex,1.8,.175)}
+  var regX={},topY={};
   cells.forEach(function(c){
     var cx=c.x+c.w/2;
     if(c.k==='f'){
@@ -512,43 +602,56 @@ function buildRun(o){
       if(o.uppers){B(gF,.7,.3,.55,car,cx,2.05,.275);RB(gF,.7,.018,.57,.003,fin,cx,2.209,.285);RB(gF,.69,.296,.02,.003,fin,cx,2.05,.56);addH(gF,S.handle,cx,.69,2.2,1.9,.57,true)}
       return;
     }
-    var ci=c.i,w=mw-.004,isH=ci===hi,isS=ci===si;regX[ci]=cx;
+    var ci=c.i,mt=meta[ci],isH=mt.isH,isS=mt.isS,mw=c.w,w=mw-.004,dh=mt.dh,dd=mt.dd,TYc=H0+dh,zc=dd+.01,zf=dd+.02;regX[ci]=cx;topY[ci]=mt.tall?-1:TYc+.04;
     var tg=isH?gH:(isS?gS:g);
+    /* ---- base cabinet ---- */
+    var bKey=o.key+':'+ci+':b',bc=S.cab[bKey]||{},bg=newCell(tg,bKey,cx,(H0+TYc)/2,dd/2,mw,dh,dd);
+    var door=isH?'oven':(bc.door||((!isS&&ci%3===1)?'drawers':(mw>=.75?'double':'single')));
+    var hinge=bc.hinge||(ci%2?'R':'L');
+    CELLS[bKey]={key:bKey,col:o.key+':'+ci,part:'b',run:o.key,ci:ci,w:mw,h:H0+dh,d:dd,door:door,hinge:hinge,lock:isH||isS,isH:isH};
     if(isH){
-      var dh=.15;RB(tg,w,dh-.004,.02,.003,fin,cx,TY-.003-dh/2,zc);addH(tg,S.handle,cx,w,TY-.003,TY-dh,zf,false);
-      var oh=BH-dh-.01,oy=H0+.004+oh/2;RB(tg,w,oh,.022,.003,MBGLASS(),cx,oy,zc);
-      var hb=CYL(tg,.009,.009,w*.8,MSTEEL(),cx,oy+oh/2-.05,zf+.03,16);hb.rotation.z=Math.PI/2;
-      B(tg,w*.86,.035,.004,std('ovenpanel',{color:0x16171a,roughness:.3,metalness:.5}),cx,oy+oh/2-.022,zf+.002,false);
-      RB(tg,Math.min(.58,mw-.03),.008,.5,.003,MHOB(),cx,TY+.044,.3);
-    }else if(!isS&&ci%3===1){
-      var hs=[.17,.26,.27],yb=H0+.003;
-      for(var k=2;k>=0;k--){var hh=hs[k]-.004,top=yb+hh;RB(g,w,hh,.02,.003,fin,cx,yb+hh/2,zc);addH(g,S.handle,cx,w,top,yb,zf,false);yb=top+.004}
+      var dh2=.15;carcass(bg,cx,H0,dh,mw-.003,dd,0,false);
+      B(bg,mw*.86,BH-dh2-.05,.5,MOVIN(),cx,H0+.004+(BH-dh2-.01)/2,zc-.3,false);
+      RB(bg,w,dh2-.004,.02,.003,fin,cx,TYc-.003-dh2/2,zc);addH(bg,S.handle,cx,w,TYc-.003,TYc-dh2,zf,false);
+      var oh=BH-dh2-.01,og=new THREE.Group();og.position.set(cx,H0+.004,zc);bg.add(og);
+      RB(og,w,oh,.022,.003,MBGLASS(),0,oh/2,0);
+      var hb=CYL(og,.009,.009,w*.8,MSTEEL(),0,oh-.05,.05,16);hb.rotation.z=Math.PI/2;
+      B(og,w*.86,.035,.004,std('ovenpanel',{color:0x16171a,roughness:.3,metalness:.5}),0,oh-.022,.012,false);
+      addAnim(og,'rx',0,1.45,bKey);
+      RB(gH,Math.min(.58,mw-.03),.008,.5,.003,MHOB(),cx,TYc+.044,.3);
     }else{
-      var yb2=H0+.003,yt2=TY-.003;RB(tg,w,yt2-yb2,.02,.003,fin,cx,(yb2+yt2)/2,zc);addH(tg,S.handle,cx,w,yt2,yb2,zf,false)
+      carcass(bg,cx,H0,dh,mw-.003,dd,door==='drawers'?0:(dh>1.1?3:1),false);
+      if(door==='drawers')mkDrawers(bg,bKey,cx,w,H0+.003,dh-.006,zc,zf,fin);
+      else mkDoors(bg,bKey,door==='double'?'double':'single',hinge,cx,w,H0+.003,TYc-.003,zc,zf,false,fin);
     }
     if(isS){
-      var sw=Math.min(.52,mw-.1);RB(gS,sw,.006,.44,.004,MSTEEL(),cx,TY+.043,.3,false);B(gS,sw-.05,.003,.39,MBASIN(),cx,TY+.0465,.3,false);
-      CYL(gS,.022,.024,.04,MCHROME(),cx,TY+.06,.08,20);
+      var sw=Math.min(.52,mw-.1);RB(gS,sw,.006,.44,.004,MSTEEL(),cx,TYc+.043,.3,false);B(gS,sw-.05,.003,.39,MBASIN(),cx,TYc+.0465,.3,false);
+      CYL(gS,.022,.024,.04,MCHROME(),cx,TYc+.06,.08,20);
       var cv=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.24,0),new THREE.Vector3(0,.32,.04),new THREE.Vector3(0,.32,.13),new THREE.Vector3(0,.26,.18)]);
-      M(gS,own(new THREE.TubeGeometry(cv,40,.011,12,false)),MCHROME(),cx,TY+.08,.08);
-      var lv=RB(gS,.012,.012,.07,.005,MCHROME(),cx+.03,TY+.15,.08);lv.rotation.x=.4;
+      M(gS,own(new THREE.TubeGeometry(cv,40,.011,12,false)),MCHROME(),cx,TYc+.08,.08);
+      var lv=RB(gS,.012,.012,.07,.005,MCHROME(),cx+.03,TYc+.15,.08);lv.rotation.x=.4;
     }
+    /* ---- upper cabinet / hood ---- */
     if(isH){
       var hw=Math.min(.9,mw);RB(gH,hw,.05,.5,.008,MSTEEL(),cx,1.525,.25);B(gH,hw-.06,.004,.44,MBLK(),cx,1.499,.25,false);
       RB(gH,.28,2.7-1.55,.25,.006,MSTEEL(),cx,(1.55+2.7)/2,.125);
-    }else if(o.uppers){
-      B(g,mw-.003,.7,.33,car,cx,1.8,.165);RB(g,mw,.018,.35,.003,fin,cx,2.159,.175);
-      if(n>3&&ci%4===2)glassDoor(g,w,.696,cx,1.8,.34);
-      else{RB(g,w,.696,.02,.003,fin,cx,1.8,.34);addH(g,S.handle,cx,w,2.148,1.452,.35,true)}
+    }else if(o.uppers&&TYc<1.2){
+      var uKey=o.key+':'+ci+':u',uc=S.cab[uKey]||{},uh=typeof uc.h==='number'?clampN(uc.h,.3,1):.7,ud=typeof uc.d==='number'?clampN(uc.d,.2,.45):.33,y0=1.45,y1=y0+uh;
+      var gl=n>3&&ci%4===2,udoor=uc.door||(gl?'glass':(mw>=.75?'double':'single')),uhin=uc.hinge||(ci%2?'R':'L');
+      var ug=newCell(g,uKey,cx,(y0+y1)/2,ud/2,mw,uh,ud);
+      CELLS[uKey]={key:uKey,col:o.key+':'+ci,part:'u',run:o.key,ci:ci,w:mw,h:uh,d:ud,door:udoor,hinge:uhin,lock:false};
+      carcass(ug,cx,y0,uh,mw-.003,ud,uh>.5?(udoor==='glass'?1:1):0,true);
+      RB(ug,mw,.018,ud+.02,.003,fin,cx,y1+.009,(ud+.02)/2);
+      mkDoors(ug,uKey,udoor,uhin,cx,w,y0+.004,y1-.004,ud+.01,ud+.02,true,fin);
       AO(g,mw,.17,cx,1.45-.085,.0135,0,.5);
-      B(g,mw-.04,.008,.015,MLED(),cx,1.448,.3,false);
+      B(g,mw-.04,.008,.015,MLED(),cx,1.448,ud-.03,false);
     }
   });
   if(o.props){
-    var free=[];for(var j=0;j<n;j++)if(j!==hi&&j!==si)free.push(j);
+    var free=[];for(var j=0;j<n;j++)if(j!==hi&&j!==si&&topY[j]>0)free.push(j);
     var ref=hi>=0?hi:(si>=0?si:0);free.sort(function(a,b){return Math.abs(a-ref)-Math.abs(b-ref)});
-    var Y=TY+.04,used={};
-    o.props.forEach(function(pn,k){var idx=pn==='plant'?free[free.length-1]:free[k];if(idx==null||used[idx])return;used[idx]=1;var px=regX[idx];
+    var used={};
+    o.props.forEach(function(pn,k){var idx=pn==='plant'?free[free.length-1]:free[k];if(idx==null||used[idx])return;used[idx]=1;var px=regX[idx],Y=topY[idx];
       if(pn==='kettle'){kettle(g,px-.08,Y,.32);bottles(g,px+.12,Y,.09)}
       else if(pn==='plant')plant(g,px,Y,.18);
       else if(pn==='bowl')bowl(g,px,Y,.3);
@@ -596,7 +699,7 @@ function autoAdjust(fps){
 var root=new THREE.Group();scene.add(root);var tmp=[];
 function clearRoot(){
   while(root.children.length)root.remove(root.children[0]);
-  tmp.forEach(function(t){t.dispose()});tmp=[];GEO.forEach(function(g){g.dispose()});GEO=[];GK={};
+  tmp.forEach(function(t){t.dispose()});tmp=[];ANIM=[];CELLS={};GEO.forEach(function(g){g.dispose()});GEO=[];GK={};
 }
 function wallGroup(x,z,ry){var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;root.add(g);return g}
 function rebuild(){
@@ -681,11 +784,11 @@ function rebuild(){
    ['هوب + فتحة شفاط',P.hood]
   ].filter(function(r){return r[1]>0});
   var tot=rows.reduce(function(a,r){return a+r[1]},0);
-  LAST={total:tot,rows:rows,metrics:m};drawSel();
+  LAST={total:tot,rows:rows,metrics:m};if(CSEL&&!CELLS[CSEL])CSEL=null;drawSel();syncPlaceUI();syncCabUI();
   renderQuote();
 }
 /* --- appliance placement (fridge / sink / hob): panel, AI and drag in 3D --- */
-var RUNS=[],SEL=null,selGroup=null;
+var RUNS=[],SEL=null,CSEL=null,selGroup=null;
 var RUN_NAMES={back:'الحيطة اللي قدامك',left:'الحيطة الشمال',right:'الحيطة اليمين'};
 var APPL_NAMES={fridge:'الثلاجة',sink:'الحوض',hob:'الفرن والهوب'};
 function runsAvail(){return {back:true,left:S.layout!=='straight',right:S.layout==='U'}}
@@ -709,7 +812,9 @@ function syncPlaceUI(){
     sel.value=P[k].run;rg.value=P[k].t;
     var off=k==='fridge'&&!S.fridge;sel.disabled=off;rg.disabled=off;
   });
-  var bar=$('#selbar');bar.hidden=!SEL;if(SEL)$('#selname').textContent=APPL_NAMES[SEL];
+  var bar=$('#selbar');bar.hidden=!(SEL||CSEL);
+  if(SEL)$('#seltxt').textContent='تحريك: '+APPL_NAMES[SEL]+' — اسحبها لأي مكان';
+  else if(CSEL&&CELLS[CSEL])$('#seltxt').textContent=cabName(CELLS[CSEL])+' — دوس عليه تاني يقفل، والتعديل من تحت';
 }
 ['fridge','sink','hob'].forEach(function(k){
   $('#pl-'+k+'-run').addEventListener('change',function(e){commitPlace(k,e.target.value,resolvePlace()[k].t)});
@@ -719,7 +824,7 @@ $('#pl-reset').addEventListener('click',function(){S.placeAuto=true;S.place={};s
 function applGroup(name){var f=null;root.traverse(function(o){if(!f&&o.userData&&o.userData.appl===name&&o.children.length)f=o});return f}
 function drawSel(){
   if(selGroup){scene.remove(selGroup);selGroup.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});selGroup=null}
-  if(!SEL)return;var gr=applGroup(SEL);if(!gr)return;
+  var gr=SEL?applGroup(SEL):(CSEL?cabFrame(CSEL):null);if(!gr)return;
   root.updateMatrixWorld(true);var bb=new THREE.Box3().setFromObject(gr),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());
   var bg=new THREE.BoxGeometry(sz.x+.05,sz.y+.05,sz.z+.05);
   var ln=new THREE.LineSegments(new THREE.EdgesGeometry(bg),new THREE.LineBasicMaterial({color:0xff7a2f,depthTest:false,transparent:true}));
@@ -727,16 +832,49 @@ function drawSel(){
   selGroup=new THREE.Group();selGroup.add(ln);selGroup.add(fl);selGroup.position.copy(c);selGroup.renderOrder=20;ln.renderOrder=21;fl.renderOrder=20;
   ln.raycast=fl.raycast=function(){};scene.add(selGroup);
 }
-function setSel(v){SEL=v;syncPlaceUI();drawSel()}
+function setSel(v){SEL=v;if(v)CSEL=null;syncPlaceUI();syncCabUI();drawSel()}
+function cabFrame(key){var f=null;root.traverse(function(o){if(!f&&o.userData&&o.userData.cab===key&&o.userData.frame)f=o.userData.frame});return f}
+function cabName(c){return (c.part==='u'?'دولاب علوي':'دولاب سفلي')+(c.isH?' (فرن)':'')+' — '+RUN_NAMES[c.run]+' رقم '+(c.ci+1)}
+function setCabSel(key,noScroll){var was=CSEL;CSEL=key;if(key)SEL=null;syncPlaceUI();syncCabUI();drawSel();
+  if(key&&key!==was&&!noScroll){var b=$('#cabbox');try{b.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}}
+function toggleCab(key){S.open[key]=!S.open[key];setCabSel(key)}
+/* --- cabinet editor --- */
+var DOORS_B=[['single','ضلفة واحدة'],['double','ضلفتين'],['drawers','أدراج (٣)']],DOORS_U=[['single','ضلفة واحدة'],['double','ضلفتين'],['up','ضلفة بتفتح لفوق'],['glass','ضلفة زجاج']];
+function cabEdit(fn){if(!CSEL||!CELLS[CSEL])return;fn(CELLS[CSEL]);if(!pending){pending=true;requestAnimationFrame(function(){pending=false;rebuild()})}}
+function cfgOf(c){return S.cab[c.key]||(S.cab[c.key]={})}
+function mkOpts(box,list,cur,onPick){box.innerHTML='';list.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(it[0]===cur));b.textContent=it[1];b.addEventListener('click',function(){onPick(it[0])});box.appendChild(b)})}
+function syncCabUI(){
+  var box=$('#cabbox'),c=CSEL&&CELLS[CSEL];
+  if(!c){box.hidden=true;return}
+  box.hidden=false;$('#cab-title').textContent=cabName(c);
+  var up=c.part==='u',cm=function(v){return Math.round(v*100)};
+  $('#cab-w').value=cm(c.w);$('#cab-w-o').textContent=cm(c.w)+' سم';
+  $('#cab-hrow').hidden=$('#cab-drow').hidden=c.lock;$('#cab-lock').hidden=!c.lock;
+  var hs=$('#cab-h'),ds=$('#cab-d');
+  hs.min=up?30:50;hs.max=up?100:210;hs.value=cm(c.h);$('#cab-h-o').textContent=cm(c.h)+' سم';
+  ds.min=up?20:35;ds.max=up?45:70;ds.value=cm(c.d);$('#cab-d-o').textContent=cm(c.d)+' سم';
+  $('#cab-doorbox').hidden=c.isH;
+  if(!c.isH){mkOpts($('#cab-doors'),up?DOORS_U:DOORS_B,c.door,function(v){cabEdit(function(c){cfgOf(c).door=v;S.open[c.key]=true})});
+    $('#cab-hingebox').hidden=!(c.door==='single'||c.door==='glass');
+    mkOpts($('#cab-hinges'),[['L','شمال'],['R','يمين']],c.hinge,function(v){cabEdit(function(c){cfgOf(c).hinge=v;S.open[c.key]=true})})}
+  $('#cab-toggle').textContent=S.open[c.key]?'اقفل الدولاب':'افتح الدولاب';
+}
+$('#cab-w').addEventListener('input',function(e){cabEdit(function(c){S.cw[c.col]=+e.target.value/100})});
+$('#cab-h').addEventListener('input',function(e){cabEdit(function(c){cfgOf(c).h=c.part==='u'?+e.target.value/100:+e.target.value/100-.1})});
+$('#cab-d').addEventListener('input',function(e){cabEdit(function(c){cfgOf(c).d=+e.target.value/100})});
+$('#cab-toggle').addEventListener('click',function(){if(CSEL){S.open[CSEL]=!S.open[CSEL];syncCabUI()}});
+$('#cab-reset').addEventListener('click',function(){cabEdit(function(c){delete S.cab[c.key];delete S.cw[c.col]})});
+$('#cab-openall').addEventListener('click',function(){Object.keys(CELLS).forEach(function(k){S.open[k]=true});syncCabUI()});
+$('#cab-closeall').addEventListener('click',function(){S.open={};syncCabUI()});
 $('#sel-off').addEventListener('click',function(){setSel(null)});
 var ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),dragging=false,downInfo=null,plane=new THREE.Plane(new THREE.Vector3(0,1,0),-.9);
 function setNdc(e){var r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera)}
-function pickAppl(){
+function pickHit(){
   var hits=ray.intersectObjects(root.children,true);
-  for(var i=0;i<hits.length;i++){var o=hits[i].object;
-    while(o&&o!==root){if(o.userData&&o.userData.appl)return o.userData.appl;o=o.parent}
-    return null}
-  return null;
+  for(var i=0;i<hits.length;i++){var o=hits[i].object,r={a:null,c:null};
+    while(o&&o!==root){if(o.userData){if(!r.c&&o.userData.cab)r.c=o.userData.cab;if(!r.a&&o.userData.appl)r.a=o.userData.appl}o=o.parent}
+    return r}
+  return {a:null,c:null};
 }
 function moveSelTo(pt){
   var best=null;
@@ -749,19 +887,20 @@ function moveSelTo(pt){
 }
 stage.addEventListener('pointerdown',function(e){
   if(e.target!==canvas||e.button>0)return;
-  setNdc(e);downInfo={x:e.clientX,y:e.clientY,t:performance.now(),a:pickAppl(),moved:false};
-  if(SEL&&downInfo.a===SEL){dragging=true;controls.enabled=false;tween=null;e.stopPropagation();try{canvas.setPointerCapture(e.pointerId)}catch(x){}}
+  setNdc(e);downInfo={x:e.clientX,y:e.clientY,t:performance.now(),h:pickHit(),moved:false};
+  if(SEL&&downInfo.h.a===SEL&&!downInfo.h.c){dragging=true;controls.enabled=false;tween=null;e.stopPropagation();try{canvas.setPointerCapture(e.pointerId)}catch(x){}}
 },true);
 stage.addEventListener('pointermove',function(e){
   if(e.target!==canvas)return;
   if(downInfo&&(Math.abs(e.clientX-downInfo.x)>6||Math.abs(e.clientY-downInfo.y)>6))downInfo.moved=true;
   setNdc(e);
   if(dragging){var pt=new THREE.Vector3();if(ray.ray.intersectPlane(plane,pt))moveSelTo(pt);return}
-  if(e.pointerType==='mouse'){var a=pickAppl();canvas.style.cursor=a?(a===SEL?'grab':'pointer'):''}
+  if(e.pointerType==='mouse'){var hh=pickHit();canvas.style.cursor=hh.c?'pointer':(hh.a?(hh.a===SEL?'grab':'pointer'):'')}
 });
 function endPtr(e){
   if(dragging){dragging=false;controls.enabled=true;try{canvas.releasePointerCapture(e.pointerId)}catch(x){}}
-  if(downInfo&&!downInfo.moved&&performance.now()-downInfo.t<600){setSel(downInfo.a&&downInfo.a!==SEL?downInfo.a:null)}
+  if(downInfo&&!downInfo.moved&&performance.now()-downInfo.t<600){var hh=downInfo.h;
+    if(hh.c)toggleCab(hh.c);else{CSEL=null;setSel(hh.a&&hh.a!==SEL?hh.a:null)}}
   downInfo=null;
 }
 stage.addEventListener('pointerup',endPtr,true);stage.addEventListener('pointercancel',function(e){if(dragging){dragging=false;controls.enabled=true}downInfo=null},true);
@@ -821,9 +960,9 @@ function loop(now){
   if(!visible){MEAS.last=0;return}
   if(MEAS.on&&now>MEAS.from){if(MEAS.last){var dt=now-MEAS.last;if(dt<500){MEAS.t+=dt;MEAS.n++}}MEAS.last=now;if(MEAS.t>1600){var fps=MEAS.n/(MEAS.t/1000);MEAS.on=false;autoAdjust(fps)}}
   if(tween){var k=Math.min(1,(now-tween.t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camera.position.lerpVectors(tween.a,tween.b,e);controls.target.lerpVectors(tween.ta,tween.tb,e);if(k>=1)tween=null}
-  controls.update();renderer.render(scene,camera);
+  stepAnim(now);controls.update();renderer.render(scene,camera);
 }
-window.__kitchen={S:S,rebuild:rebuild,update:update,goCam:goCam,renderOnce:function(){resize();controls.update();renderer.render(scene,camera)}};
+window.__kitchen={pick:function(x,y){setNdc({clientX:x,clientY:y});return pickHit()},cells:function(){return CELLS},sel:function(k){setCabSel(k,true)},S:S,rebuild:rebuild,update:update,goCam:goCam,renderOnce:function(){resize();controls.update();renderer.render(scene,camera)}};
 
 normalize();syncUI();applyQuality(QMODE==='auto'?startLevel():QMODE,true);rebuild();goCam('3d',true);if(QMODE==='auto')startMeasure();$('#load').hidden=true;requestAnimationFrame(loop);
 
