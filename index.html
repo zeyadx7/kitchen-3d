@@ -20,6 +20,25 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<div id="login" role="dialog" aria-label="تسجيل الدخول"><form class="card" id="lg-form" autocomplete="on">
+<h2 id="lg-title">تسجيل دخول الورشة</h2><div class="cap" id="lg-sub"></div>
+<input type="password" id="lg-pw" placeholder="كلمة السر" autocomplete="current-password" dir="ltr" aria-label="كلمة السر">
+<input type="password" id="lg-pw2" placeholder="اكتب كلمة السر تاني" autocomplete="new-password" dir="ltr" aria-label="تأكيد كلمة السر" hidden>
+<label class="tg"><span>افضل مسجّل دخول على الجهاز ده</span><input type="checkbox" id="lg-rem" checked></label>
+<div class="err" id="lg-err" role="alert"></div>
+<button class="btn" type="submit" id="lg-go">دخول</button>
+<div class="cap">لو نسيت كلمة السر: امسح بيانات الموقع من إعدادات المتصفح (المشاريع المحفوظة هنا هتتمسح، فخد نسخة احتياطية الأول).</div>
+</form></div>
+<div id="home"><div class="hwrap">
+<div class="hbar"><h2 style="margin:0;flex:1;font-size:1.3rem">مشاريع العملاء</h2><span class="cap" id="home-count"></span><button type="button" class="chip" id="home-logout">تسجيل خروج</button></div>
+<div class="card"><div class="hbar"><input type="text" id="home-name" dir="auto" placeholder="اسم العميل / المشروع الجديد" aria-label="اسم المشروع الجديد" style="flex:1;min-inline-size:160px"><button type="button" class="btn" id="home-new">＋ مشروع جديد</button></div>
+<label class="tg"><span>اخفي المشاريع اللي خلصت</span><input type="checkbox" id="home-hide"></label>
+<div id="home-list"></div><div class="cap" id="home-empty" hidden>لسه مفيش مشاريع. اكتب اسم العميل وأضف.</div>
+<div class="cap" id="home-status" role="status">علّم على المربع لما المطبخ يخلص، ودوس على اسم العميل تدخل على مطبخه.</div>
+<input type="text" id="home-linkbox" readonly hidden dir="ltr" aria-label="لينك العميل"></div>
+<div class="card"><h2 style="font-size:1rem">نسخة احتياطية</h2><div class="cap">المشاريع محفوظة في متصفح الجهاز ده بس. خد نسخة احتياطية من وقت للتاني.</div>
+<textarea id="home-backup" dir="ltr" aria-label="نسخة احتياطية"></textarea><div class="hbar"><button type="button" class="chip" id="home-export">تصدير</button><button type="button" class="chip" id="home-import">استيراد</button></div></div>
+</div></div>
 
 <header class="top">
 <style>
@@ -31,6 +50,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand p{margin:0;color:var(--mut);font-size:.85rem}
 .top .tag{font-size:.85rem;color:var(--mut)}
 </style>
+<button type="button" class="chip adm" id="home-btn">→ كل المشاريع</button>
 <div class="brand"><div class="logo" aria-hidden="true"><i></i></div><div><h1 id="brand-name">ورشة الألومنيوم</h1><p>صمّم مطبخك بالألوميتال وشوفه 3D قبل ما تبدأ الشغل</p></div></div>
 <div class="tag">اسحب المجسّم بصباعك أو الماوس • الأسعار تقديرية</div>
 </header>
@@ -76,6 +96,24 @@ body:not(.client) .cli{display:none!important}
 body.noprice .pricebar small,body.noprice #price-total,body.noprice .bk,body.noprice .note{display:none}
 .rbtn{position:absolute;inset-block-start:52px;inset-inline-end:12px;border:0;background:#ff7a2f;color:#1a0c02;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.18);font-size:.8rem;z-index:3}
 #pane-proj[hidden]{display:none}
+#login,#home{position:fixed;inset:0;z-index:300;background:var(--bg);overflow:auto;display:none;padding:24px clamp(14px,4vw,40px)}
+#home{z-index:200}
+body.locked #login{display:grid;place-items:center}
+body.home:not(.locked) #home{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);inline-size:min(100%,420px);display:grid;gap:12px}
+.card h2{margin:0;font-size:1.2rem}
+.card input[type=text],.card input[type=password],.card textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;inline-size:100%}
+.card textarea{min-block-size:70px;font-size:.78rem}
+.err{color:#b3261e;font-size:.85rem;min-block-size:1.1em}
+.hwrap{max-inline-size:760px;margin-inline:auto;display:grid;gap:14px}
+.hwrap .card{inline-size:100%}
+.hrow{display:flex;gap:8px;align-items:center;padding-block:9px;border-block-end:1px dashed var(--line)}
+.hrow .nm{flex:1;text-align:start;font-weight:700;font-size:1rem;background:none;border:0;cursor:pointer;padding:6px}
+.hrow.done .nm{text-decoration:line-through;color:var(--mut)}
+.hrow.done{opacity:.7}
+.hrow input[type=checkbox]{inline-size:24px;block-size:24px;accent-color:#2e7d32;flex:none}
+.hrow .dn{font-size:.75rem;color:#2e7d32;font-weight:800}
+.hbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #pane-proj input[type=text],#pane-proj textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;inline-size:100%}
 #pane-proj textarea{min-block-size:70px;font-size:.78rem}
 .cabbox{background:var(--panel);border:1.5px solid var(--acc);border-radius:14px;padding:10px 12px;margin-block-start:10px}
@@ -143,6 +181,7 @@ body.noprice .pricebar small,body.noprice #price-total,body.noprice .bk,body.nop
 <ul id="proj-list" style="list-style:none;margin:0;padding:0"></ul>
 <div style="display:grid;gap:8px;margin-block-start:10px"><input type="text" id="proj-name" dir="auto" placeholder="اسم العميل / المشروع" aria-label="اسم المشروع">
 <label class="tg"><span>اظهر السعر التقديري للعميل<small>السعر ممكن يكون تجريبي، سيبه مقفول لحد ما تظبط الأسعار</small></span><input type="checkbox" id="proj-price"></label>
+<label class="tg"><span>المطبخ ده خلص</span><input type="checkbox" id="proj-done"></label>
 <div class="chips"><button type="button" class="chip" id="proj-new">＋ مشروع جديد</button><button type="button" class="chip" id="proj-dup">كرّر المشروع</button><button type="button" class="chip" id="proj-link">انسخ لينك العميل</button></div>
 <input type="text" id="proj-linkbox" readonly hidden dir="ltr" aria-label="لينك العميل"><a id="proj-preview" class="chip" href="#" target="_blank" rel="noopener" hidden style="justify-self:start;text-decoration:none;color:inherit">افتح اللينك كأنك العميل</a>
 <div class="cap" id="proj-status" role="status">أي تعديل في التصميم بيتحفظ تلقائي في المشروع المفتوح (اللي مظلل).</div></div></div>
@@ -1034,25 +1073,66 @@ function renderProj(){
     var l=document.createElement('button');l.type='button';l.className='chip';l.textContent='لينك';l.addEventListener('click',function(){copyLink(p)});
     var x=document.createElement('button');x.type='button';x.className='chip';x.textContent='حذف';x.addEventListener('click',function(){delProj(p.id)});
     li.appendChild(b);li.appendChild(l);li.appendChild(x);ul.appendChild(li)});
-  var cur=getP(ACTIVE);$('#proj-name').value=cur?cur.name:'';$('#proj-price').checked=!!(cur&&cur.price);
+  var cur=getP(ACTIVE);$('#proj-name').value=cur?cur.name:'';$('#proj-price').checked=!!(cur&&cur.price);$('#proj-done').checked=!!(cur&&cur.done);
   $('#proj-empty').hidden=a.length>0;
 }
-function openProj(id){clearTimeout(saveT);var p=getP(id);if(!p)return;setActive(id);applyState(p.state);renderProj();syncUI();rebuild();$('#proj-status').textContent='فتحت: '+p.name}
+function openProj(id){clearTimeout(saveT);var p=getP(id);if(!p)return;setActive(id);applyState(p.state);document.body.classList.remove('home');try{window.history.replaceState(null,'','#p='+id)}catch(e){}renderProj();syncUI();rebuild();$('#proj-status').textContent='فتحت: '+p.name}
+function route(){var m=/^#p=(\w+)/.exec(location.hash);if(m&&getP(m[1]))openProj(m[1]);else goHome(true)}
+function goHome(noSave){clearTimeout(saveT);if(!noSave)saveActive();setActive(null);document.body.classList.add('home');try{window.history.replaceState(null,'',baseUrl())}catch(e){}renderHome()}
+function renderHome(){
+  var a=loadP(),hide=$('#home-hide').checked,ul=$('#home-list');ul.innerHTML='';var done=a.filter(function(p){return p.done}).length;
+  $('#home-count').textContent='خلصت '+done+' من '+a.length;$('#home-empty').hidden=a.length>0;
+  var vis=a.filter(function(p){return !(hide&&p.done)}).sort(function(x,y){return (x.done?1:0)-(y.done?1:0)||(y.updated||0)-(x.updated||0)});
+  vis.forEach(function(p){
+    var r=document.createElement('div');r.className='hrow'+(p.done?' done':'');
+    var c=document.createElement('input');c.type='checkbox';c.checked=!!p.done;c.setAttribute('aria-label','خلص: '+p.name);c.title='علّم لما المطبخ يخلص';
+    c.addEventListener('change',function(){var b=loadP();b.forEach(function(x){if(x.id===p.id)x.done=c.checked});saveP(b);renderHome()});
+    var n=document.createElement('button');n.type='button';n.className='nm';n.textContent=p.name;n.addEventListener('click',function(){openProj(p.id)});
+    r.appendChild(c);r.appendChild(n);
+    if(p.done){var d=document.createElement('span');d.className='dn';d.textContent='خلص ✓';r.appendChild(d)}
+    var l=document.createElement('button');l.type='button';l.className='chip';l.textContent='لينك';l.addEventListener('click',function(){copyLink(p)});
+    var x=document.createElement('button');x.type='button';x.className='chip';x.textContent='حذف';x.addEventListener('click',function(){delProj(p.id)});
+    r.appendChild(l);r.appendChild(x);ul.appendChild(r)});
+}
+/* login (محلي على الجهاز) */
+var AUTHK='kitchen_auth_v1',PWK='kitchen_pw_v1';
+function sha(t){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode('alum|'+t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}catch(e){return Promise.resolve('h'+hash32('alum|'+t))}}
+function stored(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)||''}catch(e){return ''}}
+function isAuthed(){var pw=stored(PWK);return !!pw&&stored(AUTHK)===pw}
+function setupLogin(){
+  var has=!!stored(PWK);$('#lg-title').textContent=has?'تسجيل دخول الورشة':'اعمل كلمة سر للورشة';
+  $('#lg-sub').textContent=has?'':'أول مرة: اختار كلمة سر (4 حروف أو أكتر). هتدخل بيها وتفضل مسجّل على الجهاز ده.';
+  $('#lg-pw2').hidden=has;$('#lg-go').textContent=has?'دخول':'حفظ ودخول';$('#lg-err').textContent='';
+}
+$('#lg-form').addEventListener('submit',function(e){
+  e.preventDefault();var has=!!stored(PWK),pw=$('#lg-pw').value,err=$('#lg-err');err.textContent='';
+  if(!has){if(pw.length<4){err.textContent='كلمة السر لازم 4 حروف على الأقل';return}if(pw!==$('#lg-pw2').value){err.textContent='الكلمتين مش زي بعض';return}}
+  sha(pw).then(function(h){
+    if(has&&h!==stored(PWK)){err.textContent='كلمة السر غلط';return}
+    try{if(!has)localStorage.setItem(PWK,h);($('#lg-rem').checked?localStorage:sessionStorage).setItem(AUTHK,h)}catch(x){}
+    $('#lg-pw').value=$('#lg-pw2').value='';document.body.classList.remove('locked');route()});
+});
+$('#home-logout').addEventListener('click',function(){try{localStorage.removeItem(AUTHK);sessionStorage.removeItem(AUTHK)}catch(e){}setActive(null);document.body.classList.add('locked','home');setupLogin()});
+$('#home-btn').addEventListener('click',function(){goHome()});
+$('#home-hide').addEventListener('change',renderHome);
+$('#home-new').addEventListener('click',function(){var v=$('#home-name').value.trim();var n=addProj(v,JSON.parse(JSON.stringify(DEF)));$('#home-name').value='';openProj(n.id)});
+$('#home-name').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#home-new').click()}});
+$('#proj-done').addEventListener('change',function(e){var a=loadP();a.forEach(function(x){if(x.id===ACTIVE)x.done=e.target.checked});saveP(a)});
 function addProj(name,state){var a=loadP(),p={id:newId(),name:name||('عميل '+(a.length+1)),price:false,state:state,updated:Date.now()};a.push(p);saveP(a);return p}
 function delProj(id){var p=getP(id);if(!p||!confirm('تمسح مشروع "'+p.name+'"؟ ده مش بيرجع.'))return;
   var a=loadP().filter(function(x){return x.id!==id});saveP(a);
-  if(ACTIVE===id){if(a.length)openProj(a[0].id);else{var n=addProj('',JSON.parse(JSON.stringify(DEF)));openProj(n.id)}}else renderProj()}
+  if(ACTIVE===id)goHome(true);else if(ACTIVE)renderProj();else renderHome()}
 function copyLink(p){
-  var url=linkFor(p.name,p.price,p.id===ACTIVE?snap():p.state);var bx=$('#proj-linkbox');bx.value=url;bx.hidden=false;$('#proj-preview').href=url;$('#proj-preview').hidden=false;
-  function done(ok){$('#proj-status').textContent=ok?'اتنسخ لينك "'+p.name+'" ✓ ابعته للعميل':'انسخ اللينك من الخانة تحت';if(!ok){bx.focus();bx.select()}}
+  var url=linkFor(p.name,p.price,p.id===ACTIVE?snap():p.state);var inHome=!ACTIVE;var bx=$(inHome?'#home-linkbox':'#proj-linkbox');bx.value=url;bx.hidden=false;$('#proj-preview').href=url;$('#proj-preview').hidden=false;
+  function done(ok){$(inHome?'#home-status':'#proj-status').textContent=ok?'اتنسخ لينك "'+p.name+'" ✓ ابعته للعميل':'انسخ اللينك من الخانة تحت';if(!ok){bx.focus();bx.select()}}
   try{navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
 }
 function bootMode(){
   var m=/^#v=1&d=([\w-]+)/.exec(location.hash);
   if(!m){
-    var a=loadP();if(!a.length){var n=addProj('مشروع 1',snap());a=[n]}
-    var id=null;try{id=localStorage.getItem(AKEY)}catch(e){}
-    var p=getP(id)||a[0];setActive(p.id);applyState(p.state);return;
+    document.body.classList.add('home');
+    if(isAuthed())route();else{document.body.classList.add('locked');setupLogin()}
+    return;
   }
   MODE='client';document.body.classList.add('client');
   var ok=false;
@@ -1071,13 +1151,16 @@ $('#proj-link').addEventListener('click',function(){var cur=getP(ACTIVE);if(cur)
 $('#proj-name').addEventListener('input',function(e){var a=loadP();a.forEach(function(x){if(x.id===ACTIVE)x.name=e.target.value.trim()||'بدون اسم'});saveP(a);
   var bs=$('#proj-list').children;for(var i=0;i<a.length;i++)if(a[i].id===ACTIVE&&bs[i])bs[i].firstChild.textContent=a[i].name});
 $('#proj-price').addEventListener('change',function(e){var a=loadP();a.forEach(function(x){if(x.id===ACTIVE)x.price=e.target.checked});saveP(a)});
-$('#proj-export').addEventListener('click',function(){var t=JSON.stringify(loadP());$('#proj-backup').value=t;try{navigator.clipboard.writeText(t)}catch(e){}$('#proj-status').textContent='النسخة الاحتياطية اتكتبت في الخانة (واتنسخت لو المتصفح سمح)'});
-$('#proj-import').addEventListener('click',function(){
-  try{var arr=JSON.parse($('#proj-backup').value);if(!Array.isArray(arr))throw 0;var a=loadP(),cnt=0;
-    arr.forEach(function(p){if(p&&typeof p==='object'){a.push({id:newId(),name:String(p.name||'مشروع').slice(0,60),price:!!p.price,state:snap2(clean(p.state)),updated:Date.now()});cnt++}});
-    saveP(a);renderProj();$('#proj-status').textContent='اتضاف '+cnt+' مشروع'}catch(e){$('#proj-status').textContent='النص مش نسخة احتياطية سليمة'}});
+function bindBackup(pfx,statusId){
+  $('#'+pfx+'-export').addEventListener('click',function(){var t=JSON.stringify(loadP());$('#'+pfx+'-backup').value=t;try{navigator.clipboard.writeText(t)}catch(e){}$(statusId).textContent='النسخة الاحتياطية اتكتبت في الخانة (واتنسخت لو المتصفح سمح)'});
+  $('#'+pfx+'-import').addEventListener('click',function(){
+    try{var arr=JSON.parse($('#'+pfx+'-backup').value);if(!Array.isArray(arr))throw 0;var a=loadP(),cnt=0;
+      arr.forEach(function(p){if(p&&typeof p==='object'){a.push({id:newId(),name:String(p.name||'مشروع').slice(0,60),price:!!p.price,done:!!p.done,state:snap2(clean(p.state)),updated:Date.now()});cnt++}});
+      saveP(a);if(ACTIVE)renderProj();else renderHome();$(statusId).textContent='اتضاف '+cnt+' مشروع'}catch(e){$(statusId).textContent='النص مش نسخة احتياطية سليمة'}});
+}
+bindBackup('proj','#proj-status');bindBackup('home','#home-status');
 function snap2(c){var o=JSON.parse(JSON.stringify(DEF));Object.assign(o,c);return o}
-bootMode();if(MODE==='admin')renderProj();
+bootMode();if(MODE==='admin'&&ACTIVE)renderProj();
 
 normalize();syncUI();applyQuality(QMODE==='auto'?startLevel():QMODE,true);rebuild();goCam('3d',true);if(QMODE==='auto')startMeasure();$('#load').hidden=true;requestAnimationFrame(loop);
 
