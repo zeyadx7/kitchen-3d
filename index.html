@@ -71,6 +71,13 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 .plrow input[type=range]{grid-column:1/-1}
 .selbar{position:absolute;inset-inline:12px;inset-block-start:52px;display:flex;align-items:center;gap:10px;background:#ff7a2f;color:#1a0c02;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.86rem;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
 .selbar[hidden]{display:none}
+body.client .adm{display:none!important}
+body:not(.client) .cli{display:none!important}
+body.noprice .pricebar small,body.noprice #price-total,body.noprice .bk,body.noprice .note{display:none}
+.rbtn{position:absolute;inset-block-start:52px;inset-inline-end:12px;border:0;background:#ff7a2f;color:#1a0c02;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.18);font-size:.8rem;z-index:3}
+#pane-proj[hidden]{display:none}
+#pane-proj input[type=text],#pane-proj textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;inline-size:100%}
+#pane-proj textarea{min-block-size:70px;font-size:.78rem}
 .cabbox{background:var(--panel);border:1.5px solid var(--acc);border-radius:14px;padding:10px 12px;margin-block-start:10px}
 .cabbox[hidden]{display:none}
 .cabbox h4{margin:0 0 6px;font-size:.92rem;display:flex;justify-content:space-between;gap:8px}
@@ -87,20 +94,22 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 <aside class="panel" aria-label="لوحة التخصيص">
 <div class="tabs" role="tablist">
 <button role="tab" id="tab-cfg" aria-selected="true" aria-controls="pane-cfg" data-tab="cfg">التخصيص</button>
-<button role="tab" id="tab-ai" aria-selected="false" aria-controls="pane-ai" data-tab="ai">المساعد الذكي</button>
+<button role="tab" id="tab-ai" class="adm" aria-selected="false" aria-controls="pane-ai" data-tab="ai">المساعد الذكي</button>
+<button role="tab" id="tab-proj" class="adm" aria-selected="false" aria-controls="pane-proj" data-tab="proj">المشاريع</button>
 </div>
 <div class="tabpane" id="pane-cfg" role="tabpanel" aria-labelledby="tab-cfg">
-<div class="sec"><h3>شكل المطبخ</h3><div class="seg" id="layouts" role="radiogroup" aria-label="شكل المطبخ"></div></div>
-<div class="sec"><h3>أبعاد الغرفة <small>بالمتر</small></h3>
+<div class="sec cli"><h3>تصميم مطبخك <small id="cli-name"></small></h3><div class="cap">دي معاينة التصميم اللي الورشة جهّزته. تقدر تجرّب ألوان تانية (الدواليب والسطح والأرضية والحيطة)، ودوس على أي دولاب يفتح. لو عايز ترجع لتصميم الورشة دوس على الزرار.</div><div class="chips" style="margin-block-start:8px"><button type="button" class="chip" id="cli-reset">↺ رجّع تصميم الورشة</button></div><div class="cap" id="cli-msg"></div></div>
+<div class="sec adm"><h3>شكل المطبخ</h3><div class="seg" id="layouts" role="radiogroup" aria-label="شكل المطبخ"></div></div>
+<div class="sec adm"><h3>أبعاد الغرفة <small>بالمتر</small></h3>
 <div class="rng"><label for="width">العرض</label><input type="range" id="width" min="2.4" max="6.5" step="0.1"><output id="width-o" class="num"></output></div>
 <div class="rng"><label for="depth">العمق</label><input type="range" id="depth" min="2.4" max="5.5" step="0.1"><output id="depth-o" class="num"></output></div>
 </div>
 <div class="sec"><h3>لون الدواليب <small>ألوميتال</small></h3><div class="sw" id="finishes" role="radiogroup" aria-label="لون الدواليب"></div><div class="cap" id="finish-name"></div></div>
 <div class="sec"><h3>سطح الشغل (التوب)</h3><div class="sw" id="tops" role="radiogroup" aria-label="سطح الشغل"></div><div class="cap" id="top-name"></div></div>
-<div class="sec"><h3>المقابض</h3><div class="chips" id="handles" role="radiogroup" aria-label="المقابض"></div></div>
+<div class="sec adm"><h3>المقابض</h3><div class="chips" id="handles" role="radiogroup" aria-label="المقابض"></div></div>
 <div class="sec"><h3>الأرضية</h3><div class="chips" id="floors" role="radiogroup" aria-label="الأرضية"></div></div>
 <div class="sec"><h3>لون الحيطة</h3><div class="chips" id="walls" role="radiogroup" aria-label="لون الحيطة"></div></div>
-<div class="sec"><h3>الدواليب <small>اضغط على أي دولاب في المجسم يفتح</small></h3>
+<div class="sec adm"><h3>الدواليب <small>اضغط على أي دولاب في المجسم يفتح</small></h3>
 <div class="cap" id="cab-hint">دوس على أي دولاب (سفلي أو علوي) في الصورة فوق: هيفتح ويتحدد، وبعدها تعدّل مقاسه ونوع الباب من هنا.</div>
 <div class="acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-block-start:8px"><button type="button" class="chip" id="cab-openall">افتح كل الدواليب</button><button type="button" class="chip" id="cab-closeall">اقفل الكل</button></div>
 <div class="cabbox" id="cabbox" hidden>
@@ -113,14 +122,14 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 <div id="cab-hingebox"><div class="lab">مكان المفصلة (الباب بيتفتح من)</div><div class="chips" id="cab-hinges" role="radiogroup" aria-label="مكان المفصلة"></div></div></div>
 <div class="acts"><button type="button" class="chip" id="cab-toggle">فتح / قفل</button><button type="button" class="chip" id="cab-reset">رجّع مقاس الدولاب</button></div>
 </div></div>
-<div class="sec"><h3>مكان الأجهزة <small>كل جهاز تقدر تحرّكه</small></h3>
+<div class="sec adm"><h3>مكان الأجهزة <small>كل جهاز تقدر تحرّكه</small></h3>
 <p class="cap" style="margin:0 0 8px">اضغط على الثلاجة أو الحوض أو الفرن في المجسّم علشان تختارها، وبعدين اسحبها لأي مكان. أو اختار من هنا:</p>
 <div class="plrow"><b>الثلاجة</b><select id="pl-fridge-run" aria-label="حيطة الثلاجة"></select><input type="range" id="pl-fridge-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الثلاجة على الحيطة"></div>
 <div class="plrow"><b>الحوض</b><select id="pl-sink-run" aria-label="حيطة الحوض"></select><input type="range" id="pl-sink-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الحوض على الحيطة"></div>
 <div class="plrow"><b>الفرن والهوب</b><select id="pl-hob-run" aria-label="حيطة الفرن"></select><input type="range" id="pl-hob-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الفرن على الحيطة"></div>
 <button type="button" class="chip" id="pl-reset" style="margin-block-start:6px">رجّع الترتيب الافتراضي</button>
 </div>
-<div class="sec"><h3>إضافات</h3>
+<div class="sec adm"><h3>إضافات</h3>
 <label class="tg"><span>وحدات علوية (علوي)</span><input type="checkbox" id="chk-uppers"></label>
 <label class="tg"><span>ثلاجة</span><input type="checkbox" id="chk-fridge"></label>
 <label class="tg"><span>جزيرة في النص<small id="island-hint"></small></span><input type="checkbox" id="chk-island"></label>
@@ -128,6 +137,18 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 </div>
 </div>
 
+<div class="tabpane adm" id="pane-proj" role="tabpanel" aria-labelledby="tab-proj" hidden>
+<div class="sec"><h3>مشاريع العملاء <small>بتتحفظ على الجهاز ده</small></h3>
+<div class="cap" id="proj-empty" hidden>لسه مفيش مشاريع.</div>
+<ul id="proj-list" style="list-style:none;margin:0;padding:0"></ul>
+<div style="display:grid;gap:8px;margin-block-start:10px"><input type="text" id="proj-name" dir="auto" placeholder="اسم العميل / المشروع" aria-label="اسم المشروع">
+<label class="tg"><span>اظهر السعر التقديري للعميل<small>السعر ممكن يكون تجريبي، سيبه مقفول لحد ما تظبط الأسعار</small></span><input type="checkbox" id="proj-price"></label>
+<div class="chips"><button type="button" class="chip" id="proj-new">＋ مشروع جديد</button><button type="button" class="chip" id="proj-dup">كرّر المشروع</button><button type="button" class="chip" id="proj-link">انسخ لينك العميل</button></div>
+<input type="text" id="proj-linkbox" readonly hidden dir="ltr" aria-label="لينك العميل"><a id="proj-preview" class="chip" href="#" target="_blank" rel="noopener" hidden style="justify-self:start;text-decoration:none;color:inherit">افتح اللينك كأنك العميل</a>
+<div class="cap" id="proj-status" role="status">أي تعديل في التصميم بيتحفظ تلقائي في المشروع المفتوح (اللي مظلل).</div></div></div>
+<div class="sec"><h3>نسخة احتياطية</h3><div class="cap">المشاريع محفوظة في متصفح الجهاز ده بس. خد نسخة احتياطية من وقت للتاني.</div>
+<textarea id="proj-backup" dir="ltr" aria-label="نسخة احتياطية"></textarea><div class="chips" style="margin-block-start:6px"><button type="button" class="chip" id="proj-export">تصدير</button><button type="button" class="chip" id="proj-import">استيراد</button></div></div>
+</div>
 <div class="tabpane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
 <style>
 #pane-ai[hidden]{display:none}
@@ -173,6 +194,7 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 <button type="button" data-cam="top" aria-pressed="false">من فوق</button>
 <button type="button" data-cam="front" aria-pressed="false">من قدام</button>
 </div>
+<button type="button" class="rbtn cli" id="cli-reset2">↺ رجّع تصميم الورشة</button>
 <button type="button" class="qbtn" id="q-btn" aria-label="جودة الرسم">الجودة: تلقائي</button>
 <div class="hint">دوس على أي دولاب يفتح • الثلاجة والحوض تتحرك بالسحب • لفّ بالسحب • قرّب بالسكرول</div>
 <div class="selbar" id="selbar" hidden><span id="seltxt"></span><button type="button" id="sel-off">تمام</button></div>
@@ -325,7 +347,7 @@ $('#depth').addEventListener('input',function(e){S.depth=+e.target.value;update(
 });
 document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});
-  $('#pane-cfg').hidden=b.dataset.tab!=='cfg';$('#pane-ai').hidden=b.dataset.tab!=='ai';
+  $('#pane-cfg').hidden=b.dataset.tab!=='cfg';$('#pane-ai').hidden=b.dataset.tab!=='ai';$('#pane-proj').hidden=b.dataset.tab!=='proj';
 })});
 
 /* ============ مشهد three.js ============ */
@@ -784,7 +806,7 @@ function rebuild(){
    ['هوب + فتحة شفاط',P.hood]
   ].filter(function(r){return r[1]>0});
   var tot=rows.reduce(function(a,r){return a+r[1]},0);
-  LAST={total:tot,rows:rows,metrics:m};if(CSEL&&!CELLS[CSEL])CSEL=null;drawSel();syncPlaceUI();syncCabUI();
+  LAST={total:tot,rows:rows,metrics:m};if(CSEL&&!CELLS[CSEL])CSEL=null;drawSel();syncPlaceUI();syncCabUI();afterBuild();
   renderQuote();
 }
 /* --- appliance placement (fridge / sink / hob): panel, AI and drag in 3D --- */
@@ -900,7 +922,8 @@ stage.addEventListener('pointermove',function(e){
 function endPtr(e){
   if(dragging){dragging=false;controls.enabled=true;try{canvas.releasePointerCapture(e.pointerId)}catch(x){}}
   if(downInfo&&!downInfo.moved&&performance.now()-downInfo.t<600){var hh=downInfo.h;
-    if(hh.c)toggleCab(hh.c);else{CSEL=null;setSel(hh.a&&hh.a!==SEL?hh.a:null)}}
+    if(MODE==='client'){if(hh.c)S.open[hh.c]=!S.open[hh.c]}
+    else if(hh.c)toggleCab(hh.c);else{CSEL=null;setSel(hh.a&&hh.a!==SEL?hh.a:null)}}
   downInfo=null;
 }
 stage.addEventListener('pointerup',endPtr,true);stage.addEventListener('pointercancel',function(e){if(dragging){dragging=false;controls.enabled=true}downInfo=null},true);
@@ -963,6 +986,98 @@ function loop(now){
   stepAnim(now);controls.update();renderer.render(scene,camera);
 }
 window.__kitchen={pick:function(x,y){setNdc({clientX:x,clientY:y});return pickHit()},cells:function(){return CELLS},sel:function(k){setCabSel(k,true)},S:S,rebuild:rebuild,update:update,goCam:goCam,renderOnce:function(){resize();controls.update();renderer.render(scene,camera)}};
+
+/* ===== مشاريع العملاء + وضع العميل ===== */
+var MODE='admin',PNAME='',CKEY='',CLIENT0=null,PKEY='kitchen_projects_v1',AKEY='kitchen_active_v1',ACTIVE=null,saveT=0;
+var SAVE_KEYS=['layout','width','depth','finish','top','handle','floor','wall','uppers','fridge','island','night','placeAuto','place','cab','cw'];
+var DEF=snap();
+function snap(){var o={};SAVE_KEYS.forEach(function(k){o[k]=JSON.parse(JSON.stringify(S[k]))});return o}
+function b64e(str){var b=new TextEncoder().encode(str),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var s=atob(t),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new TextDecoder().decode(a)}
+function hash32(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function num(v,a,b){v=+v;return isFinite(v)?clampN(v,a,b):null}
+function clean(inp){
+  var o={};inp=inp&&typeof inp==='object'?inp:{};
+  [['layout',LAYOUTS],['finish',FINISHES],['top',TOPS],['handle',HANDLES],['floor',FLOORS],['wall',WALLS]].forEach(function(p){if(ids(p[1]).indexOf(inp[p[0]])>=0)o[p[0]]=inp[p[0]]});
+  var w=num(inp.width,2.4,6.5),d=num(inp.depth,2.4,5.5);if(w!=null)o.width=Math.round(w*10)/10;if(d!=null)o.depth=Math.round(d*10)/10;
+  ['uppers','fridge','island','night','placeAuto'].forEach(function(k){if(typeof inp[k]==='boolean')o[k]=inp[k]});
+  if(inp.place&&typeof inp.place==='object'){o.place={};['fridge','sink','hob'].forEach(function(k){var p=inp.place[k];if(p&&['back','left','right'].indexOf(p.run)>=0&&num(p.t,0,1)!=null)o.place[k]={run:p.run,t:num(p.t,0,1)}})}
+  o.cab={};if(inp.cab&&typeof inp.cab==='object')Object.keys(inp.cab).forEach(function(k){
+    if(!/^(back|left|right):\d{1,2}:[bu]$/.test(k))return;var c=inp.cab[k]||{},r={};
+    if(num(c.h,.3,2.1)!=null)r.h=num(c.h,.3,2.1);if(num(c.d,.2,.7)!=null)r.d=num(c.d,.2,.7);
+    if(['single','double','drawers','up','glass'].indexOf(c.door)>=0)r.door=c.door;if(c.hinge==='L'||c.hinge==='R')r.hinge=c.hinge;o.cab[k]=r});
+  o.cw={};if(inp.cw&&typeof inp.cw==='object')Object.keys(inp.cw).forEach(function(k){if(/^(back|left|right):\d{1,2}$/.test(k)&&num(inp.cw[k],.3,1.2)!=null)o.cw[k]=num(inp.cw[k],.3,1.2)});
+  return o;
+}
+function applyState(st){var c=clean(st);Object.assign(S,JSON.parse(JSON.stringify(DEF)),c);if(!S.place)S.place={};S.open={};CSEL=null;SEL=null}
+function baseUrl(){return location.href.split('#')[0]}
+function linkFor(name,price,st){return baseUrl()+'#v=1&d='+b64e(JSON.stringify({n:name,p:price?1:0,s:st}))}
+function loadP(){try{var a=JSON.parse(localStorage.getItem(PKEY));return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveP(a){try{localStorage.setItem(PKEY,JSON.stringify(a))}catch(e){}}
+function getP(id){var a=loadP();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function afterBuild(){
+  if(MODE==='admin'){clearTimeout(saveT);saveT=setTimeout(saveActive,400)}
+  else if(CKEY){try{localStorage.setItem(CKEY,JSON.stringify({finish:S.finish,top:S.top,floor:S.floor,wall:S.wall}))}catch(e){}}
+}
+function saveActive(){
+  if(!ACTIVE)return;var a=loadP(),p=null;a.forEach(function(x){if(x.id===ACTIVE)p=x});if(!p)return;
+  p.state=snap();p.updated=Date.now();saveP(a);$('#proj-status').textContent='اتحفظ تلقائي ✓';
+}
+function setActive(id){ACTIVE=id;try{localStorage.setItem(AKEY,id||'')}catch(e){}}
+function renderProj(){
+  var a=loadP(),ul=$('#proj-list');ul.innerHTML='';
+  a.forEach(function(p){
+    var li=document.createElement('li');li.style.cssText='display:flex;gap:6px;align-items:center;padding-block:7px;border-block-end:1px dashed var(--line)';
+    var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-checked',String(p.id===ACTIVE));b.textContent=p.name;b.style.flex='1';b.style.textAlign='start';
+    b.addEventListener('click',function(){openProj(p.id)});
+    var l=document.createElement('button');l.type='button';l.className='chip';l.textContent='لينك';l.addEventListener('click',function(){copyLink(p)});
+    var x=document.createElement('button');x.type='button';x.className='chip';x.textContent='حذف';x.addEventListener('click',function(){delProj(p.id)});
+    li.appendChild(b);li.appendChild(l);li.appendChild(x);ul.appendChild(li)});
+  var cur=getP(ACTIVE);$('#proj-name').value=cur?cur.name:'';$('#proj-price').checked=!!(cur&&cur.price);
+  $('#proj-empty').hidden=a.length>0;
+}
+function openProj(id){clearTimeout(saveT);var p=getP(id);if(!p)return;setActive(id);applyState(p.state);renderProj();syncUI();rebuild();$('#proj-status').textContent='فتحت: '+p.name}
+function addProj(name,state){var a=loadP(),p={id:newId(),name:name||('عميل '+(a.length+1)),price:false,state:state,updated:Date.now()};a.push(p);saveP(a);return p}
+function delProj(id){var p=getP(id);if(!p||!confirm('تمسح مشروع "'+p.name+'"؟ ده مش بيرجع.'))return;
+  var a=loadP().filter(function(x){return x.id!==id});saveP(a);
+  if(ACTIVE===id){if(a.length)openProj(a[0].id);else{var n=addProj('',JSON.parse(JSON.stringify(DEF)));openProj(n.id)}}else renderProj()}
+function copyLink(p){
+  var url=linkFor(p.name,p.price,p.id===ACTIVE?snap():p.state);var bx=$('#proj-linkbox');bx.value=url;bx.hidden=false;$('#proj-preview').href=url;$('#proj-preview').hidden=false;
+  function done(ok){$('#proj-status').textContent=ok?'اتنسخ لينك "'+p.name+'" ✓ ابعته للعميل':'انسخ اللينك من الخانة تحت';if(!ok){bx.focus();bx.select()}}
+  try{navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+}
+function bootMode(){
+  var m=/^#v=1&d=([\w-]+)/.exec(location.hash);
+  if(!m){
+    var a=loadP();if(!a.length){var n=addProj('مشروع 1',snap());a=[n]}
+    var id=null;try{id=localStorage.getItem(AKEY)}catch(e){}
+    var p=getP(id)||a[0];setActive(p.id);applyState(p.state);return;
+  }
+  MODE='client';document.body.classList.add('client');
+  var ok=false;
+  try{var d=JSON.parse(b64d(m[1]));applyState(d.s);PNAME=String(d.n||'').slice(0,60);if(!d.p)document.body.classList.add('noprice');ok=true}catch(e){}
+  if(!ok){$('#cli-msg').textContent='اللينك مش سليم. اطلب من الورشة لينك جديد.';document.body.classList.add('noprice');return}
+  CLIENT0={finish:S.finish,top:S.top,floor:S.floor,wall:S.wall};CKEY='kc_'+hash32(m[1]);
+  try{var sv=JSON.parse(localStorage.getItem(CKEY));if(sv){var c=clean(sv);['finish','top','floor','wall'].forEach(function(k){if(c[k])S[k]=c[k]})}}catch(e){}
+  $('#cli-name').textContent=PNAME;if(PNAME)document.title='تصميم مطبخك — '+PNAME;
+  document.querySelector('.hint').textContent='دوس على أي دولاب يفتح • لفّ بالسحب • قرّب بالسكرول';
+}
+function clientReset(){if(!CLIENT0)return;Object.assign(S,CLIENT0);try{localStorage.removeItem(CKEY)}catch(e){}update()}
+$('#cli-reset').addEventListener('click',clientReset);$('#cli-reset2').addEventListener('click',clientReset);
+$('#proj-new').addEventListener('click',function(){var n=addProj($('#proj-name').value.trim()&&!getP(ACTIVE)?$('#proj-name').value.trim():'',JSON.parse(JSON.stringify(DEF)));openProj(n.id)});
+$('#proj-dup').addEventListener('click',function(){var cur=getP(ACTIVE);var n=addProj((cur?cur.name:'عميل')+' (نسخة)',snap());n.price=!!(cur&&cur.price);var a=loadP();a.forEach(function(x){if(x.id===n.id)x.price=n.price});saveP(a);openProj(n.id)});
+$('#proj-link').addEventListener('click',function(){var cur=getP(ACTIVE);if(cur)copyLink(cur)});
+$('#proj-name').addEventListener('input',function(e){var a=loadP();a.forEach(function(x){if(x.id===ACTIVE)x.name=e.target.value.trim()||'بدون اسم'});saveP(a);
+  var bs=$('#proj-list').children;for(var i=0;i<a.length;i++)if(a[i].id===ACTIVE&&bs[i])bs[i].firstChild.textContent=a[i].name});
+$('#proj-price').addEventListener('change',function(e){var a=loadP();a.forEach(function(x){if(x.id===ACTIVE)x.price=e.target.checked});saveP(a)});
+$('#proj-export').addEventListener('click',function(){var t=JSON.stringify(loadP());$('#proj-backup').value=t;try{navigator.clipboard.writeText(t)}catch(e){}$('#proj-status').textContent='النسخة الاحتياطية اتكتبت في الخانة (واتنسخت لو المتصفح سمح)'});
+$('#proj-import').addEventListener('click',function(){
+  try{var arr=JSON.parse($('#proj-backup').value);if(!Array.isArray(arr))throw 0;var a=loadP(),cnt=0;
+    arr.forEach(function(p){if(p&&typeof p==='object'){a.push({id:newId(),name:String(p.name||'مشروع').slice(0,60),price:!!p.price,state:snap2(clean(p.state)),updated:Date.now()});cnt++}});
+    saveP(a);renderProj();$('#proj-status').textContent='اتضاف '+cnt+' مشروع'}catch(e){$('#proj-status').textContent='النص مش نسخة احتياطية سليمة'}});
+function snap2(c){var o=JSON.parse(JSON.stringify(DEF));Object.assign(o,c);return o}
+bootMode();if(MODE==='admin')renderProj();
 
 normalize();syncUI();applyQuality(QMODE==='auto'?startLevel():QMODE,true);rebuild();goCam('3d',true);if(QMODE==='auto')startMeasure();$('#load').hidden=true;requestAnimationFrame(loop);
 
