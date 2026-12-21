@@ -288,6 +288,7 @@ var $=function(s){return document.querySelector(s)};
 
 /* ============ إعدادات الورشة — عدّلها هنا ============ */
 var CONFIG={
+  shareBase:'https://zeyadx7.github.io/kitchen-3d/',
   brand:'ورشة الألومنيوم',          // اسم الورشة
   whatsapp:'',                       // رقم واتساب بالصيغة الدولية بدون + مثال: 201001234567
   prices:{                           // أسعار تجريبية بالجنيه — غيّرها بأسعارك الحقيقية
@@ -1050,7 +1051,7 @@ function clean(inp){
 }
 function applyState(st){var c=clean(st);Object.assign(S,JSON.parse(JSON.stringify(DEF)),c);if(!S.place)S.place={};S.open={};CSEL=null;SEL=null}
 function baseUrl(){return location.href.split('#')[0]}
-function linkFor(name,price,st){return baseUrl()+'#v=1&d='+b64e(JSON.stringify({n:name,p:price?1:0,s:st}))}
+function linkFor(name,price,st){return (CONFIG.shareBase||baseUrl())+'#v=1&d='+b64e(JSON.stringify({n:name,p:price?1:0,s:st}))}
 function loadP(){try{var a=JSON.parse(localStorage.getItem(PKEY));return Array.isArray(a)?a:[]}catch(e){return[]}}
 function saveP(a){try{localStorage.setItem(PKEY,JSON.stringify(a))}catch(e){}}
 function getP(id){var a=loadP();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
