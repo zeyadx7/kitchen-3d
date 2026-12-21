@@ -866,7 +866,7 @@ $('#cab-toggle').addEventListener('click',function(){if(CSEL){S.open[CSEL]=!S.op
 $('#cab-reset').addEventListener('click',function(){cabEdit(function(c){delete S.cab[c.key];delete S.cw[c.col]})});
 $('#cab-openall').addEventListener('click',function(){Object.keys(CELLS).forEach(function(k){S.open[k]=true});syncCabUI()});
 $('#cab-closeall').addEventListener('click',function(){S.open={};syncCabUI()});
-$('#sel-off').addEventListener('click',function(){setSel(null)});
+$('#sel-off').addEventListener('click',function(){CSEL=null;setSel(null)});
 var ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),dragging=false,downInfo=null,plane=new THREE.Plane(new THREE.Vector3(0,1,0),-.9);
 function setNdc(e){var r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera)}
 function pickHit(){
