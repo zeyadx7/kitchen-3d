@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصمم مطابخ الألوميتال 3D</title>
+<meta name="claude:search" content="Interactive 3D aluminium kitchen configurator in Arabic (RTL). The visitor changes kitchen layout, room size, cabinet finish, countertop, handles, floor and walls, orbits the live 3D model, sees an estimated price, and chats with an AI assistant that can also modify the design. Similar to an IKEA kitchen planner or a custom cabinet maker quote tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ed;--panel:#fbfaf8;--ink:#1d2024;--mut:#6b6f76;--line:#dcd8d0;--acc:#b4532a;--acc-ink:#fff;--chip:#ece9e3;--shadow:0 6px 24px rgba(30,25,15,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--panel:#1d2024;--ink:#ecebe8;--mut:#9aa0a8;--line:#33373d;--acc:#e0804f;--acc-ink:#1a1008;--chip:#2a2e33;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px clamp(14px,3vw,32px);border-block-end:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{inline-size:40px;block-size:40px;border-radius:10px;background:linear-gradient(135deg,#d7dbe0,#8f969f);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.logo i{display:block;inline-size:20px;block-size:20px;border:3px solid #2b2f35;border-radius:3px;box-shadow:inset 0 -6px 0 -3px #2b2f35}
+.brand h1{margin:0;font-size:1.1rem;font-weight:800;line-height:1.2}
+.brand p{margin:0;color:var(--mut);font-size:.85rem}
+.top .tag{font-size:.85rem;color:var(--mut)}
+</style>
+<div class="brand"><div class="logo" aria-hidden="true"><i></i></div><div><h1 id="brand-name">ورشة الألومنيوم</h1><p>صمّم مطبخك بالألوميتال وشوفه 3D قبل ما تبدأ الشغل</p></div></div>
+<div class="tag">اسحب المجسّم بصباعك أو الماوس • الأسعار تقديرية</div>
+</header>
+
+<main class="app" id="app">
+<style>
+.app{display:grid;grid-template-columns:390px minmax(0,1fr);gap:16px;padding:16px clamp(14px,3vw,32px);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;block-size:clamp(560px,80vh,760px)}
+.tabs{display:flex;gap:4px;padding:8px;border-block-end:1px solid var(--line);background:var(--chip)}
+.tabs button{flex:1;border:0;background:transparent;padding:9px 10px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tabpane{flex:1;min-block-size:0;overflow:auto;padding:14px 16px 20px}
+.tabpane[hidden]{display:none}
+.sec{padding-block:12px;border-block-end:1px dashed var(--line)}
+.sec:last-child{border-block-end:0}
+.sec h3{margin:0 0 8px;font-size:.95rem;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sec h3 small{font-weight:600;color:var(--mut);font-size:.78rem}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 6px;cursor:pointer;display:grid;gap:4px;justify-items:center;font-weight:700;font-size:.85rem}
+.seg button[aria-checked="true"]{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.seg svg{inline-size:44px;block-size:34px}
+.seg svg path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:square;stroke-linejoin:miter}
+.rng{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-block:6px}
+.rng label{font-size:.88rem;min-inline-size:78px}
+.rng output{font-weight:800;min-inline-size:52px;text-align:end}
+input[type=range]{inline-size:100%;accent-color:var(--acc)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.swb{inline-size:34px;block-size:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;position:relative}
+.swb[aria-checked="true"]{outline:3px solid var(--acc);outline-offset:2px}
+.cap{margin-block-start:6px;font-size:.82rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.84rem;font-weight:600}
+.chip[aria-checked="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px}
+.tg input{inline-size:20px;block-size:20px;accent-color:var(--acc)}
+.plrow{display:grid;grid-template-columns:78px 1fr;gap:4px 8px;align-items:center;margin-block:8px;font-size:.84rem}
+.plrow select{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:5px 8px}
+.plrow input[type=range]{grid-column:1/-1}
+.selbar{position:absolute;inset-inline:12px;inset-block-start:52px;display:flex;align-items:center;gap:10px;background:#ff7a2f;color:#1a0c02;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.86rem;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
+.selbar[hidden]{display:none}
+.selbar button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.7);border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer}
+.tg small{display:block;color:var(--mut);font-size:.76rem}
+.tg input:disabled+span,.tg:has(input:disabled){opacity:.55}
+</style>
+<aside class="panel" aria-label="لوحة التخصيص">
+<div class="tabs" role="tablist">
+<button role="tab" id="tab-cfg" aria-selected="true" aria-controls="pane-cfg" data-tab="cfg">التخصيص</button>
+<button role="tab" id="tab-ai" aria-selected="false" aria-controls="pane-ai" data-tab="ai">المساعد الذكي</button>
+</div>
+<div class="tabpane" id="pane-cfg" role="tabpanel" aria-labelledby="tab-cfg">
+<div class="sec"><h3>شكل المطبخ</h3><div class="seg" id="layouts" role="radiogroup" aria-label="شكل المطبخ"></div></div>
+<div class="sec"><h3>أبعاد الغرفة <small>بالمتر</small></h3>
+<div class="rng"><label for="width">العرض</label><input type="range" id="width" min="2.4" max="6.5" step="0.1"><output id="width-o" class="num"></output></div>
+<div class="rng"><label for="depth">العمق</label><input type="range" id="depth" min="2.4" max="5.5" step="0.1"><output id="depth-o" class="num"></output></div>
+</div>
+<div class="sec"><h3>لون الدواليب <small>ألوميتال</small></h3><div class="sw" id="finishes" role="radiogroup" aria-label="لون الدواليب"></div><div class="cap" id="finish-name"></div></div>
+<div class="sec"><h3>سطح الشغل (التوب)</h3><div class="sw" id="tops" role="radiogroup" aria-label="سطح الشغل"></div><div class="cap" id="top-name"></div></div>
+<div class="sec"><h3>المقابض</h3><div class="chips" id="handles" role="radiogroup" aria-label="المقابض"></div></div>
+<div class="sec"><h3>الأرضية</h3><div class="chips" id="floors" role="radiogroup" aria-label="الأرضية"></div></div>
+<div class="sec"><h3>لون الحيطة</h3><div class="chips" id="walls" role="radiogroup" aria-label="لون الحيطة"></div></div>
+<div class="sec"><h3>مكان الأجهزة <small>كل جهاز تقدر تحرّكه</small></h3>
+<p class="cap" style="margin:0 0 8px">اضغط على الثلاجة أو الحوض أو الفرن في المجسّم علشان تختارها، وبعدين اسحبها لأي مكان. أو اختار من هنا:</p>
+<div class="plrow"><b>الثلاجة</b><select id="pl-fridge-run" aria-label="حيطة الثلاجة"></select><input type="range" id="pl-fridge-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الثلاجة على الحيطة"></div>
+<div class="plrow"><b>الحوض</b><select id="pl-sink-run" aria-label="حيطة الحوض"></select><input type="range" id="pl-sink-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الحوض على الحيطة"></div>
+<div class="plrow"><b>الفرن والهوب</b><select id="pl-hob-run" aria-label="حيطة الفرن"></select><input type="range" id="pl-hob-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الفرن على الحيطة"></div>
+<button type="button" class="chip" id="pl-reset" style="margin-block-start:6px">رجّع الترتيب الافتراضي</button>
+</div>
+<div class="sec"><h3>إضافات</h3>
+<label class="tg"><span>وحدات علوية (علوي)</span><input type="checkbox" id="chk-uppers"></label>
+<label class="tg"><span>ثلاجة</span><input type="checkbox" id="chk-fridge"></label>
+<label class="tg"><span>جزيرة في النص<small id="island-hint"></small></span><input type="checkbox" id="chk-island"></label>
+<label class="tg"><span>إضاءة ليلية</span><input type="checkbox" id="chk-night"></label>
+</div>
+</div>
+
+<div class="tabpane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+<style>
+#pane-ai[hidden]{display:none}
+#pane-ai{display:flex;flex-direction:column;gap:10px;padding-block-end:12px}
+.msgs{flex:1;min-block-size:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-block:4px}
+.bub{max-inline-size:92%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
+.bub.u{align-self:flex-start;background:var(--acc);color:var(--acc-ink);border-end-start-radius:4px}
+.bub.a{align-self:flex-end;background:var(--chip);border-end-end-radius:4px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.sugg button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
+.cf{display:flex;gap:8px}
+.cf input{flex:1;min-inline-size:0;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 12px}
+.btn{border:0;background:var(--acc);color:var(--acc-ink);border-radius:12px;padding:9px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn[hidden]{display:none}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+</style>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="sugg" id="sugg"></div>
+<form class="cf" id="chat-form" autocomplete="off"><input id="chat-input" type="text" dir="auto" placeholder="اسأل أو قوله عايز تغيّر إيه…" aria-label="رسالة للمساعد"><button class="btn" type="submit" id="chat-send">إرسال</button></form>
+</div>
+</aside>
+
+<section class="stage" id="stage" aria-label="المعاينة ثلاثية الأبعاد">
+<style>
+.stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);block-size:clamp(560px,80vh,760px);background:#e9e7e2;touch-action:none}
+.stage canvas{display:block;inline-size:100%;block-size:100%}
+.cams{position:absolute;inset-block-start:12px;inset-inline-start:12px;display:flex;gap:6px}
+.cams button{border:0;background:rgba(255,255,255,.92);color:#1d2024;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.18);font-size:.85rem}
+.cams button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.qbtn{position:absolute;inset-block-start:12px;inset-inline-end:12px;border:0;background:rgba(255,255,255,.92);color:#1d2024;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.18);font-size:.8rem}
+.hint{position:absolute;inset-block-end:84px;inset-inline-end:12px;background:rgba(0,0,0,.45);color:#fff;border-radius:10px;padding:5px 10px;font-size:.78rem;pointer-events:none}
+.dims{position:absolute;inset-inline-start:12px;inset-block-end:84px;background:rgba(255,255,255,.92);color:#1d2024;border-radius:10px;padding:5px 10px;font-size:.82rem;font-weight:700}
+.pricebar{position:absolute;inset-inline:12px;inset-block-end:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+.pricebar small{display:block;color:var(--mut);font-size:.76rem;line-height:1.2}
+.pricebar strong{font-size:1.25rem;font-weight:800}
+.load[hidden]{display:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#444;font-weight:700;background:#e9e7e2}
+</style>
+<canvas id="c" aria-label="مجسّم ثلاثي الأبعاد للمطبخ"></canvas>
+<div class="cams" role="group" aria-label="زاوية الرؤية">
+<button type="button" data-cam="3d" aria-pressed="true">3D</button>
+<button type="button" data-cam="top" aria-pressed="false">من فوق</button>
+<button type="button" data-cam="front" aria-pressed="false">من قدام</button>
+</div>
+<button type="button" class="qbtn" id="q-btn" aria-label="جودة الرسم">الجودة: تلقائي</button>
+<div class="hint">اضغط على الثلاجة أو الحوض لتحريكها • لفّ بالسحب • قرّب بالسكرول</div>
+<div class="selbar" id="selbar" hidden><span>تحريك: <span id="selname"></span> — اسحبها لأي مكان</span><button type="button" id="sel-off">تمام</button></div>
+<div class="dims" id="dims"></div>
+<div class="pricebar"><div><small>تقدير مبدئي للمطبخ</small><strong id="price-total">—</strong></div><a class="btn" href="#quote" id="goquote">اطلب عرض سعر</a></div>
+<div class="load" id="load">جاري تحميل المجسّم…</div>
+</section>
+</main>
+
+<section class="quote" id="quote">
+<style>
+.quote{margin:8px clamp(14px,3vw,32px) 40px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px clamp(16px,3vw,28px);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.quote h2{margin:0 0 10px;font-size:1.15rem;font-weight:800}
+.quote dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem}
+.quote dt{color:var(--mut)}
+.quote dd{margin:0;font-weight:700}
+.bk{list-style:none;margin:14px 0 0;padding:0;border-block-start:1px solid var(--line)}
+.bk li{display:flex;justify-content:space-between;gap:10px;padding-block:7px;border-block-end:1px dashed var(--line);font-size:.9rem}
+.bk li.t{font-weight:800;font-size:1.02rem;border-block-end:0}
+.note{color:var(--mut);font-size:.8rem;margin-block-start:10px}
+.fm{display:grid;gap:10px}
+.fm label{display:grid;gap:4px;font-size:.88rem;font-weight:700}
+.fm input,.fm textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;inline-size:100%}
+.fm textarea{min-block-size:170px;resize:vertical;font-size:.88rem}
+.fm .row{display:flex;gap:8px;flex-wrap:wrap}
+#copy-state{font-size:.85rem;color:var(--mut);align-self:center}
+</style>
+<div>
+<h2>ملخص التصميم</h2>
+<dl id="summary"></dl>
+<ul class="bk" id="breakdown"></ul>
+<p class="note">الأرقام تقديرية ومبنية على أسعار تجريبية، والسعر النهائي بيتحدد بعد المعاينة والقياس الفعلي في المكان.</p>
+</div>
+<form class="fm" id="quote-form" autocomplete="off">
+<h2>ابعت التصميم للورشة</h2>
+<label for="cust-name">الاسم<input id="cust-name" type="text" dir="auto"></label>
+<label for="cust-phone">رقم الموبايل<input id="cust-phone" type="text" inputmode="tel" dir="ltr" style="text-align:start"></label>
+<label for="quote-msg">نص الطلب<textarea id="quote-msg" dir="auto" readonly></textarea></label>
+<div class="row"><button class="btn" type="button" id="copy-btn">انسخ الطلب</button><a class="btn alt" id="wa-btn" href="#" hidden target="_blank" rel="noopener">ابعته واتساب</a><span id="copy-state" role="status"></span></div>
+</form>
+</section>
+<style>@media (max-width:900px){.app{grid-template-columns:1fr}.app{padding-block-start:8px}.stage{order:-1;position:sticky;inset-block-start:0;z-index:20;align-self:start;block-size:min(42vh,380px)}.pricebar{padding:6px 10px;inset-block-end:8px}.pricebar strong{font-size:1.05rem}.pricebar small{display:none}.pricebar .btn{padding:7px 12px;font-size:.85rem}.dims{inset-block-end:62px;font-size:.75rem}.cams button{padding:4px 9px;font-size:.78rem}.panel{block-size:auto;max-block-size:none}.tabpane{max-block-size:none;overflow:visible}#pane-ai .msgs{max-block-size:46vh;min-block-size:200px}.quote{grid-template-columns:1fr}.hint{display:none}}</style>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+
+/* ============ إعدادات الورشة — عدّلها هنا ============ */
+var CONFIG={
+  brand:'ورشة الألومنيوم',          // اسم الورشة
+  whatsapp:'',                       // رقم واتساب بالصيغة الدولية بدون + مثال: 201001234567
+  prices:{                           // أسعار تجريبية بالجنيه — غيّرها بأسعارك الحقيقية
+    baseM:5500,                      // المتر الطولي للوحدات السفلية
+    upperM:3800,                     // المتر الطولي للوحدات العلوية
+    finishMult:{white:1,anthracite:1.05,champagne:1.1,navy:1.1,olive:1.1,walnut:1.2,oak:1.2,alu:1.15},
+    topM:{marble:4200,granite:3000,quartz:3400,wood:2400},   // المتر الطولي للتوب
+    handleM:{profile:350,bar:250,black:280,knob:150},        // إضافة المقابض لكل متر سفلي
+    sink:4000,                       // حوض + خلاط
+    hood:5500                        // شفاط + فتحة الهوب
+  }
+};
+$('#brand-name').textContent=CONFIG.brand;
+
+/* ============ البيانات ============ */
+var LAYOUTS=[{id:'straight',n:'مستقيم'},{id:'L',n:'حرف L'},{id:'U',n:'حرف U'}];
+var FINISHES=[
+ {id:'white',n:'أبيض مات',color:0xeeede9,css:'#f1f0ec',metal:0,rough:.45,cc:.15},
+ {id:'anthracite',n:'رمادي أنثراسيت',color:0x3a3e44,css:'#3a3e44',metal:.1,rough:.4,cc:.35},
+ {id:'champagne',n:'شامبين',color:0xcbb895,css:'#c8b595',metal:.9,rough:.75,brushed:1},
+ {id:'navy',n:'كحلي',color:0x1f3a5f,css:'#1f3a5f',metal:.05,rough:.35,cc:.5},
+ {id:'olive',n:'أخضر زيتي',color:0x5d6b4b,css:'#5d6b4b',metal:.05,rough:.45,cc:.25},
+ {id:'walnut',n:'خشب جوز',css:'linear-gradient(90deg,#5a3a24,#7a5233,#5a3a24)',metal:0,rough:.5,cc:.15,wood:['#6b4529','rgba(30,16,6,','rgba(160,110,70,']},
+ {id:'oak',n:'بلوط فاتح',css:'linear-gradient(90deg,#c9a46e,#dcbb86,#c9a46e)',metal:0,rough:.5,cc:.1,wood:['#d0ac78','rgba(110,76,40,','rgba(245,222,180,']},
+ {id:'alu',n:'ألومنيوم طبيعي',color:0xc4c9cf,css:'linear-gradient(135deg,#d9dde2,#9aa1aa,#d9dde2)',metal:1,rough:.75,brushed:1}
+];
+var TOPS=[{id:'marble',n:'رخام أبيض',css:'linear-gradient(135deg,#f3f2ef,#d7d5d1,#f3f2ef)'},{id:'granite',n:'جرانيت أسود',css:'#1c1d20'},{id:'quartz',n:'كوارتز رمادي',css:'#9a9da2'},{id:'wood',n:'خشب بوتشر',css:'linear-gradient(90deg,#a87b4a,#c19661,#a87b4a)'}];
+var HANDLES=[{id:'profile',n:'بروفايل ألومنيوم (بدون مقبض ظاهر)'},{id:'bar',n:'بار ألومنيوم'},{id:'black',n:'بار أسود'},{id:'knob',n:'زر'}];
+var FLOORS=[{id:'light',n:'بورسلين فاتح'},{id:'dark',n:'بورسلين غامق'},{id:'wood',n:'باركيه خشب'}];
+var WALLS=[{id:'warm',n:'أوف وايت',c:0xeeeae3},{id:'grey',n:'رمادي فاتح',c:0xd6d8da},{id:'sage',n:'أخضر هادي',c:0xc9d1c1}];
+function ids(a){return a.map(function(x){return x.id})}
+function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return a[0]}
+
+var S={layout:'L',width:3.8,depth:3.6,finish:'anthracite',top:'quartz',handle:'profile',floor:'light',wall:'warm',uppers:true,fridge:true,island:false,night:false,placeAuto:true,place:{}};
+var LAST={total:0};
+
+/* ============ الحالة والواجهة ============ */
+function islandInfo(){
+  var l=S.layout!=='straight', r=S.layout==='U';
+  var avail=S.width-(l?1.5:0.3)-(r?1.5:0.3);
+  var len=Math.min(2.4,avail);
+  var ok=S.depth>=3.4&&len>=1.0;
+  return {ok:ok,len:len,x0:(l?1.5:0.3)+(avail-len)/2};
+}
+function normalize(){
+  S.width=Math.round(Math.min(6.5,Math.max(2.4,+S.width||3.8))*10)/10;
+  S.depth=Math.round(Math.min(5.5,Math.max(2.4,+S.depth||3.6))*10)/10;
+  if(ids(LAYOUTS).indexOf(S.layout)<0)S.layout='L';
+  if(S.island&&!islandInfo().ok)S.island=false;
+}
+function mkRadio(box,list,key,mode){
+  list.forEach(function(it){
+    var b=document.createElement('button');b.type='button';b.dataset.id=it.id;b.setAttribute('role','radio');b.setAttribute('aria-label',it.n);b.title=it.n;
+    if(mode==='sw'){b.className='swb';b.style.background=it.css||('#'+('000000'+it.color.toString(16)).slice(-6))}
+    else if(mode==='chip'){b.className='chip';b.textContent=it.n}
+    b.addEventListener('click',function(){S[key]=it.id;update()});
+    box.appendChild(b);
+  });
+}
+var LAYOUT_ICONS={straight:'M6 8 H58',L:'M6 8 H58 M6 8 V46',U:'M6 46 V8 H58 V46'};
+(function(){
+  var box=$('#layouts');
+  LAYOUTS.forEach(function(it){
+    var b=document.createElement('button');b.type='button';b.dataset.id=it.id;b.setAttribute('role','radio');
+    b.innerHTML='<svg viewBox="0 0 64 54" aria-hidden="true"><path d="'+LAYOUT_ICONS[it.id]+'"/></svg><span></span>';
+    b.querySelector('span').textContent=it.n;
+    b.addEventListener('click',function(){S.layout=it.id;update()});
+    box.appendChild(b);
+  });
+  mkRadio($('#finishes'),FINISHES,'finish','sw');
+  mkRadio($('#tops'),TOPS,'top','sw');
+  mkRadio($('#handles'),HANDLES,'handle','chip');
+  mkRadio($('#floors'),FLOORS,'floor','chip');
+  mkRadio($('#walls'),WALLS,'wall','chip');
+})();
+function markGroup(sel,val){
+  document.querySelectorAll(sel+' [role=radio]').forEach(function(b){b.setAttribute('aria-checked',String(b.dataset.id===val))});
+}
+function syncUI(){
+  markGroup('#layouts',S.layout);markGroup('#finishes',S.finish);markGroup('#tops',S.top);markGroup('#handles',S.handle);markGroup('#floors',S.floor);markGroup('#walls',S.wall);
+  $('#width').value=S.width;$('#depth').value=S.depth;
+  $('#width-o').textContent=S.width.toFixed(1)+' م';$('#depth-o').textContent=S.depth.toFixed(1)+' م';
+  $('#chk-uppers').checked=S.uppers;$('#chk-fridge').checked=S.fridge;$('#chk-island').checked=S.island;$('#chk-night').checked=S.night;
+  var ii=islandInfo();$('#chk-island').disabled=!ii.ok;
+  $('#island-hint').textContent=ii.ok?'':'محتاجة عمق غرفة 3.4 م أو أكتر ومساحة كفاية';
+  $('#finish-name').textContent=byId(FINISHES,S.finish).n;$('#top-name').textContent=byId(TOPS,S.top).n;
+  syncPlaceUI();
+  $('#dims').innerHTML='الغرفة <span class="num">'+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م</span>';
+}
+var pending=false;
+function update(){normalize();syncUI();if(!pending){pending=true;requestAnimationFrame(function(){pending=false;rebuild()})}}
+$('#width').addEventListener('input',function(e){S.width=+e.target.value;update()});
+$('#depth').addEventListener('input',function(e){S.depth=+e.target.value;update()});
+[['uppers','#chk-uppers'],['fridge','#chk-fridge'],['island','#chk-island'],['night','#chk-night']].forEach(function(p){
+  $(p[1]).addEventListener('change',function(e){S[p[0]]=e.target.checked;update()});
+});
+document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});
+  $('#pane-cfg').hidden=b.dataset.tab!=='cfg';$('#pane-ai').hidden=b.dataset.tab!=='ai';
+})});
+
+/* ============ مشهد three.js ============ */
+if(!window.THREE){$('#load').textContent='تعذّر تحميل مكتبة الـ 3D. تأكد من الإنترنت وجرّب تاني.';return}
+var canvas=$('#c'),stage=$('#stage'),renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});}catch(e){$('#load').textContent='جهازك مش بيدعم WebGL، جرّب متصفح تاني.';return}
+var MOBILE=!!(window.matchMedia&&matchMedia('(max-width:900px), (pointer:coarse)').matches);
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+var ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+var scene=new THREE.Scene();scene.background=new THREE.Color(0xe9e7e2);
+var camera=new THREE.PerspectiveCamera(40,1,0.3,40);
+var controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=Math.PI/2-0.02;controls.minDistance=1.2;controls.maxDistance=14;controls.enablePan=true;
+
+var hemi=new THREE.HemisphereLight(0xffffff,0x8a8378,.2);scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xfff1dd,1.0);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.015;sun.shadow.radius=4;
+scene.add(sun);scene.add(sun.target);
+var ENV=null;
+try{var pm=new THREE.PMREMGenerator(renderer);if(THREE.RoomEnvironment)ENV=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;scene.environment=ENV;}catch(e){}
+
+/* --- helpers --- */
+function LIN(h){return new THREE.Color(h).convertSRGBToLinear()}
+var rnd=(function(){var s=11;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}})();
+var TX={};
+function cache(k,f){return TX[k]||(TX[k]=f())}
+function mkTex(cv,srgb){var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANISO;if(srgb)t.encoding=THREE.sRGBEncoding;return t}
+function canvasTex(w,h,draw,srgb){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return mkTex(c,srgb!==false)}
+function dualTex(w,h,draw){var a=document.createElement('canvas'),b=document.createElement('canvas');a.width=b.width=w;a.height=b.height=h;draw(a.getContext('2d'),b.getContext('2d'),w,h);return {map:mkTex(a,true),bump:mkTex(b,false)}}
+
+/* --- textures (procedural) --- */
+function woodTex(a,key){return cache('wood_'+key,function(){return canvasTex(512,1024,function(c,w,h){
+  c.fillStyle=a[0];c.fillRect(0,0,w,h);
+  for(var b=0;b<16;b++){c.fillStyle=(rnd()<.5?a[1]:a[2])+(0.04+rnd()*0.08).toFixed(3)+')';c.fillRect(rnd()*w,0,15+rnd()*70,h)}
+  for(var i=0;i<560;i++){var x=rnd()*w,ph=rnd()*6;c.strokeStyle=(rnd()<.6?a[1]:a[2])+(0.04+rnd()*0.16).toFixed(3)+')';c.lineWidth=.5+rnd()*2.2;c.beginPath();c.moveTo(x,0);for(var y=0;y<=h;y+=24)c.lineTo(x+Math.sin(y*.008+ph)*6+Math.sin(y*.05+i)*1.2,y);c.stroke()}
+})})}
+function marbleTex(){return canvasTex(1024,1024,function(c,w,h){
+  var g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#f2f1ee');g.addColorStop(1,'#e7e5e1');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(var i=0;i<14;i++){var x=rnd()*w,y=-20,pts=[[x,y]];while(y<h+20){x+=(rnd()-.5)*90;y+=20+rnd()*40;pts.push([x,y])}
+    [[12,'rgba(120,120,126,.03)'],[4,'rgba(110,110,118,.07)'],[1.2,'rgba(90,92,100,'+(0.12+rnd()*.3).toFixed(2)+')']].forEach(function(s){
+      c.strokeStyle=s[1];c.lineWidth=s[0]*(i%3?0.6:1);c.beginPath();c.moveTo(pts[0][0],pts[0][1]);
+      for(var k=1;k<pts.length;k++){var p=pts[k-1],q=pts[k];c.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}c.stroke()})}
+})}
+function speckTex(base,n,cols){return canvasTex(1024,1024,function(c,w,h){
+  c.fillStyle=base;c.fillRect(0,0,w,h);
+  for(var i=0;i<n;i++){c.fillStyle=cols[i%cols.length];var s=.8+rnd()*2.4;c.fillRect(rnd()*w,rnd()*h,s,s)}
+})}
+function brushedTex(){return cache('brushed',function(){var t=canvasTex(512,512,function(c,w,h){
+  c.fillStyle='#6e6e6e';c.fillRect(0,0,w,h);
+  for(var i=0;i<2400;i++){c.fillStyle='rgba('+(rnd()<.5?'255,255,255':'0,0,0')+','+(rnd()*.06).toFixed(3)+')';c.fillRect(0,rnd()*h,w,1)}
+},false);t.repeat.set(1,3);return t})}
+function floorTex(id){return cache('floor_'+id,function(){
+  if(id==='wood')return dualTex(512,512,function(c,b,w,h){
+    var cols=[[184,138,88],[168,122,75],[195,151,102],[173,129,80],[181,134,83],[159,116,69]],rows=8,rh=h/rows;
+    b.fillStyle='#000';b.fillRect(0,0,w,h);
+    for(var r=0;r<rows;r++){var cut=40+rnd()*(w-80),segs=[[0,cut],[cut,w]];
+      segs.forEach(function(sg){var col=cols[Math.floor(rnd()*cols.length)],y=r*rh;c.fillStyle='rgb('+col.join(',')+')';c.fillRect(sg[0],y,sg[1]-sg[0],rh);
+        for(var i=0;i<30;i++){c.strokeStyle='rgba(70,40,15,'+(rnd()*.13).toFixed(2)+')';c.lineWidth=.6+rnd()*1.4;var yy=y+rnd()*rh;c.beginPath();c.moveTo(sg[0],yy);c.bezierCurveTo(sg[0]+(sg[1]-sg[0])*.3,yy+rnd()*4-2,sg[0]+(sg[1]-sg[0])*.7,yy+rnd()*4-2,sg[1],yy+rnd()*3-1.5);c.stroke()}
+        b.fillStyle='#fff';b.fillRect(sg[0]+1.5,y+1.5,sg[1]-sg[0]-3,rh-3)});
+      c.fillStyle='rgba(40,22,8,.6)';c.fillRect(0,r*rh,w,1.5);c.fillRect(cut,r*rh,1.5,rh)}
+  });
+  var dark=id==='dark',base=dark?[74,77,82]:[223,221,216];
+  return dualTex(512,512,function(c,b,w,h){
+    var n=2,s=w/n;b.fillStyle='#000';b.fillRect(0,0,w,h);
+    for(var i=0;i<n;i++)for(var j=0;j<n;j++){var v=(rnd()-.5)*10;c.fillStyle='rgb('+base.map(function(x){return Math.round(x+v)}).join(',')+')';c.fillRect(i*s,j*s,s,s);
+      c.save();c.beginPath();c.rect(i*s,j*s,s,s);c.clip();
+      for(var k=0;k<4;k++){c.strokeStyle=dark?'rgba(255,255,255,.05)':'rgba(150,145,138,.13)';c.lineWidth=.8+rnd()*2.4;c.beginPath();var x=i*s+rnd()*s,y=j*s;c.moveTo(x,y);for(var t=0;t<7;t++){x+=(rnd()-.5)*50;y+=s/6;c.lineTo(x,y)}c.stroke()}
+      c.restore();b.fillStyle='#fff';b.fillRect(i*s+3,j*s+3,s-6,s-6)}
+    c.fillStyle=dark?'#2c2e31':'#bdb9b1';for(var i=0;i<=n;i++){c.fillRect(i*s-2,0,4,h);c.fillRect(0,i*s-2,w,4)}
+  });
+})}
+function tileTex(){return cache('tile',function(){return dualTex(512,512,function(c,b,w,h){
+  var cols=4,rows=8,tw=w/cols,th=h/rows;c.fillStyle='#c9c5be';c.fillRect(0,0,w,h);b.fillStyle='#000';b.fillRect(0,0,w,h);
+  for(var r=0;r<rows;r++)for(var k=-1;k<=cols;k++){var x=k*tw+(r%2?tw/2:0),y=r*th,v=Math.round((rnd()-.5)*8);
+    var g=c.createLinearGradient(0,y,0,y+th);g.addColorStop(0,'rgb('+(247+v)+','+(246+v)+','+(243+v)+')');g.addColorStop(1,'rgb('+(236+v)+','+(235+v)+','+(231+v)+')');
+    c.fillStyle=g;c.fillRect(x+2,y+2,tw-4,th-4);b.fillStyle='#bbb';b.fillRect(x+2,y+2,tw-4,th-4);b.fillStyle='#fff';b.fillRect(x+4,y+4,tw-8,th-8)}
+})})}
+function skyTex(){return cache('sky',function(){return canvasTex(256,256,function(c,w,h){
+  var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8db6dc');g.addColorStop(.7,'#d6e6f2');g.addColorStop(1,'#eef2ea');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(var i=0;i<14;i++){var x=rnd()*w,y=rnd()*h*.6,r=15+rnd()*35,rg=c.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba(255,255,255,.55)');rg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=rg;c.fillRect(x-r,y-r,2*r,2*r)}
+  for(var i=0;i<45;i++){c.fillStyle='rgba('+(70+rnd()*40|0)+','+(105+rnd()*40|0)+','+(65+rnd()*30|0)+',.85)';c.beginPath();c.arc(rnd()*w,h-rnd()*30,10+rnd()*22,0,7);c.fill()}
+})})}
+function hobTex(){return cache('hob',function(){return canvasTex(512,512,function(c,w,h){
+  c.fillStyle='#0c0d0f';c.fillRect(0,0,w,h);
+  [[.27,.3,72],[.73,.3,56],[.27,.72,56],[.73,.72,72]].forEach(function(z){c.strokeStyle='rgba(205,205,210,.45)';c.lineWidth=3;c.beginPath();c.arc(z[0]*w,z[1]*h,z[2],0,7);c.stroke();c.strokeStyle='rgba(205,205,210,.2)';c.lineWidth=2;c.beginPath();c.arc(z[0]*w,z[1]*h,z[2]-14,0,7);c.stroke()});
+  c.fillStyle='rgba(225,225,230,.55)';for(var i=0;i<5;i++)c.fillRect(w*.3+i*40,h*.92,24,4);
+})})}
+function sinkTex(){return cache('sink',function(){return canvasTex(256,256,function(c,w,h){
+  var g=c.createRadialGradient(w/2,h/2,10,w/2,h/2,w*.6);g.addColorStop(0,'#5d6268');g.addColorStop(1,'#9ba1a7');c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.fillStyle='#bfc4c9';c.fillRect(0,0,w,10);c.fillRect(0,h-10,w,10);c.fillRect(0,0,10,h);c.fillRect(w-10,0,10,h);
+  c.fillStyle='#2b2e32';c.beginPath();c.arc(w/2,h/2,13,0,7);c.fill();c.strokeStyle='#c9cdd1';c.lineWidth=3;c.beginPath();c.arc(w/2,h/2,13,0,7);c.stroke();
+})})}
+function aoTex(){return cache('ao',function(){return canvasTex(8,128,function(c,w,h){var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.3,'rgba(0,0,0,.38)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},false)})}
+function blobTex(){return cache('blob',function(){return canvasTex(128,128,function(c,w,h){c.shadowColor='rgba(0,0,0,1)';c.shadowBlur=20;c.shadowOffsetX=1000;c.fillStyle='#000';c.fillRect(26-1000,26,w-52,h-52)},false)})}
+
+/* --- materials --- */
+function std(k,o,phys){return cache('m_'+k,function(){if(typeof o.color==='number')o.color=LIN(o.color);if(typeof o.emissive==='number')o.emissive=LIN(o.emissive);return phys?new THREE.MeshPhysicalMaterial(o):new THREE.MeshStandardMaterial(o)})}
+function finishMat(){var f=byId(FINISHES,S.finish);return std('fin_'+f.id,(function(){
+  var o={roughness:f.rough,metalness:f.metal,clearcoat:f.cc||0,clearcoatRoughness:.22};
+  if(f.wood){var t=woodTex(f.wood,f.id);o.map=t;o.bumpMap=t;o.bumpScale=.0006;o.color=0xffffff}else o.color=f.color;
+  if(f.brushed)o.roughnessMap=brushedTex();return o})(),true)}
+function topBase(){var id=S.top;
+  if(id==='marble')return std('top_marble',{map:cache('t_marble',marbleTex),roughness:.12,metalness:0,clearcoat:.6,clearcoatRoughness:.08},true);
+  if(id==='granite')return std('top_granite',{map:cache('t_granite',function(){return speckTex('#1b1c1f',16000,['rgba(255,255,255,.35)','rgba(150,150,160,.35)','rgba(0,0,0,.5)','rgba(120,95,70,.3)'])}),roughness:.16,metalness:.05,clearcoat:.7,clearcoatRoughness:.05},true);
+  if(id==='quartz')return std('top_quartz',{map:cache('t_quartz',function(){return speckTex('#9a9da2',12000,['rgba(255,255,255,.3)','rgba(60,62,68,.3)'])}),roughness:.28,clearcoat:.35,clearcoatRoughness:.15},true);
+  var wt=woodTex(['#b0814f','rgba(70,40,15,','rgba(225,185,135,'],'top');return std('top_wood',{map:wt,bumpMap:wt,bumpScale:.0008,roughness:.5,clearcoat:.15},true);
+}
+function topMat(len,dep){var b=topBase(),m=b.clone(),t=b.map.clone();t.needsUpdate=true;t.repeat.set(len/1.4,dep/1.4);m.map=t;if(b.bumpMap)m.bumpMap=t;tmp.push(m,t);return m}
+var MCAR=function(){return std('car',{color:0x2a2a2b,roughness:.75})};
+var MPLI=function(){return std('plinth',{color:0x3a3c40,roughness:.45,metalness:.6})};
+var MALU=function(){return std('alu',{color:0xcfd3d8,roughness:.75,metalness:1,roughnessMap:brushedTex()})};
+var MBLK=function(){return std('blk',{color:0x1b1c1f,roughness:.4,metalness:.4})};
+var MSTEEL=function(){return std('steel',{color:0xc6cacf,roughness:.7,metalness:1,roughnessMap:brushedTex()})};
+var MCHROME=function(){return std('chrome',{color:0xdfe2e6,roughness:.12,metalness:1})};
+var MBASIN=function(){return std('basin',{map:sinkTex(),color:0xffffff,roughness:.35,metalness:.9})};
+var MHOB=function(){return std('hob',{map:hobTex(),color:0xffffff,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.03},true)};
+var MBGLASS=function(){return std('bglass',{color:0x0b0c0e,roughness:.05,metalness:.2,clearcoat:1,clearcoatRoughness:.03},true)};
+var MFROST=function(){return std('frost',{color:0xe9edf0,roughness:.3,metalness:0,transparent:true,opacity:.6},true)};
+var MCER=function(){return std('ceramic',{color:0xf4f3f0,roughness:.18,clearcoat:.6},true)};
+var MCERD=function(){return std('ceramicd',{color:0x2d2d2f,roughness:.3,clearcoat:.4},true)};
+var MLEAF=function(){return std('leaf',{color:0x3d6a33,roughness:.55})};
+var MORANGE=function(){return std('orange',{color:0xe8872a,roughness:.55})};
+var MBOTTLE=function(){return std('bottle',{color:0x2c4a2c,roughness:.06,metalness:.1,clearcoat:1},true)};
+var MSEAT=function(){return std('seat',{color:0x3a2e27,roughness:.5,clearcoat:.2},true)};
+var MBOARD=function(){var t=woodTex(['#c49a66','rgba(90,55,25,','rgba(240,205,160,'],'board');return std('board',{map:t,bumpMap:t,bumpScale:.0006,roughness:.6})};
+var MLED=function(){return std('led',{color:0xfff1c8,emissive:0xffe0a8,emissiveIntensity:.6})};
+var MDOWN=function(){return std('down',{color:0xfff6e6,emissive:0xfff0d8,emissiveIntensity:1})};
+function aoMat(op){return cache('m_ao'+op,function(){return new THREE.MeshBasicMaterial({map:aoTex(),transparent:true,depthWrite:false,opacity:op,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})})}
+
+/* --- geometry helpers --- */
+var UB=new THREE.BoxGeometry(1,1,1),UPL=new THREE.PlaneGeometry(1,1),SPH=new THREE.SphereGeometry(1,20,14),GC={},GEO=[],GK={};
+function own(g){GEO.push(g);return g}
+function rbGeo(w,h,d,r){var k=[w,h,d,r].map(function(v){return v.toFixed(4)}).join('_');if(GK[k])return GK[k];
+  r=Math.max(.0004,Math.min(r,w*.49,h*.49,d*.49));
+  return GK[k]=own(THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(w,h,d,2,r):new THREE.BoxGeometry(w,h,d))}
+function B(p,w,h,d,m,x,y,z,cast){var o=new THREE.Mesh(UB,m);o.scale.set(w,h,d);o.position.set(x,y,z);o.castShadow=cast!==false;o.receiveShadow=true;p.add(o);return o}
+function RB(p,w,h,d,r,m,x,y,z,cast){var o=new THREE.Mesh(rbGeo(w,h,d,r),m);o.position.set(x,y,z);o.castShadow=cast!==false;o.receiveShadow=true;p.add(o);return o}
+function M(p,g,m,x,y,z,cast){var o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast!==false;o.receiveShadow=true;p.add(o);return o}
+function CYL(p,rt,rb,h,m,x,y,z,seg){var k=[rt,rb,h,seg||20].join('_');var g=GC[k]||(GC[k]=new THREE.CylinderGeometry(rt,rb,h,seg||20));return M(p,g,m,x,y,z)}
+function lathe(pts,seg){return own(new THREE.LatheGeometry(pts.map(function(q){return new THREE.Vector2(q[0],q[1])}),seg||28))}
+function AO(p,len,wid,x,y,z,rx,op){var o=new THREE.Mesh(UPL,aoMat(op||.5));o.scale.set(len,wid,1);o.rotation.x=rx||0;o.position.set(x,y,z);o.renderOrder=1;o.raycast=function(){};p.add(o);return o}
+function addH(g,type,cx,w,top,bot,zf,upper){
+  var mat=type==='black'?MBLK():MALU();
+  if(type==='profile'){RB(g,w*.98,.024,.03,.004,mat,cx,upper?bot+.012:top-.012,zf+.012,false);return}
+  var y=upper?bot+.07:top-.07;
+  if(type==='knob'){var k=CYL(g,.016,.018,.028,mat,cx,y,zf+.024,24);k.rotation.x=Math.PI/2;return}
+  var len=type==='black'?Math.min(.34,w*.8):Math.min(.26,w*.7),r=type==='black'?.0105:.0085;
+  var m=CYL(g,r,r,len,mat,cx,y,zf+.032,16);m.rotation.z=Math.PI/2;
+  [-1,1].forEach(function(s){var st=CYL(g,.005,.005,.03,mat,cx+s*(len/2-.03),y,zf+.017,8);st.rotation.x=Math.PI/2});
+}
+function glassDoor(g,w,h,cx,cy,zc){var f=.026,A=MALU();
+  RB(g,w,f,.022,.003,A,cx,cy+h/2-f/2,zc);RB(g,w,f,.022,.003,A,cx,cy-h/2+f/2,zc);RB(g,f,h-2*f,.022,.003,A,cx-w/2+f/2,cy,zc);RB(g,f,h-2*f,.022,.003,A,cx+w/2-f/2,cy,zc);
+  B(g,w-2*f,h-2*f,.006,MFROST(),cx,cy,zc,false);B(g,w-.06,.012,.3,std('shelf',{color:0xdedbd5,roughness:.5}),cx,cy,zc-.17,false)}
+
+/* --- props --- */
+function kettle(g,x,y,z){var k=new THREE.Group();k.position.set(x,y,z);k.rotation.y=-.5;g.add(k);
+  M(k,lathe([[0,0],[.075,0],[.085,.015],[.085,.15],[.066,.19],[.03,.205],[0,.205]],32),MSTEEL(),0,0,0);
+  M(k,lathe([[0,0],[.022,0],[.018,.02],[0,.026]],16),MBLK(),0,.204,0);
+  var h=M(k,own(new THREE.TorusGeometry(.07,.01,8,22,Math.PI)),MBLK(),0,.19,0);h.rotation.y=Math.PI/2;
+  var sp=CYL(k,.008,.016,.1,MSTEEL(),.1,.11,0,12);sp.rotation.z=-1.0}
+function plant(g,x,y,z){var p=new THREE.Group();p.position.set(x,y,z);g.add(p);
+  M(p,lathe([[0,0],[.055,0],[.07,.13],[.064,.13],[.05,.01],[0,.01]],28),MCERD(),0,0,0);
+  CYL(p,.062,.062,.01,std('soil',{color:0x3b2a1e,roughness:1}),0,.12,0,20);
+  for(var i=0;i<11;i++){var a=i*2.399,t=.35+(i%3)*.2,l=M(p,SPH,MLEAF(),Math.cos(a)*.03,.2+(i%2)*.03,-Math.sin(a)*.03);l.scale.set(.028,.12+(i%3)*.02,.006);l.rotation.set(0,a,-t)}}
+function bowl(g,x,y,z){var b=new THREE.Group();b.position.set(x,y,z);g.add(b);
+  M(b,lathe([[0,0],[.06,0],[.12,.055],[.13,.07],[.122,.07],[.056,.012],[0,.012]],32),MCER(),0,0,0);
+  [[0,.05,0],[.055,.045,.02],[-.05,.045,.025],[.01,.045,-.055],[.02,.1,.01]].forEach(function(q){var o=M(b,SPH,MORANGE(),q[0],q[1],q[2]);o.scale.setScalar(.036)})}
+function boards(g,x,y,z){var b=RB(g,.32,.42,.022,.01,MBOARD(),x,y+.205,.05);b.rotation.x=-.12;var b2=RB(g,.24,.3,.018,.01,MBOARD(),x+.13,y+.15,.065);b2.rotation.x=-.14}
+function bottles(g,x,y,z){[0,.075].forEach(function(dx,i){M(g,lathe([[0,0],[.03,0],[.032,.006],[.032,.16+i*.03],[.012,.2+i*.03],[.011,.24+i*.03],[0,.24+i*.03]],20),MBOTTLE(),x+dx,y,z+i*.03);CYL(g,.012,.012,.02,MBLK(),x+dx,y+.25+i*.03,z+i*.03,12)})}
+function stool(g,x,z){CYL(g,.2,.2,.014,MCHROME(),x,.007,z,32);CYL(g,.02,.02,.58,MCHROME(),x,.3,z,12);var f=M(g,own(new THREE.TorusGeometry(.14,.009,8,28)),MCHROME(),x,.26,z);f.rotation.x=Math.PI/2;RB(g,.38,.05,.38,.02,MSEAT(),x,.62,z)}
+
+/* --- cabinet run: local x along run, z=0 wall, z=.6 front. appliances are movable (fridgeT/sinkT/hobT = position 0..1) --- */
+function buildRun(o){
+  var g=new THREE.Group(),dp=.6,H0=.1,BH=.72,TY=H0+BH,fw=.72,hasF=o.fridgeT!=null,Lr=o.L-(hasF?fw:0);
+  var n=Math.max(1,Math.round(Lr/.6)),mw=Lr/n,fin=finishMat(),car=MCAR(),zc=dp+.01,zf=dp+.02;
+  var fIdx=hasF?Math.max(0,Math.min(n,Math.round(o.fridgeT*n))):-1;
+  var si=o.sinkT!=null?Math.max(0,Math.min(n-1,Math.round(o.sinkT*(n-1)))):-1;
+  var hi=o.hobT!=null?Math.max(0,Math.min(n-1,Math.round(o.hobT*(n-1)))):-1;
+  if(hi>=0&&hi===si)hi=(si+1<n)?si+1:(si-1>=0?si-1:-1);
+  var cells=[],x=0;
+  for(var q=0;q<=n;q++){if(hasF&&q===fIdx){cells.push({k:'f',x:x,w:fw});x+=fw}if(q<n){cells.push({k:'r',i:q,x:x,w:mw});x+=mw}}
+  var segs=[],cur=null;
+  cells.forEach(function(c){if(c.k==='r'){if(!cur){cur={x0:c.x,x1:c.x+c.w};segs.push(cur)}else cur.x1=c.x+c.w}else cur=null});
+  var gF=new THREE.Group(),gS=new THREE.Group(),gH=new THREE.Group();gF.userData.appl='fridge';gS.userData.appl='sink';gH.userData.appl='hob';g.add(gF);g.add(gS);g.add(gH);
+  var bh=(o.uppers?1.45:1.5)-(TY+.04),tt=tileTex();
+  segs.forEach(function(sg){
+    var len=sg.x1-sg.x0,mx=(sg.x0+sg.x1)/2;
+    B(g,len,H0,.02,MPLI(),mx,H0/2,dp-.07);B(g,len,H0,dp-.1,car,mx,H0/2,(dp-.1)/2,false);
+    B(g,len,BH,dp-.02,car,mx,H0+BH/2,(dp-.02)/2);
+    RB(g,len,.04,dp+.025,.005,topMat(len,dp+.025),mx,TY+.02,(dp+.025)/2);
+    AO(g,len,.28,mx,.004,dp-.06+.14,-Math.PI/2,.55);
+    var tm=tt.map.clone(),tb=tt.bump.clone();tm.needsUpdate=tb.needsUpdate=true;tm.repeat.set(len/.6,bh/.6);tb.repeat.copy(tm.repeat);
+    var bmat=new THREE.MeshStandardMaterial({map:tm,bumpMap:tb,bumpScale:.0015,roughness:.12});tmp.push(tm,tb,bmat);
+    B(g,len,bh,.012,bmat,mx,TY+.04+bh/2,.006,false);
+  });
+  if(o.openEnd!=null){var ex=o.openEnd==='start'?-.01:Lr+(hasF?fw:0)+.01;RB(g,.02,TY,dp+.02,.003,fin,ex,TY/2,(dp+.02)/2);if(o.uppers)RB(g,.02,.7,.35,.003,fin,ex,1.8,.175)}
+  var regX={};
+  cells.forEach(function(c){
+    var cx=c.x+c.w/2;
+    if(c.k==='f'){
+      RB(gF,.7,1.88,.6,.012,MSTEEL(),cx,.945,.3);B(gF,.7,.006,.005,MBLK(),cx,.68,.602,false);
+      [[1.25,.55],[.42,.32]].forEach(function(qq){CYL(gF,.009,.009,qq[1],MCHROME(),cx-.28,qq[0],.64,12);[-1,1].forEach(function(s){var st=CYL(gF,.005,.005,.04,MCHROME(),cx-.28,qq[0]+s*(qq[1]/2-.03),.62,8);st.rotation.x=Math.PI/2})});
+      AO(gF,.76,.28,cx,.004,.74,-Math.PI/2,.5);
+      if(o.uppers){B(gF,.7,.3,.55,car,cx,2.05,.275);RB(gF,.7,.018,.57,.003,fin,cx,2.209,.285);RB(gF,.69,.296,.02,.003,fin,cx,2.05,.56);addH(gF,S.handle,cx,.69,2.2,1.9,.57,true)}
+      return;
+    }
+    var ci=c.i,w=mw-.004,isH=ci===hi,isS=ci===si;regX[ci]=cx;
+    var tg=isH?gH:(isS?gS:g);
+    if(isH){
+      var dh=.15;RB(tg,w,dh-.004,.02,.003,fin,cx,TY-.003-dh/2,zc);addH(tg,S.handle,cx,w,TY-.003,TY-dh,zf,false);
+      var oh=BH-dh-.01,oy=H0+.004+oh/2;RB(tg,w,oh,.022,.003,MBGLASS(),cx,oy,zc);
+      var hb=CYL(tg,.009,.009,w*.8,MSTEEL(),cx,oy+oh/2-.05,zf+.03,16);hb.rotation.z=Math.PI/2;
+      B(tg,w*.86,.035,.004,std('ovenpanel',{color:0x16171a,roughness:.3,metalness:.5}),cx,oy+oh/2-.022,zf+.002,false);
+      RB(tg,Math.min(.58,mw-.03),.008,.5,.003,MHOB(),cx,TY+.044,.3);
+    }else if(!isS&&ci%3===1){
+      var hs=[.17,.26,.27],yb=H0+.003;
+      for(var k=2;k>=0;k--){var hh=hs[k]-.004,top=yb+hh;RB(g,w,hh,.02,.003,fin,cx,yb+hh/2,zc);addH(g,S.handle,cx,w,top,yb,zf,false);yb=top+.004}
+    }else{
+      var yb2=H0+.003,yt2=TY-.003;RB(tg,w,yt2-yb2,.02,.003,fin,cx,(yb2+yt2)/2,zc);addH(tg,S.handle,cx,w,yt2,yb2,zf,false)
+    }
+    if(isS){
+      var sw=Math.min(.52,mw-.1);RB(gS,sw,.006,.44,.004,MSTEEL(),cx,TY+.043,.3,false);B(gS,sw-.05,.003,.39,MBASIN(),cx,TY+.0465,.3,false);
+      CYL(gS,.022,.024,.04,MCHROME(),cx,TY+.06,.08,20);
+      var cv=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.24,0),new THREE.Vector3(0,.32,.04),new THREE.Vector3(0,.32,.13),new THREE.Vector3(0,.26,.18)]);
+      M(gS,own(new THREE.TubeGeometry(cv,40,.011,12,false)),MCHROME(),cx,TY+.08,.08);
+      var lv=RB(gS,.012,.012,.07,.005,MCHROME(),cx+.03,TY+.15,.08);lv.rotation.x=.4;
+    }
+    if(isH){
+      var hw=Math.min(.9,mw);RB(gH,hw,.05,.5,.008,MSTEEL(),cx,1.525,.25);B(gH,hw-.06,.004,.44,MBLK(),cx,1.499,.25,false);
+      RB(gH,.28,2.7-1.55,.25,.006,MSTEEL(),cx,(1.55+2.7)/2,.125);
+    }else if(o.uppers){
+      B(g,mw-.003,.7,.33,car,cx,1.8,.165);RB(g,mw,.018,.35,.003,fin,cx,2.159,.175);
+      if(n>3&&ci%4===2)glassDoor(g,w,.696,cx,1.8,.34);
+      else{RB(g,w,.696,.02,.003,fin,cx,1.8,.34);addH(g,S.handle,cx,w,2.148,1.452,.35,true)}
+      AO(g,mw,.17,cx,1.45-.085,.0135,0,.5);
+      B(g,mw-.04,.008,.015,MLED(),cx,1.448,.3,false);
+    }
+  });
+  if(o.props){
+    var free=[];for(var j=0;j<n;j++)if(j!==hi&&j!==si)free.push(j);
+    var ref=hi>=0?hi:(si>=0?si:0);free.sort(function(a,b){return Math.abs(a-ref)-Math.abs(b-ref)});
+    var Y=TY+.04,used={};
+    o.props.forEach(function(pn,k){var idx=pn==='plant'?free[free.length-1]:free[k];if(idx==null||used[idx])return;used[idx]=1;var px=regX[idx];
+      if(pn==='kettle'){kettle(g,px-.08,Y,.32);bottles(g,px+.12,Y,.09)}
+      else if(pn==='plant')plant(g,px,Y,.18);
+      else if(pn==='bowl')bowl(g,px,Y,.3);
+      else if(pn==='boards')boards(g,px,Y,.05)});
+  }
+  return {g:g,U:Lr};
+}
+function buildIsland(Li){
+  var g=new THREE.Group(),fin=finishMat(),car=MCAR(),n=Math.max(1,Math.round(Li/.6)),mw=Li/n,cd=1.2;
+  B(g,Li,.1,.8,car,Li/2,.05,.46,false);B(g,Li,.1,.02,MPLI(),Li/2,.05,.05);
+  B(g,Li,.72,.88,car,Li/2,.46,.44);
+  RB(g,Li,.816,.02,.003,fin,Li/2,.41,.89);
+  RB(g,Li+.06,.04,cd,.005,topMat(Li+.06,cd),Li/2,.84,cd/2-.02);
+  var sm=topMat(cd,.86);RB(g,.04,.82,cd,.004,sm,-.01,.41,cd/2-.02);RB(g,.04,.82,cd,.004,sm,Li+.01,.41,cd/2-.02);
+  var d=new THREE.Group();d.rotation.y=Math.PI;d.position.set(Li,0,0);g.add(d);
+  for(var i=0;i<n;i++){var cx=(i+.5)*mw,w=mw-.004;RB(d,w,.714,.02,.003,fin,cx,.46,.01);addH(d,S.handle,cx,w,.817,.103,.02,false)}
+  var bm=cache('m_blob',function(){return new THREE.MeshBasicMaterial({map:blobTex(),transparent:true,depthWrite:false,opacity:.6,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})});
+  var sh=new THREE.Mesh(UPL,bm);sh.rotation.x=-Math.PI/2;sh.scale.set(Li+.55,cd+.55,1);sh.position.set(Li/2,.004,cd/2-.02);sh.renderOrder=1;g.add(sh);
+  var ns=Math.max(1,Math.floor(Li/.6));for(var s=0;s<ns;s++)stool(g,(s+.5)*Li/ns,1.3);
+  return g;
+}
+
+/* --- quality (auto-detects the device) --- */
+var QUALS={high:{pr:MOBILE?1.75:2,sm:MOBILE?1024:2048,shadow:true,spots:true,n:'عالية'},medium:{pr:1.25,sm:1024,shadow:true,spots:false,n:'متوسطة'},low:{pr:1,sm:512,shadow:false,spots:false,n:'منخفضة'}};
+var ORDER=['high','medium','low'],QMODE='auto',QLEVEL='high',QUAL=QUALS.high;
+try{var sv=localStorage.getItem('kitchen_q');if(sv&&(sv==='auto'||QUALS[sv]))QMODE=sv}catch(e){}
+function startLevel(){var hc=navigator.hardwareConcurrency||4,dm=navigator.deviceMemory||4;if(MOBILE)return (hc<=4||dm<=2)?'low':'medium';return dm<=2?'medium':'high'}
+function qLabel(){$('#q-btn').textContent='الجودة: '+(QMODE==='auto'?'تلقائي ('+QUAL.n+')':QUAL.n)}
+var MEAS={on:false,t:0,n:0,last:0,from:0};
+function startMeasure(){MEAS={on:true,t:0,n:0,last:0,from:performance.now()+700}}
+function applyQuality(level,noRebuild){
+  QLEVEL=level;QUAL=QUALS[level];
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,QUAL.pr));
+  sun.castShadow=QUAL.shadow;sun.shadow.mapSize.set(QUAL.sm,QUAL.sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+  resize();qLabel();if(!noRebuild&&root.children.length)rebuild();
+}
+function setQMode(m){QMODE=m;try{localStorage.setItem('kitchen_q',m)}catch(e){}
+  if(m==='auto'){applyQuality(startLevel());startMeasure()}else{MEAS.on=false;applyQuality(m)}}
+$('#q-btn').addEventListener('click',function(){var seq=['auto','high','medium','low'];setQMode(seq[(seq.indexOf(QMODE)+1)%4])});
+function autoAdjust(fps){
+  if(QMODE!=='auto')return;
+  if(fps<26&&QLEVEL!=='low'){applyQuality(ORDER[ORDER.indexOf(QLEVEL)+1]);startMeasure()}else qLabel();
+}
+/* --- room & scene build --- */
+var root=new THREE.Group();scene.add(root);var tmp=[];
+function clearRoot(){
+  while(root.children.length)root.remove(root.children[0]);
+  tmp.forEach(function(t){t.dispose()});tmp=[];GEO.forEach(function(g){g.dispose()});GEO=[];GK={};
+}
+function wallGroup(x,z,ry){var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;root.add(g);return g}
+function rebuild(){
+  clearRoot();
+  var W=S.width,D=S.depth,P=CONFIG.prices,night=S.night,WH=2.7;
+  scene.background.set(night?0x111317:0xe9e7e2);
+  hemi.intensity=night?.04:.12;sun.intensity=night?0:1.35;
+  var R=Math.max(W,D);sun.position.set(W/2+R*.7,6.5,D+R*.6);sun.target.position.set(W/2,0,D/2);
+  var sc=sun.shadow.camera;sc.left=-R-1;sc.right=R+1;sc.top=R+1;sc.bottom=-R-1;sc.near=1;sc.far=22;sc.updateProjectionMatrix();
+
+  /* floor */
+  var ft=floorTex(S.floor),fmT=ft.map.clone(),fbT=ft.bump.clone();fmT.needsUpdate=fbT.needsUpdate=true;fmT.repeat.set(W/1.2,D/1.2);fbT.repeat.copy(fmT.repeat);
+  var fm=new THREE.MeshStandardMaterial({map:fmT,bumpMap:fbT,bumpScale:.002,roughness:S.floor==='wood'?.42:.2,metalness:0});tmp.push(fmT,fbT,fm);
+  var fl=new THREE.Mesh(own(new THREE.PlaneGeometry(W,D)),fm);fl.rotation.x=-Math.PI/2;fl.position.set(W/2,.002,D/2);fl.receiveShadow=true;root.add(fl);
+  B(root,W,.1,D,std('slab',{color:0x8c8a85,roughness:.9}),W/2,-.06,D/2,false);
+
+  /* walls, ceiling, baseboards */
+  var wc=byId(WALLS,S.wall).c,wm=new THREE.MeshStandardMaterial({color:LIN(wc),roughness:.93});tmp.push(wm);
+  var walls=[[0,0,0,W],[0,D,Math.PI/2,D],[W,0,-Math.PI/2,D]];
+  walls.forEach(function(q){var g=wallGroup(q[0],q[1],q[2]),L=q[3];
+    var pl=new THREE.Mesh(own(new THREE.PlaneGeometry(L,WH)),wm);pl.position.set(L/2,WH/2,0);pl.receiveShadow=true;g.add(pl);
+    B(g,L,.08,.012,std('base',{color:0xf2f0eb,roughness:.35}),L/2,.04,.006,false);
+    AO(g,L,.22,L/2,.003,.11,-Math.PI/2,.35);AO(g,L,.25,L/2,WH-.125,.002,0,.22)});
+  var cm=new THREE.MeshStandardMaterial({color:LIN(0xf4f2ee),roughness:.95});tmp.push(cm);
+  var ce=new THREE.Mesh(own(new THREE.PlaneGeometry(W,D)),cm);ce.rotation.x=Math.PI/2;ce.position.set(W/2,WH,D/2);root.add(ce);
+  /* downlights */
+  MDOWN().emissiveIntensity=night?2.2:.9;
+  [[.27,.3],[.73,.3],[.27,.75],[.73,.75]].forEach(function(q){
+    var x=W*q[0],z=D*q[1],d=new THREE.Mesh(own(new THREE.CircleGeometry(.045,24)),MDOWN());d.rotation.x=Math.PI/2;d.position.set(x,WH-.002,z);root.add(d);
+    if(QUAL.spots){var sp=new THREE.SpotLight(0xffe2b8,night?.85:.25,7,.95,.75,1.6);sp.position.set(x,WH-.05,z);sp.target.position.set(x,0,z);root.add(sp);root.add(sp.target)}});
+
+  /* window on right wall when free */
+  if(S.layout!=='U'){
+    var wg=wallGroup(W,0,-Math.PI/2),wz=Math.max(1.4,D*.58),ww=Math.min(1.5,D-1.0),A=MALU();
+    var sky=cache('m_sky',function(){return new THREE.MeshBasicMaterial({map:skyTex()})});
+    var skyM=new THREE.Mesh(UPL,sky);skyM.scale.set(ww,1.1,1);skyM.position.set(wz,1.6,.003);wg.add(skyM);
+    RB(wg,ww+.08,.05,.07,.006,A,wz,2.175,.03);RB(wg,ww+.08,.05,.07,.006,A,wz,1.025,.03);
+    RB(wg,.05,1.2,.07,.006,A,wz-ww/2-.015,1.6,.03);RB(wg,.05,1.2,.07,.006,A,wz+ww/2+.015,1.6,.03);RB(wg,.035,1.1,.05,.005,A,wz,1.6,.03);
+    RB(wg,ww+.2,.03,.16,.005,MCER(),wz,1.0,.08);
+    sky.color.setScalar(night?.08:1);
+  }
+
+  /* runs */
+  var m={base:0,upper:0,top:0};
+  var hasL=S.layout!=='straight',hasR=S.layout==='U';
+  var Lside=D-.6,PL=resolvePlace();RUNS=[];
+  function ropts(key,L,ex){var f=(S.fridge&&PL.fridge.run===key)?PL.fridge.t:null;var o={key:key,L:L,uppers:S.uppers,fridgeT:f,sinkT:PL.sink.run===key?PL.sink.t:null,hobT:PL.hob.run===key?PL.hob.t:null};for(var k in ex)o[k]=ex[k];return o}
+  var back=buildRun(ropts('back',W,{props:hasL?['kettle','plant']:['kettle','plant','bowl','boards']}));
+  root.add(back.g);RUNS.push({key:'back',L:W,group:back.g});m.base+=back.U;m.top+=back.U;if(S.uppers)m.upper+=back.U;
+  if(hasL){
+    var l=buildRun(ropts('left',Lside,{openEnd:'start',props:['bowl','boards']}));l.g.rotation.y=Math.PI/2;l.g.position.set(0,0,D);root.add(l.g);RUNS.push({key:'left',L:Lside,group:l.g});
+    m.base+=l.U;m.top+=l.U;if(S.uppers)m.upper+=l.U;
+  }
+  if(hasR){
+    var r=buildRun(ropts('right',Lside,{openEnd:'end',props:['plant']}));r.g.rotation.y=-Math.PI/2;r.g.position.set(W,0,.6);root.add(r.g);RUNS.push({key:'right',L:Lside,group:r.g});
+    m.base+=r.U;m.top+=r.U;if(S.uppers)m.upper+=r.U;
+  }
+  var isl=islandInfo();
+  if(S.island&&isl.ok){
+    var ig=buildIsland(isl.len);ig.position.set(isl.x0,0,1.7);root.add(ig);m.base+=isl.len;m.top+=isl.len*1.3;
+    var pe=std('pend',{color:0x24262a,roughness:.35,metalness:.6}),pl2=std('pendl',{color:0xfff1c8,emissive:0xffe2b0,emissiveIntensity:1});pl2.emissiveIntensity=night?3:.5;
+    for(var p=0;p<2;p++){
+      var px=isl.x0+isl.len*(p?.75:.25),pz=2.15;
+      CYL(root,.003,.003,.95,pe,px,WH-.475,pz,6);M(root,lathe([[0,0],[.17,0],[.165,.02],[.06,.2],[.02,.24],[0,.24]],32),pe,px,1.55,pz);
+      var bulb=M(root,SPH,pl2,px,1.575,pz,false);bulb.scale.setScalar(.045);
+      if(night){var pt=new THREE.PointLight(0xffd59a,.7,4,1.6);pt.position.set(px,1.5,pz);root.add(pt)}
+    }
+  }
+  MLED().emissiveIntensity=night?2.6:.7;
+  if(night){var pt2=new THREE.PointLight(0xffd9a0,.35,9,1.5);pt2.position.set(W/2,2.2,D*.45);root.add(pt2)}
+  var EI=night?.1:.65;
+  root.traverse(function(o){if(o.material&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=EI});
+
+  /* price */
+  var fm2=P.finishMult[S.finish]||1;
+  var rows=[
+   ['الوحدات السفلية ('+m.base.toFixed(1)+' م)',m.base*P.baseM*fm2],
+   ['الوحدات العلوية ('+m.upper.toFixed(1)+' م)',m.upper*P.upperM*fm2],
+   ['سطح الشغل — '+byId(TOPS,S.top).n,m.top*P.topM[S.top]],
+   ['المقابض',m.base*P.handleM[S.handle]],
+   ['حوض + خلاط',P.sink],
+   ['هوب + فتحة شفاط',P.hood]
+  ].filter(function(r){return r[1]>0});
+  var tot=rows.reduce(function(a,r){return a+r[1]},0);
+  LAST={total:tot,rows:rows,metrics:m};drawSel();
+  renderQuote();
+}
+/* --- appliance placement (fridge / sink / hob): panel, AI and drag in 3D --- */
+var RUNS=[],SEL=null,selGroup=null;
+var RUN_NAMES={back:'الحيطة اللي قدامك',left:'الحيطة الشمال',right:'الحيطة اليمين'};
+var APPL_NAMES={fridge:'الثلاجة',sink:'الحوض',hob:'الفرن والهوب'};
+function runsAvail(){return {back:true,left:S.layout!=='straight',right:S.layout==='U'}}
+function autoPlace(){var side=S.layout!=='straight'&&(S.depth-.6)>=1.8;return {fridge:{run:'back',t:1},hob:{run:'back',t:.6},sink:side?{run:'left',t:.5}:{run:'back',t:.2}}}
+function resolvePlace(){
+  var av=runsAvail(),P=S.placeAuto?autoPlace():S.place,out={};
+  ['fridge','sink','hob'].forEach(function(k){var p=P[k]||{run:'back',t:.5};out[k]={run:av[p.run]?p.run:'back',t:Math.max(0,Math.min(1,+p.t||0))}});
+  return out;
+}
+function commitPlace(kind,run,t){
+  if(S.placeAuto){S.place=resolvePlace();S.placeAuto=false}
+  S.place[kind]={run:run,t:Math.max(0,Math.min(1,t))};
+  syncUI();if(!pending){pending=true;requestAnimationFrame(function(){pending=false;rebuild()})}
+}
+function syncPlaceUI(){
+  var av=runsAvail(),P=resolvePlace();
+  ['fridge','sink','hob'].forEach(function(k){
+    var sel=$('#pl-'+k+'-run'),rg=$('#pl-'+k+'-t');
+    var keys=Object.keys(av).filter(function(x){return av[x]}),sig=keys.join();
+    if(sel.dataset.sig!==sig){sel.innerHTML='';keys.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=RUN_NAMES[x];sel.appendChild(o)});sel.dataset.sig=sig}
+    sel.value=P[k].run;rg.value=P[k].t;
+    var off=k==='fridge'&&!S.fridge;sel.disabled=off;rg.disabled=off;
+  });
+  var bar=$('#selbar');bar.hidden=!SEL;if(SEL)$('#selname').textContent=APPL_NAMES[SEL];
+}
+['fridge','sink','hob'].forEach(function(k){
+  $('#pl-'+k+'-run').addEventListener('change',function(e){commitPlace(k,e.target.value,resolvePlace()[k].t)});
+  $('#pl-'+k+'-t').addEventListener('input',function(e){commitPlace(k,resolvePlace()[k].run,+e.target.value)});
+});
+$('#pl-reset').addEventListener('click',function(){S.placeAuto=true;S.place={};syncUI();update()});
+function applGroup(name){var f=null;root.traverse(function(o){if(!f&&o.userData&&o.userData.appl===name&&o.children.length)f=o});return f}
+function drawSel(){
+  if(selGroup){scene.remove(selGroup);selGroup.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});selGroup=null}
+  if(!SEL)return;var gr=applGroup(SEL);if(!gr)return;
+  root.updateMatrixWorld(true);var bb=new THREE.Box3().setFromObject(gr),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());
+  var bg=new THREE.BoxGeometry(sz.x+.05,sz.y+.05,sz.z+.05);
+  var ln=new THREE.LineSegments(new THREE.EdgesGeometry(bg),new THREE.LineBasicMaterial({color:0xff7a2f,depthTest:false,transparent:true}));
+  var fl=new THREE.Mesh(bg,new THREE.MeshBasicMaterial({color:0xff7a2f,transparent:true,opacity:.14,depthTest:false,depthWrite:false}));
+  selGroup=new THREE.Group();selGroup.add(ln);selGroup.add(fl);selGroup.position.copy(c);selGroup.renderOrder=20;ln.renderOrder=21;fl.renderOrder=20;
+  ln.raycast=fl.raycast=function(){};scene.add(selGroup);
+}
+function setSel(v){SEL=v;syncPlaceUI();drawSel()}
+$('#sel-off').addEventListener('click',function(){setSel(null)});
+var ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),dragging=false,downInfo=null,plane=new THREE.Plane(new THREE.Vector3(0,1,0),-.9);
+function setNdc(e){var r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera)}
+function pickAppl(){
+  var hits=ray.intersectObjects(root.children,true);
+  for(var i=0;i<hits.length;i++){var o=hits[i].object;
+    while(o&&o!==root){if(o.userData&&o.userData.appl)return o.userData.appl;o=o.parent}
+    return null}
+  return null;
+}
+function moveSelTo(pt){
+  var best=null;
+  RUNS.forEach(function(r){r.group.updateMatrixWorld(true);var lp=r.group.worldToLocal(pt.clone());
+    var dx=lp.x<0?-lp.x:(lp.x>r.L?lp.x-r.L:0),d=Math.hypot(dx,lp.z-.3);
+    if(!best||d<best.d)best={d:d,key:r.key,L:r.L,x:lp.x}});
+  if(!best)return;
+  var t=SEL==='fridge'?(best.x-.36)/(best.L-.72):best.x/best.L;
+  commitPlace(SEL,best.key,t);
+}
+stage.addEventListener('pointerdown',function(e){
+  if(e.target!==canvas||e.button>0)return;
+  setNdc(e);downInfo={x:e.clientX,y:e.clientY,t:performance.now(),a:pickAppl(),moved:false};
+  if(SEL&&downInfo.a===SEL){dragging=true;controls.enabled=false;tween=null;e.stopPropagation();try{canvas.setPointerCapture(e.pointerId)}catch(x){}}
+},true);
+stage.addEventListener('pointermove',function(e){
+  if(e.target!==canvas)return;
+  if(downInfo&&(Math.abs(e.clientX-downInfo.x)>6||Math.abs(e.clientY-downInfo.y)>6))downInfo.moved=true;
+  setNdc(e);
+  if(dragging){var pt=new THREE.Vector3();if(ray.ray.intersectPlane(plane,pt))moveSelTo(pt);return}
+  if(e.pointerType==='mouse'){var a=pickAppl();canvas.style.cursor=a?(a===SEL?'grab':'pointer'):''}
+});
+function endPtr(e){
+  if(dragging){dragging=false;controls.enabled=true;try{canvas.releasePointerCapture(e.pointerId)}catch(x){}}
+  if(downInfo&&!downInfo.moved&&performance.now()-downInfo.t<600){setSel(downInfo.a&&downInfo.a!==SEL?downInfo.a:null)}
+  downInfo=null;
+}
+stage.addEventListener('pointerup',endPtr,true);stage.addEventListener('pointercancel',function(e){if(dragging){dragging=false;controls.enabled=true}downInfo=null},true);
+function fmt(n){return (Math.round(n/100)*100).toLocaleString('en-US')}
+function renderQuote(){
+  var T=LAST.total;
+  $('#price-total').innerHTML='<span class="num">'+fmt(T)+'</span> ج.م';
+  var bk=$('#breakdown');bk.innerHTML='';
+  LAST.rows.forEach(function(r){var li=document.createElement('li');var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('span');b.className='num';b.textContent=fmt(r[1])+' ج.م';li.appendChild(a);li.appendChild(b);bk.appendChild(li)});
+  var li=document.createElement('li');li.className='t';var a=document.createElement('span');a.textContent='الإجمالي التقديري';var b=document.createElement('span');b.className='num';b.textContent=fmt(T)+' ج.م';li.appendChild(a);li.appendChild(b);bk.appendChild(li);
+  var sm=$('#summary');sm.innerHTML='';
+  [['أبعاد الغرفة',S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م'],['الشكل',byId(LAYOUTS,S.layout).n],['لون الدواليب',byId(FINISHES,S.finish).n],['سطح الشغل',byId(TOPS,S.top).n],['المقابض',byId(HANDLES,S.handle).n],['الأرضية',byId(FLOORS,S.floor).n],['وحدات علوية',S.uppers?'نعم':'لا'],['ثلاجة',S.fridge?'نعم':'لا'],['جزيرة',S.island?'نعم':'لا']].forEach(function(r){
+    var dt=document.createElement('dt');dt.textContent=r[0];var dd=document.createElement('dd');dd.textContent=r[1];sm.appendChild(dt);sm.appendChild(dd)});
+  updateMsg();
+}
+function buildText(){
+  var n=$('#cust-name').value.trim(),p=$('#cust-phone').value.trim();
+  var L=['طلب عرض سعر مطبخ ألوميتال — '+CONFIG.brand];
+  if(n)L.push('الاسم: '+n);if(p)L.push('الموبايل: '+p);
+  L.push('أبعاد الغرفة: '+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م','الشكل: '+byId(LAYOUTS,S.layout).n,'لون الدواليب: '+byId(FINISHES,S.finish).n,'سطح الشغل: '+byId(TOPS,S.top).n,'المقابض: '+byId(HANDLES,S.handle).n,'الأرضية: '+byId(FLOORS,S.floor).n,'وحدات علوية: '+(S.uppers?'نعم':'لا'),'ثلاجة: '+(S.fridge?'نعم':'لا'),'جزيرة: '+(S.island?'نعم':'لا'),'التقدير المبدئي: حوالي '+fmt(LAST.total)+' ج.م (تقديري)');
+  return L.join('\n');
+}
+function updateMsg(){
+  var t=buildText();$('#quote-msg').value=t;
+  var wa=$('#wa-btn');if(/^\d{8,15}$/.test(CONFIG.whatsapp)){wa.hidden=false;wa.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(t)}
+}
+$('#cust-name').addEventListener('input',updateMsg);$('#cust-phone').addEventListener('input',updateMsg);
+$('#copy-btn').addEventListener('click',function(){
+  var t=$('#quote-msg').value,st=$('#copy-state');
+  function ok(){st.textContent='اتنسخ ✓'}
+  function fb(){var ta=$('#quote-msg');ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){st.textContent='حدد النص وانسخه يدوي'}ta.setAttribute('readonly','')}
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+});
+
+/* --- camera --- */
+function pose(name){
+  var cx=S.width/2,cz=S.depth/2,R=Math.max(S.width,S.depth);
+  if(name==='top')return {p:[cx,R*1.7+1.5,cz+.01],t:[cx,0,cz]};
+  if(name==='front')return {p:[cx,1.45,S.depth+R*.55+1.0],t:[cx,1.15,cz*.4]};
+  return {p:[cx+S.width*.34,2.7+R*.25,S.depth+R*.95+1.3],t:[cx,.8,cz*.7]};
+}
+var tween=null,curCam='3d';
+function goCam(name,instant){
+  var ps=pose(name),v=new THREE.Vector3();
+  if(instant){camera.position.set(ps.p[0],ps.p[1],ps.p[2]);controls.target.set(ps.t[0],ps.t[1],ps.t[2]);controls.update();return}
+  tween={t0:performance.now(),a:camera.position.clone(),b:new THREE.Vector3(ps.p[0],ps.p[1],ps.p[2]),ta:controls.target.clone(),tb:new THREE.Vector3(ps.t[0],ps.t[1],ps.t[2])};
+}
+document.querySelectorAll('[data-cam]').forEach(function(b){b.addEventListener('click',function(){
+  curCam=b.dataset.cam;document.querySelectorAll('[data-cam]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});goCam(curCam)})});
+controls.addEventListener('start',function(){tween=null});
+
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
+var visible=true;if(window.IntersectionObserver)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(stage);
+function loop(now){
+  requestAnimationFrame(loop);
+  if(!visible){MEAS.last=0;return}
+  if(MEAS.on&&now>MEAS.from){if(MEAS.last){var dt=now-MEAS.last;if(dt<500){MEAS.t+=dt;MEAS.n++}}MEAS.last=now;if(MEAS.t>1600){var fps=MEAS.n/(MEAS.t/1000);MEAS.on=false;autoAdjust(fps)}}
+  if(tween){var k=Math.min(1,(now-tween.t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camera.position.lerpVectors(tween.a,tween.b,e);controls.target.lerpVectors(tween.ta,tween.tb,e);if(k>=1)tween=null}
+  controls.update();renderer.render(scene,camera);
+}
+window.__kitchen={S:S,rebuild:rebuild,update:update,goCam:goCam,renderOnce:function(){resize();controls.update();renderer.render(scene,camera)}};
+
+normalize();syncUI();applyQuality(QMODE==='auto'?startLevel():QMODE,true);rebuild();goCam('3d',true);if(QMODE==='auto')startMeasure();$('#load').hidden=true;requestAnimationFrame(loop);
+
+/* ============ المساعد الذكي ============ */
+var sampleFn=null,history=[],busy=false,msgs=$('#msgs');
+function bubble(cls,text){var d=document.createElement('div');d.className='bub '+cls;d.dir='auto';d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+bubble('a','أهلاً! أنا مساعد الورشة. اسألني عن أنواع الألوميتال والتصميم والمقاسات، أو قولي عايز تغيّر إيه في المطبخ وأنا أغيّره قدامك.');
+['اقترح عليا مطبخ مودرن لغرفة 3.5 × 3 متر','غيّر اللون لكحلي وخلّيه بدون مقابض','إيه مميزات الألوميتال عن الخشب في المطابخ؟','ضيف جزيرة في النص'].forEach(function(t){
+  var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){send(t)});$('#sugg').appendChild(b)});
+(async function(){try{if(window.claude&&window.claude.use)sampleFn=await window.claude.use('sample')}catch(e){sampleFn=null}})();
+
+var SYS='إنت مساعد ذكي لورشة مطابخ ألوميتال (ألومنيوم) في مصر، جوه موقع بيعرض المطبخ 3D للعميل. رد بالعامية المصرية مع المصطلحات الإنجليزية الفنية زي ما الناس بتتكلم، وخلي الرد قصير ومباشر (٢ إلى ٥ جمل) من غير تنسيق مارك داون.\n'
++'لو العميل طلب تغيير في التصميم (لون، شكل، أبعاد، مقابض، جزيرة، إلخ) استخدم أداة update_kitchen فعلاً، وبعدين قوله اللي اتغيّر باختصار. لو طلب اقتراح تصميم لمقاس معين، طبّقه بالأداة واشرح ليه.\n'
++'معلومات تقدر تعتمد عليها: الألوميتال مابيتأثرش بالرطوبة والمية ولا بيتنفّخ زي الـ MDF، وضد السوس والصدأ مع المعالجة الصح، وعمره طويل ويتنضف بسهولة؛ عيبه إن شكله الصناعي محتاج اختيار ألوان وتشطيبات كويسة وإن التصميمات المنحنية محدودة.\n'
++'قواعد تصميم عامة: عرض الممر بين الوحدات من ٩٠ لـ ١٢٠ سم، ارتفاع التوب حوالي ٨٦ سم، المسافة بين الهوب والشفاط ٦٠ لـ ٧٠ سم، مثلث الشغل (حوض – هوب – ثلاجة) يكون مريح من غير مسافات طويلة. الجزيرة محتاجة عمق غرفة ٣.٤ م أو أكتر.\n'
++'الأسعار: الموقع بيحسب تقدير مبدئي تجريبي (هتلاقيه في نتيجة الأداة). ماتخترعش أسعار تانية ولا مدد تسليم ولا ضمانات، وقول دايماً إن السعر النهائي بعد المعاينة والقياس في المكان. لو سألك عن حاجة مش متأكد منها قول إن الورشة هتأكدها.';
+var TOOL={name:'update_kitchen',description:'Change the 3D kitchen design shown to the customer. Pass only the fields to change. Dimensions are in meters.',inputSchema:{type:'object',properties:{
+  layout:{type:'string',enum:ids(LAYOUTS),description:'straight | L | U'},
+  width:{type:'number',description:'room width m, 2.4-6.5'},depth:{type:'number',description:'room depth m, 2.4-5.5'},
+  finish:{type:'string',enum:ids(FINISHES)},top:{type:'string',enum:ids(TOPS)},handle:{type:'string',enum:ids(HANDLES),description:'profile = handleless aluminium profile'},
+  floor:{type:'string',enum:ids(FLOORS)},wall:{type:'string',enum:ids(WALLS)},
+  uppers:{type:'boolean'},fridge:{type:'boolean'},island:{type:'boolean'},night:{type:'boolean'},
+  fridge_run:{type:'string',enum:['back','left','right']},fridge_pos:{type:'number',description:'0..1 along the wall; back wall: 0=left end,1=right end; side walls: 0=near the room entrance,1=back corner'},
+  sink_run:{type:'string',enum:['back','left','right']},sink_pos:{type:'number'},hob_run:{type:'string',enum:['back','left','right']},hob_pos:{type:'number',description:'cooktop + oven position, same scale'}},additionalProperties:false},
+  execute:function(inp){
+    var warn=[];inp=inp||{};
+    ['layout','finish','top','handle','floor','wall'].forEach(function(k){if(inp[k]!=null){var list={layout:LAYOUTS,finish:FINISHES,top:TOPS,handle:HANDLES,floor:FLOORS,wall:WALLS}[k];if(ids(list).indexOf(inp[k])>=0)S[k]=inp[k];else warn.push('bad '+k)}});
+    ['width','depth'].forEach(function(k){if(typeof inp[k]==='number'&&isFinite(inp[k]))S[k]=inp[k]});
+    ['uppers','fridge','night'].forEach(function(k){if(typeof inp[k]==='boolean')S[k]=inp[k]});
+    if(typeof inp.island==='boolean'){S.island=inp.island;}
+    ['fridge','sink','hob'].forEach(function(k){if(inp[k+'_run']!=null||typeof inp[k+'_pos']==='number'){var cur=resolvePlace()[k];var rr=inp[k+'_run']||cur.run;if(!runsAvail()[rr]){warn.push(k+': wall '+rr+' does not exist in this layout');rr=cur.run}
+      if(S.placeAuto){S.place=resolvePlace();S.placeAuto=false}S.place[k]={run:rr,t:Math.max(0,Math.min(1,typeof inp[k+'_pos']==='number'?inp[k+'_pos']:cur.t))}}});
+    normalize();
+    if(inp.island===true&&!S.island)warn.push('island not possible: needs depth >= 3.4 m and enough width');
+    syncUI();rebuild();
+    return {ok:true,state:Object.assign({},S,{place:resolvePlace()}),estimate_egp:Math.round(LAST.total/100)*100,warnings:warn};
+  }};
+async function send(text){
+  text=(text||'').trim();if(busy||!text)return;
+  if(!sampleFn){bubble('u',text);bubble('a','المساعد مش متاح في العرض ده. جرّب تفتح الصفحة من لينك الموقع نفسه.');return}
+  busy=true;$('#chat-send').disabled=true;$('#chat-input').value='';
+  bubble('u',text);var out=bubble('a','…');
+  var input=history.slice(-10).concat([{role:'user',content:SYS+'\n\nالحالة الحالية للمطبخ (JSON): '+JSON.stringify(Object.assign({},S,{place:resolvePlace()}))+'\n\nرسالة العميل:\n'+text}]);
+  try{
+    var r=await sampleFn(input,{cache:false,tools:[TOOL],onText:function(e){if(e&&e.text){out.textContent=e.text;msgs.scrollTop=msgs.scrollHeight}}});
+    var t=((r&&r.text)||'').trim()||'تمام، اتعدّل ✓';out.textContent=t;history.push({role:'user',content:text},{role:'assistant',content:t});
+  }catch(e){
+    out.textContent=e&&e.code==='not_granted'?'محتاج موافقتك علشان المساعد يشتغل.':e&&e.code==='rate_limited'?'الطلبات كترت، استنى شوية وجرّب تاني.':'حصلت مشكلة، جرّب تاني.';
+  }
+  busy=false;$('#chat-send').disabled=false;msgs.scrollTop=msgs.scrollHeight;
+}
+$('#chat-form').addEventListener('submit',function(e){e.preventDefault();send($('#chat-input').value)});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
