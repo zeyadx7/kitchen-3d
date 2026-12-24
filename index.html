@@ -139,8 +139,8 @@ body.home:not(.locked) #home{display:block}
 <div class="sec cli"><h3>تصميم مطبخك <small id="cli-name"></small></h3><div class="cap">دي معاينة التصميم اللي الورشة جهّزته. تقدر تجرّب ألوان تانية (الدواليب والسطح والأرضية والحيطة)، ودوس على أي دولاب يفتح. لو عايز ترجع لتصميم الورشة دوس على الزرار.</div><div class="chips" style="margin-block-start:8px"><button type="button" class="chip" id="cli-reset">↺ رجّع تصميم الورشة</button></div><div class="cap" id="cli-msg"></div></div>
 <div class="sec adm"><h3>شكل المطبخ</h3><div class="seg" id="layouts" role="radiogroup" aria-label="شكل المطبخ"></div></div>
 <div class="sec adm"><h3>أبعاد الغرفة <small>بالمتر</small></h3>
-<div class="rng"><label for="width">العرض</label><input type="range" id="width" min="2.4" max="6.5" step="0.1"><output id="width-o" class="num"></output></div>
-<div class="rng"><label for="depth">العمق</label><input type="range" id="depth" min="2.4" max="5.5" step="0.1"><output id="depth-o" class="num"></output></div>
+<div class="rng"><label for="width">العرض</label><input type="range" id="width" min="2.4" max="6.5" step="0.1"><output id="width-o" class="cn"></output></div>
+<div class="rng"><label for="depth">العمق</label><input type="range" id="depth" min="2.4" max="5.5" step="0.1"><output id="depth-o" class="cn"></output></div>
 </div>
 <div class="sec"><h3>لون الدواليب <small>ألوميتال</small></h3><div class="sw" id="finishes" role="radiogroup" aria-label="لون الدواليب"></div><div class="cap" id="finish-name"></div></div>
 <div class="sec"><h3>سطح الشغل (التوب)</h3><div class="sw" id="tops" role="radiogroup" aria-label="سطح الشغل"></div><div class="cap" id="top-name"></div></div>
@@ -152,9 +152,9 @@ body.home:not(.locked) #home{display:block}
 <div class="acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-block-start:8px"><button type="button" class="chip" id="cab-openall">افتح كل الدواليب</button><button type="button" class="chip" id="cab-closeall">اقفل الكل</button></div>
 <div class="cabbox" id="cabbox" hidden>
 <h4><span id="cab-title"></span></h4>
-<div class="rw"><label for="cab-w">العرض</label><input type="range" id="cab-w" min="30" max="120" step="1" dir="ltr"><output id="cab-w-o" class="num"></output></div>
-<div class="rw" id="cab-hrow"><label for="cab-h">الارتفاع</label><input type="range" id="cab-h" step="1" dir="ltr"><output id="cab-h-o" class="num"></output></div>
-<div class="rw" id="cab-drow"><label for="cab-d">العمق</label><input type="range" id="cab-d" step="1" dir="ltr"><output id="cab-d-o" class="num"></output></div>
+<div class="rw"><label for="cab-w">العرض</label><input type="range" id="cab-w" min="30" max="120" step="1" dir="ltr"><output id="cab-w-o" class="cn"></output></div>
+<div class="rw" id="cab-hrow"><label for="cab-h">الارتفاع</label><input type="range" id="cab-h" step="1" dir="ltr"><output id="cab-h-o" class="cn"></output></div>
+<div class="rw" id="cab-drow"><label for="cab-d">العمق</label><input type="range" id="cab-d" step="1" dir="ltr"><output id="cab-d-o" class="cn"></output></div>
 <div class="cap" id="cab-lock" hidden>الحوض والفرن مقاساتهم ثابتة (العرض بس بيتغير).</div>
 <div id="cab-doorbox"><div class="lab">شكل الباب</div><div class="chips" id="cab-doors" role="radiogroup" aria-label="شكل الباب"></div>
 <div id="cab-hingebox"><div class="lab">مكان المفصلة (الباب بيتفتح من)</div><div class="chips" id="cab-hinges" role="radiogroup" aria-label="مكان المفصلة"></div></div></div>
@@ -172,9 +172,9 @@ body.home:not(.locked) #home{display:block}
 <div class="sec adm"><h3>الشباك <small>تحته تقدر تحط دواليب</small></h3>
 <div class="rw" style="grid-template-columns:62px 1fr"><label for="win-wall">الحيطة</label><select id="win-wall" style="inline-size:100%"><option value="auto">تلقائي (حيطة فاضية)</option><option value="back">الحيطة اللي قدامك</option><option value="left">الحيطة الشمال</option><option value="right">الحيطة اليمين</option><option value="none">من غير شباك</option></select></div>
 <div id="win-rows">
-<div class="rw"><label for="win-sill">ارتفاعه عن الأرض</label><input type="range" id="win-sill" min="40" max="140" step="1" dir="ltr"><output id="win-sill-o" class="num"></output></div>
-<div class="rw"><label for="win-w">عرضه</label><input type="range" id="win-w" min="50" max="240" step="5" dir="ltr"><output id="win-w-o" class="num"></output></div>
-<div class="rw"><label for="win-pos">مكانه على الحيطة</label><input type="range" id="win-pos" min="0" max="100" step="1" dir="ltr"><output id="win-pos-o" class="num"></output></div>
+<div class="rw"><label for="win-sill">ارتفاعه عن الأرض</label><input type="range" id="win-sill" min="40" max="140" step="1" dir="ltr"><output id="win-sill-o" class="cn"></output></div>
+<div class="rw"><label for="win-w">عرضه</label><input type="range" id="win-w" min="50" max="240" step="5" dir="ltr"><output id="win-w-o" class="cn"></output></div>
+<div class="rw"><label for="win-pos">مكانه على الحيطة</label><input type="range" id="win-pos" min="0" max="100" step="1" dir="ltr"><output id="win-pos-o" class="cn"></output></div>
 <div class="cap" id="win-note"></div></div></div>
 <div class="sec adm"><h3>إضافات</h3>
 <label class="tg"><span>وحدات علوية (علوي)</span><input type="checkbox" id="chk-uppers"></label>
@@ -248,10 +248,32 @@ body.home:not(.locked) #home{display:block}
 <div class="hint">دوس على أي دولاب يفتح • الثلاجة والحوض تتحرك بالسحب • لفّ بالسحب • قرّب بالسكرول</div>
 <div class="selbar" id="selbar" hidden><span id="seltxt"></span><button type="button" id="sel-off">تمام</button></div>
 <div class="dims" id="dims"></div>
-<div class="pricebar"><div><small>تقدير مبدئي للمطبخ</small><strong id="price-total">—</strong></div><div style="display:flex;gap:8px;align-items:center"><button type="button" class="chip" id="shot-btn" title="بيطلع صورة PNG عالية الدقة من الزاوية اللي شايفها">📷 صورة واقعية</button><a class="btn" href="#quote" id="goquote">اطلب عرض سعر</a></div></div>
+<div class="pricebar"><div><small>تقدير مبدئي للمطبخ</small><strong id="price-total">—</strong></div><div style="display:flex;gap:8px;align-items:center"><button type="button" class="chip adm" id="cut-btn" title="جدول بكل القطع ومقاساتها للورشة">📋 قايمة القطع</button><button type="button" class="chip" id="shot-btn" title="بيطلع صورة PNG عالية الدقة من الزاوية اللي شايفها">📷 صورة واقعية</button><a class="btn" href="#quote" id="goquote">اطلب عرض سعر</a></div></div>
 <div class="load" id="load">جاري تحميل المجسّم…</div>
 </section>
 </main>
+<style>
+#cutm{position:fixed;inset:0;z-index:200;background:rgba(15,18,22,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+#cutm[hidden]{display:none}
+#cutm .box{background:var(--panel,#fff);color:var(--ink,#222);border-radius:16px;inline-size:min(960px,100%);max-block-size:94vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#cutm header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-block-end:1px solid var(--line,#ddd)}
+#cutm header h2{margin:0;font-size:1.1rem;flex:1}
+#cutm .body{overflow:auto;padding:12px 16px}
+#cutm table{inline-size:100%;border-collapse:collapse;font-size:.86rem;margin-block-end:14px}
+#cutm th,#cutm td{border:1px solid var(--line,#ddd);padding:5px 8px;text-align:start}
+#cutm th{background:rgba(127,127,127,.12)}
+#cutm td.cn{font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+#cutm table{table-layout:auto}
+#cutm h3{margin:12px 0 6px;font-size:.95rem}
+#cutm .sum{display:flex;gap:8px;flex-wrap:wrap;margin-block-end:8px}
+#cutm .sum span{background:rgba(127,127,127,.12);border-radius:10px;padding:6px 10px;font-weight:700;font-size:.85rem}
+#cutm .note{font-size:.78rem;opacity:.7}
+@media print{body.printcut>*:not(#cutm){display:none!important}body.printcut #cutm{position:static;background:none;padding:0}body.printcut #cutm .box{box-shadow:none;max-block-size:none;inline-size:100%}body.printcut #cutm header button{display:none}body.printcut #cutm .body{overflow:visible}}
+</style>
+<div id="cutm" hidden role="dialog" aria-modal="true" aria-label="قايمة القطع"><div class="box"><header><h2>📋 قايمة القطع</h2>
+<button type="button" class="chip" id="cut-mode">لكل دولاب</button><button type="button" class="chip" id="cut-print">🖨️ طباعة</button><button type="button" class="chip" id="cut-csv">⬇️ CSV</button><button type="button" class="chip" id="cut-copy">نسخ</button><button type="button" class="chip" id="cut-close">✕ إغلاق</button></header>
+<div class="body" id="cut-body"></div></div></div>
+
 
 <section class="quote" id="quote">
 <style>
@@ -398,7 +420,7 @@ function syncUI(){
   $('#island-hint').textContent=ii.ok?'':'محتاجة عمق غرفة 3.4 م أو أكتر ومساحة كفاية';
   $('#finish-name').textContent=byId(FINISHES,S.finish).n;$('#top-name').textContent=byId(TOPS,S.top).n;
   syncPlaceUI();
-  $('#dims').innerHTML='الغرفة <span class="num">'+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م</span>';
+  $('#dims').innerHTML='الغرفة <span class="cn">'+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م</span>';
 }
 var pending=false;
 function update(){normalize();syncUI();if(!pending){pending=true;requestAnimationFrame(function(){pending=false;rebuild()})}}
@@ -595,8 +617,14 @@ function cellWidths(key,n,Lr){
   if(free>0){m=(Lr-fx)/free;if(m<.3){m=.3;f=fx>0?Math.max(.1,(Lr-.3*free)/fx):1}}else f=Lr/fx;
   return cw.map(function(v){return v==null?m:v*f});
 }
+var PARTS=[],ACC={hinge:0,handle:0,slide:0,pin:0},CTX={run:'',ci:0,part:'b',name:''};
+function matC(){return 'جسم 18مم'}function matB(){return 'ظهر 12مم'}
+function matF(){return 'واجهة '+byId(FINISHES,S.finish).n+' 20مم'}
+function pt(nm,mat,a,b,q){PARTS.push({n:nm,m:mat,l:Math.round(Math.max(a,b)*1000),w:Math.round(Math.min(a,b)*1000),q:q||1,run:CTX.run,ci:CTX.ci,pa:CTX.part,cn:CTX.name})}
 function carcass(p,cx,y0,h,w,d,sh,top){
   var t=.018,m=MINN(),cy=y0+h/2,i;
+  pt('جنب',matC(),h,d-.02,2);pt(top?'قاع':'قاع',matC(),w-2*t,d-.04,1);if(top)pt('سقف',matC(),w-2*t,d-.04,1);
+  pt('ظهر',matB(),w-2*t,h,1);if(sh>0){pt('رف',matC(),w-2*t,d-.08,sh);ACC.pin+=4*sh}
   B(p,t,h,d-.02,m,cx-w/2+t/2,cy,(d-.02)/2);B(p,t,h,d-.02,m,cx+w/2-t/2,cy,(d-.02)/2);
   B(p,w-2*t,h,.012,m,cx,cy,.006,false);B(p,w-2*t,.018,d-.04,m,cx,y0+.009,(d-.04)/2,false);
   if(top)B(p,w-2*t,.018,d-.04,m,cx,y0+h-.009,(d-.04)/2,false);
@@ -615,6 +643,11 @@ function stepAnim(now){
 var animT=0;
 /* doors of one cabinet; y0..y1 = face span, zc = door plane */
 function mkDoors(p,key,type,hinge,cx,w,y0,y1,zc,zf,upper,fin){
+  var h=y1-y0;
+  if(type==='double'){pt('ضلفة',matF(),w/2-.002,h,2);ACC.hinge+=2*(h>1?3:2);ACC.handle+=2}
+  else if(type==='glass'){pt('ضلفة زجاج (إطار ألوميوم + زجاج مثلج)','ألوميوم/زجاج',w,h,1);ACC.hinge+=2}
+  else if(type==='up'){pt('ضلفة رفع',matF(),w,h,1);ACC.hinge+=2;ACC.handle+=1}
+  else{pt('ضلفة',matF(),w,h,1);ACC.hinge+=(h>1?3:2);ACC.handle+=1}
   var h=y1-y0,cy=(y0+y1)/2,dz=zf-zc,TH=1.75,sg;
   function leaf(px,lw,hg,glass){
     var pg=new THREE.Group();pg.position.set(px,cy,zc);p.add(pg);sg=hg==='L'?1:-1;
@@ -630,7 +663,9 @@ function mkDoors(p,key,type,hinge,cx,w,y0,y1,zc,zf,upper,fin){
 function mkDrawers(p,key,cx,w,y0,h,zc,zf,fin){
   var pr=[.38,.37,.25],yb=y0,m=MINN();
   for(var k=0;k<3;k++){
-    var hh=h*pr[k]-.004,dg=new THREE.Group();dg.position.set(cx,yb+hh/2,zc);p.add(dg);
+    var hh=h*pr[k]-.004,th0=Math.max(.06,hh*.6);
+    pt('وش درج',matF(),w,hh,1);pt('قاع درج',matB(),w-.07,.42,1);pt('جنب درج',matC(),.42,th0,2);pt('ضهر درج',matC(),w-.07,th0,1);ACC.slide+=1;ACC.handle+=1;
+    var dg=new THREE.Group();dg.position.set(cx,yb+hh/2,zc);p.add(dg);
     RB(dg,w,hh,.02,.003,fin,0,0,0);addH(dg,S.handle,0,w,hh/2,-hh/2,zf-zc,false);
     var th=Math.max(.06,hh*.6);
     B(dg,w-.07,.012,.42,m,0,-hh/2+.05,-.22,false);B(dg,.012,th,.42,m,w/2-.04,-hh/2+.05+th/2,-.22,false);B(dg,.012,th,.42,m,-w/2+.04,-hh/2+.05+th/2,-.22,false);B(dg,w-.07,th,.012,m,0,-hh/2+.05+th/2,-.43,false);
@@ -667,7 +702,9 @@ function buildRun(o){
   function topPart(len,mx,dh,dd,tall){
     var TYc=H0+dh,bh=(o.uppers?1.45:1.5)-(TYc+.04);
     B(g,len,H0,.02,MPLI(),mx,H0/2,dd-.07);B(g,len,H0,dd-.1,car,mx,H0/2,(dd-.1)/2,false);
+    CTX={run:o.key,ci:-3,part:'b',name:''};pt('سوكل (قاعدة)',matC(),len,H0,1);
     if(tall){RB(g,len,.02,dd,.003,fin,mx,TYc+.01,dd/2);return}
+    pt('سطح الشغل (40مم) — '+byId(TOPS,S.top).n,'سطح',len,dd+.025,1);
     RB(g,len,.04,dd+.025,.005,topMat(len,dd+.025),mx,TYc+.02,(dd+.025)/2);
     AO(g,len,.28,mx,.004,dd-.06+.14,-Math.PI/2,.55);
     function tile(xa,xb,y0,y1){
@@ -688,7 +725,7 @@ function buildRun(o){
       if(c.k==='r'){var mt=meta[c.i];topPart(c.w,c.x+c.w/2,mt.dh,mt.dd,mt.tall)}}
   });
   if(cur)topPart(cur.x1-cur.x0,(cur.x0+cur.x1)/2,BH,dp,false);
-  if(o.openEnd!=null){var ex=o.openEnd==='start'?-.01:Lr+(hasF?fw:0)+.01;RB(g,.02,H0+BH,dp+.02,.003,fin,ex,(H0+BH)/2,(dp+.02)/2);if(o.uppers)RB(g,.02,.7,.35,.003,fin,ex,1.8,.175)}
+  if(o.openEnd!=null){CTX={run:o.key,ci:-1,part:'b',name:'جنب نهاية'};pt('جنب نهاية سفلي',matF(),H0+BH,dp+.02,1);if(o.uppers)pt('جنب نهاية علوي',matF(),.7,.35,1);var ex=o.openEnd==='start'?-.01:Lr+(hasF?fw:0)+.01;RB(g,.02,H0+BH,dp+.02,.003,fin,ex,(H0+BH)/2,(dp+.02)/2);if(o.uppers)RB(g,.02,.7,.35,.003,fin,ex,1.8,.175)}
   var regX={},topY={};
   cells.forEach(function(c){
     var cx=c.x+c.w/2;
@@ -696,12 +733,13 @@ function buildRun(o){
       RB(gF,.7,1.88,.6,.012,MSTEEL(),cx,.945,.3);B(gF,.7,.006,.005,MBLK(),cx,.68,.602,false);
       [[1.25,.55],[.42,.32]].forEach(function(qq){CYL(gF,.009,.009,qq[1],MCHROME(),cx-.28,qq[0],.64,12);[-1,1].forEach(function(s){var st=CYL(gF,.005,.005,.04,MCHROME(),cx-.28,qq[0]+s*(qq[1]/2-.03),.62,8);st.rotation.x=Math.PI/2})});
       AO(gF,.76,.28,cx,.004,.74,-Math.PI/2,.5);LABELS.push({run:o.key,x:cx,y:1.88,ay:.95,z:.6,t:'ثلاجة '+Math.round(c.w*100)+'×188'});
-      if(o.uppers&&!winHit(c.x,c.x+c.w)){B(gF,.7,.3,.55,car,cx,2.05,.275);RB(gF,.7,.018,.57,.003,fin,cx,2.209,.285);RB(gF,.69,.296,.02,.003,fin,cx,2.05,.56);addH(gF,S.handle,cx,.69,2.2,1.9,.57,true)}
+      if(o.uppers&&!winHit(c.x,c.x+c.w)){CTX={run:o.key,ci:-2,part:'u',name:'فوق الثلاجة'};pt('جنب',matC(),.3,.55,2);pt('قاع/سقف',matC(),.7-.036,.55,2);pt('ظهر',matB(),.7-.036,.3,1);pt('ضلفة',matF(),.69,.296,1);ACC.hinge+=2;ACC.handle+=1;B(gF,.7,.3,.55,car,cx,2.05,.275);RB(gF,.7,.018,.57,.003,fin,cx,2.209,.285);RB(gF,.69,.296,.02,.003,fin,cx,2.05,.56);addH(gF,S.handle,cx,.69,2.2,1.9,.57,true)}
       return;
     }
     var ci=c.i,mt=meta[ci],isH=mt.isH,isS=mt.isS,isO=mt.isO,isW=mt.isW,mw=c.w,w=mw-.004,dh=mt.dh,dd=mt.dd,TYc=H0+dh,zc=dd+.01,zf=dd+.02;regX[ci]=cx;topY[ci]=mt.tall?-1:TYc+.04;
+    CTX={run:o.key,ci:ci,part:'b',name:isO?'فرن':(isS?'حوض':(isH?'هوب':''))};
     var tg=isW?gW:(isO?gO:(isH?gH:(isS?gS:g)));
-    if(isW){LABELS.push({run:o.key,x:cx,y:TYc+.04,ay:(H0+TYc)/2,z:.6,t:'غسالة '+Math.round(mw*100)});
+    if(isW){CTX.name='غسالة';if(mw-.004>Math.min(mw-.01,.6)+.01)pt('فيلر جنب الغسالة',matF(),TYc-H0-.004,(mw-.004-Math.min(mw-.01,.6))/2,2);LABELS.push({run:o.key,x:cx,y:TYc+.04,ay:(H0+TYc)/2,z:.6,t:'غسالة '+Math.round(mw*100)});
       var wwd=Math.min(mw-.01,.6),wbh=TYc-H0-.004,wm=std('washbody',{color:0xf0f0ee,roughness:.32,metalness:.08});
       B(gW,wwd,wbh,.56,wm,cx,H0+wbh/2,.29);
       if(mw-.004>wwd+.01){var fw2=(mw-.004-wwd)/2;[-1,1].forEach(function(sg){RB(gW,fw2,wbh,.58,.003,fin,cx+sg*(wwd/2+fw2/2),H0+wbh/2,.29)})}
@@ -746,6 +784,7 @@ function buildRun(o){
       var hw=Math.min(.9,mw);RB(gH,hw,.05,.5,.008,MSTEEL(),cx,1.525,.25);B(gH,hw-.06,.004,.44,MBLK(),cx,1.499,.25,false);
       RB(gH,.28,2.7-1.55,.25,.006,MSTEEL(),cx,(1.55+2.7)/2,.125);
     }else if(o.uppers&&TYc<1.2&&!winHit(c.x,c.x+c.w)){
+      CTX={run:o.key,ci:ci,part:'u',name:''};
       var uKey=o.key+':'+ci+':u',uc=S.cab[uKey]||{},uh=typeof uc.h==='number'?clampN(uc.h,.3,1):.7,ud=typeof uc.d==='number'?clampN(uc.d,.2,.45):.33,y0=1.45,y1=y0+uh;
       var gl=n>3&&ci%4===2,udoor=uc.door||(gl?'glass':(mw>=.75?'double':'single')),uhin=uc.hinge||(ci%2?'R':'L');
       var ug=newCell(g,uKey,cx,(y0+y1)/2,ud/2,mw,uh,ud);
@@ -809,7 +848,7 @@ function autoAdjust(fps){
 var root=new THREE.Group();scene.add(root);var tmp=[];
 function clearRoot(){
   while(root.children.length)root.remove(root.children[0]);
-  tmp.forEach(function(t){t.dispose()});tmp=[];ANIM=[];CELLS={};LABELS=[];GEO.forEach(function(g){g.dispose()});GEO=[];GK={};
+  tmp.forEach(function(t){t.dispose()});tmp=[];ANIM=[];CELLS={};LABELS=[];PARTS=[];ACC={hinge:0,handle:0,slide:0,pin:0};GEO.forEach(function(g){g.dispose()});GEO=[];GK={};
 }
 function wallGroup(x,z,ry){var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;root.add(g);return g}
 function rebuild(){
@@ -1048,7 +1087,7 @@ stage.addEventListener('pointerup',endPtr,true);stage.addEventListener('pointerc
 function fmt(n){return (Math.round(n/100)*100).toLocaleString('en-US')}
 function renderQuote(){
   var T=LAST.total;
-  $('#price-total').innerHTML='<span class="num">'+fmt(T)+'</span> ج.م';
+  $('#price-total').innerHTML='<span class="cn">'+fmt(T)+'</span> ج.م';
   var bk=$('#breakdown');bk.innerHTML='';
   LAST.rows.forEach(function(r){var li=document.createElement('li');var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('span');b.className='num';b.textContent=fmt(r[1])+' ج.م';li.appendChild(a);li.appendChild(b);bk.appendChild(li)});
   var li=document.createElement('li');li.className='t';var a=document.createElement('span');a.textContent='الإجمالي التقديري';var b=document.createElement('span');b.className='num';b.textContent=fmt(T)+' ج.م';li.appendChild(a);li.appendChild(b);bk.appendChild(li);
@@ -1093,6 +1132,62 @@ document.querySelectorAll('[data-cam]').forEach(function(b){b.addEventListener('
   curCam=b.dataset.cam;document.querySelectorAll('[data-cam]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});goCam(curCam)})});
 controls.addEventListener('start',function(){tween=null});
 
+
+/* ---------- cut list ---------- */
+var CUTMODE='all';
+function cutAgg(){
+  var mp={},ks=[];
+  PARTS.forEach(function(r){var k=r.m+'|'+r.n+'|'+r.l+'|'+r.w;if(!mp[k]){mp[k]={m:r.m,n:r.n.replace(/ — .*/,''),l:r.l,w:r.w,q:0,where:{}};ks.push(k)}mp[k].q+=r.q;var wn=cutWhere(r);mp[k].where[wn]=1});
+  var arr=ks.map(function(k){return mp[k]});arr.sort(function(a,b){return a.m<b.m?-1:a.m>b.m?1:(b.l-a.l)||(b.w-a.w)});return arr;
+}
+function cutWhere(r){
+  if(r.ci===-3)return RUN_NAMES[r.run]+' (سوكل وسطح)';if(r.ci===-1)return RUN_NAMES[r.run]+' (نهاية)';if(r.ci===-2)return 'فوق الثلاجة';
+  if(r.ci==null||r.ci<0)return '—';
+  if(r.n.indexOf('سوكل')===0||r.n.indexOf('سطح')===0)return RUN_NAMES[r.run];
+  return RUN_NAMES[r.run]+' #'+(r.ci+1)+(r.pa==='u'?' علوي':' سفلي')+(r.cn?' ('+r.cn+')':'');
+}
+function esc2(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function cutModel(){
+  var agg=cutAgg(),tot=0,area=0;
+  agg.forEach(function(a){tot+=a.q;area+=a.q*a.l*a.w/1e6});
+  return {agg:agg,tot:tot,area:area,sheets:Math.ceil(area*1.15/2.98)};
+}
+function cutHTML(){
+  var M=cutModel(),h='',proj=(typeof PNAME==='string'&&PNAME)?PNAME:'';
+  h+='<div class="sum"><span>'+(proj?esc2(proj)+' — ':'')+'إجمالي القطع: '+M.tot+'</span><span>المساحة: '+M.area.toFixed(2)+' م²</span><span>ألواح 2.44×1.22 (بهالك 15%): ≈ '+M.sheets+'</span></div>';
+  if(CUTMODE==='all'){
+    var cur=null;
+    M.agg.forEach(function(a){
+      if(a.m!==cur){if(cur!==null)h+='</tbody></table>';cur=a.m;h+='<h3>'+esc2(a.m)+'</h3><table><thead><tr><th>القطعة</th><th>الطول×العرض (مم)</th><th>العدد</th><th>مكانها</th></tr></thead><tbody>'}
+      var wh=Object.keys(a.where);var wt=wh.length>2?wh.length+' مكان (التفاصيل في CSV أو "لكل دولاب")':wh.join('، ');
+      h+='<tr><td>'+esc2(a.n)+'</td><td class="cn"><bdi dir="ltr">'+a.l+' × '+a.w+'</bdi></td><td class="cn">'+a.q+'</td><td>'+esc2(wt)+'</td></tr>'});
+    if(cur!==null)h+='</tbody></table>';
+  }else{
+    var g={},ord=[];PARTS.forEach(function(r){var k=cutWhere(r);if(!g[k]){g[k]=[];ord.push(k)}g[k].push(r)});
+    ord.forEach(function(k){h+='<h3>'+esc2(k)+'</h3><table><thead><tr><th>القطعة</th><th>الخامة</th><th>الطول×العرض (مم)</th><th>العدد</th></tr></thead><tbody>';
+      g[k].forEach(function(r){h+='<tr><td>'+esc2(r.n)+'</td><td>'+esc2(r.m)+'</td><td class="cn"><bdi dir="ltr">'+r.l+' × '+r.w+'</bdi></td><td class="cn">'+r.q+'</td></tr>'});h+='</tbody></table>'});
+  }
+  h+='<h3>إكسسوارات (تقديري)</h3><table><tbody><tr><td>مفصلات</td><td class="cn">'+ACC.hinge+'</td></tr><tr><td>أيادي / مقابض</td><td class="cn">'+ACC.handle+'</td></tr><tr><td>سكك أدراج (طقم)</td><td class="cn">'+ACC.slide+'</td></tr><tr><td>مسامير رفوف</td><td class="cn">'+ACC.pin+'</td></tr></tbody></table>';
+  var ap=['الأجهزة (مش من تصنيع الورشة): '];var al=[];if(S.fridge)al.push('ثلاجة 72×188');al.push('فرن','هوب');al.push('حوض');if(S.washer)al.push('غسالة');
+  h+='<p class="note">'+ap[0]+al.join('، ')+'</p><p class="note">المقاسات مقروءة من الموديل (سمك الجسم 18مم، الضهر 12مم، الواجهة 20مم) — القطع تقريبية وراجعها قبل القص. أطوال/عرض مقاسات الأدراج والرفوف بدون الدهانات أو الحواف.</p>';
+  return h;
+}
+function cutCSV(){
+  var M=cutModel(),L=['الخامة,القطعة,الطول (مم),العرض (مم),العدد,المكان'];
+  function q(t){return '"'+String(t).replace(/"/g,'""')+'"'}
+  M.agg.forEach(function(a){L.push([q(a.m),q(a.n),a.l,a.w,a.q,q(Object.keys(a.where).join(' | '))].join(','))});
+  L.push('');L.push('مفصلات,'+ACC.hinge);L.push('مقابض,'+ACC.handle);L.push('سكك أدراج,'+ACC.slide);L.push('مسامير رفوف,'+ACC.pin);
+  return L.join('\n');
+}
+function cutOpen(){CUTMODE='all';$('#cut-mode').textContent='لكل دولاب';$('#cut-body').innerHTML=cutHTML();$('#cutm').hidden=false}
+$('#cut-btn').addEventListener('click',cutOpen);
+$('#cut-close').addEventListener('click',function(){$('#cutm').hidden=true});
+$('#cutm').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+$('#cut-mode').addEventListener('click',function(){CUTMODE=CUTMODE==='all'?'cab':'all';this.textContent=CUTMODE==='all'?'لكل دولاب':'مجمّعة';$('#cut-body').innerHTML=cutHTML()});
+$('#cut-print').addEventListener('click',function(){document.body.classList.add('printcut');var done=function(){document.body.classList.remove('printcut');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print()});
+$('#cut-csv').addEventListener('click',function(){
+  var b=new Blob(['\ufeff'+cutCSV()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cut-list.csv';document.body.appendChild(a);a.click();a.remove()});
+$('#cut-copy').addEventListener('click',function(){var t=cutCSV(),btn=this;try{navigator.clipboard.writeText(t).then(function(){btn.textContent='✓ اتنسخ';setTimeout(function(){btn.textContent='نسخ'},1500)})}catch(e){}});
 function shootPhoto(){
   var btn=$('#shot-btn');btn.disabled=true;var t0=btn.textContent;btn.textContent='بجهّز الصورة…';
   setTimeout(function(){var ok=true;try{doShot()}catch(e){ok=false;try{applyQuality(QLEVEL)}catch(x){}}
