@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <div id="home"><div class="hwrap">
 <div class="hbar"><h2 style="margin:0;flex:1;font-size:1.3rem">مشاريع العملاء</h2><span class="cap" id="home-count"></span><button type="button" class="chip" id="home-logout">تسجيل خروج</button></div>
 <div class="cap" id="acc-line" role="status"></div>
-<div class="card" id="admin-card" hidden><h2 style="font-size:1rem">لوحة الأدمن — اشتراكات الورش</h2><button type="button" class="chip" id="admin-load">عرض / تحديث</button><div id="admin-list"></div></div>
+<div class="card" id="admin-card" hidden><h2 style="font-size:1rem">لوحة الأدمن — اشتراكات الورش</h2><div class="hbar"><button type="button" class="chip" id="admin-load">عرض / تحديث</button><button type="button" class="chip" id="admin-xlsx">تنزيل <bdi>Excel</bdi></button></div><div class="cap" id="admin-status" role="status"></div><div id="admin-list"></div></div>
 <div class="card"><div class="hbar"><input type="text" id="home-name" dir="auto" placeholder="اسم العميل / المشروع الجديد" aria-label="اسم المشروع الجديد" style="flex:1;min-inline-size:160px"><button type="button" class="btn" id="home-new">＋ مشروع جديد</button></div>
 <label class="tg"><span>اخفي المشاريع اللي خلصت</span><input type="checkbox" id="home-hide"></label>
 <div id="home-list"></div><div class="cap" id="home-empty" hidden>لسه مفيش مشاريع. اكتب اسم العميل وأضف.</div>
@@ -1498,13 +1498,32 @@ function adminList(){
       [d.name,d.email,d.whatsapp,d.blocked?'متوقف':!d.paidUntil?'مستني التفعيل':on?'شغال لحد '+dstr(end):'خلص '+dstr(end)].forEach(function(t,i){if(!t)return;var l=document.createElement('div');if(i===1||i===2){var b=document.createElement('bdi');b.dir='ltr';b.textContent=t;l.appendChild(b)}else l.textContent=t;if(i)l.className='cap';info.appendChild(l)});
       r.appendChild(info);
       function act(label,ask,data){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.addEventListener('click',function(){if(!confirm(ask))return;doc.ref.update(data()).then(adminList,function(){alert('مانفعش. اتأكد إن إيميل الأدمن متفعّل.')})});r.appendChild(b)}
-      act('+ شهر','تضيف 30 يوم لـ "'+d.name+'"؟',function(){return {paidUntil:firebase.firestore.Timestamp.fromMillis(Math.max(Date.now(),end)+30*DAY)}});
+      act('+ شهر','تضيف 30 يوم لـ "'+d.name+'"؟',function(){var T=firebase.firestore.Timestamp,o={paidUntil:T.fromMillis(Math.max(Date.now(),end)+30*DAY),paidAt:T.fromMillis(Date.now())};if(!d.firstPaidAt)o.firstPaidAt=o.paidAt;return o});
       act(d.blocked?'تشغيل':'إيقاف',(d.blocked?'تشغّل':'توقف')+' حساب "'+d.name+'"؟',function(){return {blocked:!d.blocked}});
       box.appendChild(r);
     });
   },function(){box.textContent='مقدرتش أحمّل القائمة'});
 }
 $('#admin-load').addEventListener('click',adminList);
+function xdate(t){if(!t)return '';var d=new Date(t);return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
+function exportXlsx(){
+  var st=$('#admin-status');st.textContent='بيجهّز الملف…';
+  var lib=window.XLSX?Promise.resolve():loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+  lib.then(function(){return db.collection('workshops').get()}).then(function(q){
+    var rows=[['اسم الورشة','الإيميل','واتساب','تاريخ التسجيل','أول اشتراك','آخر تجديد','الاشتراك بيقفل','الأيام الباقية','الحالة']];
+    q.forEach(function(doc){
+      var d=doc.data(),end=ms(d.paidUntil);if(!end)return;
+      var left=Math.max(0,Math.ceil((end-Date.now())/DAY));
+      rows.push([d.name,d.email,d.whatsapp,xdate(ms(d.createdAt)),xdate(ms(d.firstPaidAt)),xdate(ms(d.paidAt)),xdate(end),left,d.blocked?'متوقف':end>Date.now()?'شغال':'خلص']);
+    });
+    var ws=XLSX.utils.aoa_to_sheet(rows,{cellDates:true,dateNF:'yyyy-mm-dd'});
+    ws['!cols']=[22,28,16,14,14,14,16,13,10].map(function(w){return {wch:w}});
+    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'المشتركين');wb.Workbook={Views:[{RTL:true}]};
+    XLSX.writeFile(wb,'subscribers.xlsx',{cellDates:true});
+    st.textContent=rows.length>1?'نزل الملف — '+(rows.length-1)+' مشترك':'نزل الملف، بس لسه مفيش مشتركين';
+  }).catch(function(){st.textContent='مقدرتش أعمل الملف. اتأكد من النت وجرّب تاني.'});
+}
+$('#admin-xlsx').addEventListener('click',exportXlsx);
 $('#lg-switch').addEventListener('click',function(){SIGNUP=!SIGNUP;setupLogin()});
 $('#lg-forgot').addEventListener('click',function(){
   var em=$('#lg-email').value.trim();if(!em){lgErr('اكتب إيميلك الأول');return}
