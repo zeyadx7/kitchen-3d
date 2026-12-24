@@ -304,7 +304,16 @@ var CONFIG={
 $('#brand-name').textContent=CONFIG.brand;
 
 /* ============ البيانات ============ */
-var LAYOUTS=[{id:'straight',n:'مستقيم'},{id:'L',n:'حرف L'},{id:'U',n:'حرف U'}];
+var LAYOUTS=[
+ {id:'straight',n:'مستقيم',back:1},
+ {id:'L',n:'حرف L',back:1,left:1},
+ {id:'Lr',n:'L معكوس',back:1,right:1},
+ {id:'U',n:'حرف U',back:1,left:1,right:1},
+ {id:'parallel',n:'مزدوج (ممر)',left:1,right:1},
+ {id:'straightI',n:'مستقيم + جزيرة',back:1,island:1},
+ {id:'LI',n:'L + جزيرة',back:1,left:1,island:1},
+ {id:'UI',n:'U + جزيرة',back:1,left:1,right:1,island:1}];
+function LAY(){return byId(LAYOUTS,S.layout)||LAYOUTS[1]}
 var FINISHES=[
  {id:'white',n:'أبيض مات',color:0xeeede9,css:'#f1f0ec',metal:0,rough:.45,cc:.15},
  {id:'anthracite',n:'رمادي أنثراسيت',color:0x3a3e44,css:'#3a3e44',metal:.1,rough:.4,cc:.35},
@@ -327,10 +336,10 @@ var LAST={total:0};
 
 /* ============ الحالة والواجهة ============ */
 function islandInfo(){
-  var l=S.layout!=='straight', r=S.layout==='U';
+  var d=LAY(),l=!!d.left, r=!!d.right;
   var avail=S.width-(l?1.5:0.3)-(r?1.5:0.3);
   var len=Math.min(2.4,avail);
-  var ok=S.depth>=3.4&&len>=1.0;
+  var ok=!!d.back&&S.depth>=3.4&&len>=1.0;
   return {ok:ok,len:len,x0:(l?1.5:0.3)+(avail-len)/2};
 }
 function normalize(){
@@ -348,14 +357,17 @@ function mkRadio(box,list,key,mode){
     box.appendChild(b);
   });
 }
-var LAYOUT_ICONS={straight:'M6 8 H58',L:'M6 8 H58 M6 8 V46',U:'M6 46 V8 H58 V46'};
+var LAYOUT_ICONS={straight:'M6 8 H58',L:'M6 8 H58 M6 8 V46',Lr:'M6 8 H58 M58 8 V46',U:'M6 46 V8 H58 V46',parallel:'M6 8 V46 M58 8 V46',straightI:'M6 8 H58 M18 32 H46',LI:'M6 46 V8 H58 M24 32 H50',UI:'M6 46 V8 H58 V46 M22 30 H42'};
 (function(){
   var box=$('#layouts');
   LAYOUTS.forEach(function(it){
     var b=document.createElement('button');b.type='button';b.dataset.id=it.id;b.setAttribute('role','radio');
     b.innerHTML='<svg viewBox="0 0 64 54" aria-hidden="true"><path d="'+LAYOUT_ICONS[it.id]+'"/></svg><span></span>';
     b.querySelector('span').textContent=it.n;
-    b.addEventListener('click',function(){S.layout=it.id;update()});
+    b.addEventListener('click',function(){var prev=LAY();S.layout=it.id;
+      if(it.island){S.island=true;var need=(it.left?1.5:.3)+(it.right?1.5:.3)+1.2;if(S.width<need)S.width=Math.min(6.5,Math.ceil(need*10)/10);if(S.depth<3.6)S.depth=3.6}
+      else if(prev.island)S.island=false;
+      update()});
     box.appendChild(b);
   });
   mkRadio($('#finishes'),FINISHES,'finish','sw');
@@ -793,9 +805,12 @@ function rebuild(){
     var x=W*q[0],z=D*q[1],d=new THREE.Mesh(own(new THREE.CircleGeometry(.045,24)),MDOWN());d.rotation.x=Math.PI/2;d.position.set(x,WH-.002,z);root.add(d);
     if(QUAL.spots){var sp=new THREE.SpotLight(0xffe2b8,night?.85:.25,7,.95,.75,1.6);sp.position.set(x,WH-.05,z);sp.target.position.set(x,0,z);root.add(sp);root.add(sp.target)}});
 
-  /* window on right wall when free */
-  if(S.layout!=='U'){
-    var wg=wallGroup(W,0,-Math.PI/2),wz=Math.max(1.4,D*.58),ww=Math.min(1.5,D-1.0),A=MALU();
+  /* window on a free wall */
+  var LD=LAY(),hasB=!!LD.back,hasL=!!LD.left,hasR=!!LD.right;
+  var winWall=!hasR?'right':(!hasL?'left':(!hasB?'back':null));
+  if(winWall){
+    var wg=winWall==='right'?wallGroup(W,0,-Math.PI/2):(winWall==='left'?wallGroup(0,D,Math.PI/2):wallGroup(0,0,0)),
+        span=winWall==='back'?W:D,wz=winWall==='back'?W/2:Math.max(1.4,D*.58),ww=Math.min(1.5,span-(winWall==='back'?1.4:1.0)),A=MALU();
     var sky=cache('m_sky',function(){return new THREE.MeshBasicMaterial({map:skyTex()})});
     var skyM=new THREE.Mesh(UPL,sky);skyM.scale.set(ww,1.1,1);skyM.position.set(wz,1.6,.003);wg.add(skyM);
     RB(wg,ww+.08,.05,.07,.006,A,wz,2.175,.03);RB(wg,ww+.08,.05,.07,.006,A,wz,1.025,.03);
@@ -806,21 +821,20 @@ function rebuild(){
 
   /* runs */
   var m={base:0,upper:0,top:0};
-  var hasL=S.layout!=='straight',hasR=S.layout==='U';
-  var Lside=D-.6,PL=resolvePlace();RUNS=[];
+  var Lside=D-(hasB?.6:0),PL=resolvePlace();RUNS=[];
   function ropts(key,L,ex){var f=(S.fridge&&PL.fridge.run===key)?PL.fridge.t:null;var o={key:key,L:L,uppers:S.uppers,fridgeT:f,sinkT:PL.sink.run===key?PL.sink.t:null,hobT:PL.hob.run===key?PL.hob.t:null};for(var k in ex)o[k]=ex[k];return o}
-  var back=buildRun(ropts('back',W,{props:hasL?['kettle','plant']:['kettle','plant','bowl','boards']}));
-  root.add(back.g);RUNS.push({key:'back',L:W,group:back.g});m.base+=back.U;m.top+=back.U;if(S.uppers)m.upper+=back.U;
+  if(hasB){var back=buildRun(ropts('back',W,{props:(hasL||hasR)?['kettle','plant']:['kettle','plant','bowl','boards']}));
+  root.add(back.g);RUNS.push({key:'back',L:W,group:back.g});m.base+=back.U;m.top+=back.U;if(S.uppers)m.upper+=back.U}
   if(hasL){
     var l=buildRun(ropts('left',Lside,{openEnd:'start',props:['bowl','boards']}));l.g.rotation.y=Math.PI/2;l.g.position.set(0,0,D);root.add(l.g);RUNS.push({key:'left',L:Lside,group:l.g});
     m.base+=l.U;m.top+=l.U;if(S.uppers)m.upper+=l.U;
   }
   if(hasR){
-    var r=buildRun(ropts('right',Lside,{openEnd:'end',props:['plant']}));r.g.rotation.y=-Math.PI/2;r.g.position.set(W,0,.6);root.add(r.g);RUNS.push({key:'right',L:Lside,group:r.g});
+    var r=buildRun(ropts('right',Lside,{openEnd:'end',props:['plant']}));r.g.rotation.y=-Math.PI/2;r.g.position.set(W,0,hasB?.6:0);root.add(r.g);RUNS.push({key:'right',L:Lside,group:r.g});
     m.base+=r.U;m.top+=r.U;if(S.uppers)m.upper+=r.U;
   }
   var isl=islandInfo();
-  if(S.island&&isl.ok){
+  if((S.island||LD.island)&&isl.ok){
     var ig=buildIsland(isl.len);ig.position.set(isl.x0,0,1.7);root.add(ig);m.base+=isl.len;m.top+=isl.len*1.3;
     var pe=std('pend',{color:0x24262a,roughness:.35,metalness:.6}),pl2=std('pendl',{color:0xfff1c8,emissive:0xffe2b0,emissiveIntensity:1});pl2.emissiveIntensity=night?3:.5;
     for(var p=0;p<2;p++){
@@ -853,11 +867,14 @@ function rebuild(){
 var RUNS=[],SEL=null,CSEL=null,selGroup=null;
 var RUN_NAMES={back:'الحيطة اللي قدامك',left:'الحيطة الشمال',right:'الحيطة اليمين'};
 var APPL_NAMES={fridge:'الثلاجة',sink:'الحوض',hob:'الفرن والهوب'};
-function runsAvail(){return {back:true,left:S.layout!=='straight',right:S.layout==='U'}}
-function autoPlace(){var side=S.layout!=='straight'&&(S.depth-.6)>=1.8;return {fridge:{run:'back',t:1},hob:{run:'back',t:.6},sink:side?{run:'left',t:.5}:{run:'back',t:.2}}}
+function runsAvail(){var d=LAY();return {back:!!d.back,left:!!d.left,right:!!d.right}}
+function autoPlace(){var d=LAY();
+  if(!d.back)return {fridge:{run:'left',t:1},hob:{run:'left',t:.5},sink:{run:'right',t:.5}};
+  var sr=d.left?'left':(d.right?'right':null),side=sr&&(S.depth-.6)>=1.8,ft=(d.right&&!d.left)?0:1;
+  return {fridge:{run:'back',t:ft},hob:{run:'back',t:ft?.6:.4},sink:side?{run:sr,t:.5}:{run:'back',t:ft?.2:.8}}}
 function resolvePlace(){
   var av=runsAvail(),P=S.placeAuto?autoPlace():S.place,out={};
-  ['fridge','sink','hob'].forEach(function(k){var p=P[k]||{run:'back',t:.5};out[k]={run:av[p.run]?p.run:'back',t:Math.max(0,Math.min(1,+p.t||0))}});
+  ['fridge','sink','hob'].forEach(function(k){var p=P[k]||{run:'back',t:.5};out[k]={run:av[p.run]?p.run:(av.back?'back':(av.left?'left':'right')),t:Math.max(0,Math.min(1,+p.t||0))}});
   return out;
 }
 function commitPlace(kind,run,t){
@@ -1179,7 +1196,7 @@ var SYS='إنت مساعد ذكي لورشة مطابخ ألوميتال (ألو
 +'قواعد تصميم عامة: عرض الممر بين الوحدات من ٩٠ لـ ١٢٠ سم، ارتفاع التوب حوالي ٨٦ سم، المسافة بين الهوب والشفاط ٦٠ لـ ٧٠ سم، مثلث الشغل (حوض – هوب – ثلاجة) يكون مريح من غير مسافات طويلة. الجزيرة محتاجة عمق غرفة ٣.٤ م أو أكتر.\n'
 +'الأسعار: الموقع بيحسب تقدير مبدئي تجريبي (هتلاقيه في نتيجة الأداة). ماتخترعش أسعار تانية ولا مدد تسليم ولا ضمانات، وقول دايماً إن السعر النهائي بعد المعاينة والقياس في المكان. لو سألك عن حاجة مش متأكد منها قول إن الورشة هتأكدها.';
 var TOOL={name:'update_kitchen',description:'Change the 3D kitchen design shown to the customer. Pass only the fields to change. Dimensions are in meters.',inputSchema:{type:'object',properties:{
-  layout:{type:'string',enum:ids(LAYOUTS),description:'straight | L | U'},
+  layout:{type:'string',enum:ids(LAYOUTS),description:'straight | L | Lr (mirrored L) | U | parallel | straightI | LI | UI (I = with island)'},
   width:{type:'number',description:'room width m, 2.4-6.5'},depth:{type:'number',description:'room depth m, 2.4-5.5'},
   finish:{type:'string',enum:ids(FINISHES)},top:{type:'string',enum:ids(TOPS)},handle:{type:'string',enum:ids(HANDLES),description:'profile = handleless aluminium profile'},
   floor:{type:'string',enum:ids(FLOORS)},wall:{type:'string',enum:ids(WALLS)},
