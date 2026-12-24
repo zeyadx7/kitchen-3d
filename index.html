@@ -1148,7 +1148,6 @@ function doShot(){
   var vg=x.createRadialGradient(ow/2,oh/2,oh*.45,ow/2,oh/2,oh*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.22)');x.fillStyle=vg;x.fillRect(0,0,ow,oh);
   var nm=(typeof PNAME==='string'&&PNAME)||'',fs=Math.round(oh*.026);x.font='700 '+fs+'px Cairo, sans-serif';x.textBaseline='bottom';x.direction='rtl';x.textAlign='right';
   x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=8;x.fillText(CONFIG.brand+(nm?' — '+nm:''),ow-fs,oh-fs*.8);
-  try{drawDims(x,ow,oh)}catch(e){}
   var url=c2.toDataURL('image/png');
   if(selGroup)selGroup.visible=true;
   applyQuality(prev);
