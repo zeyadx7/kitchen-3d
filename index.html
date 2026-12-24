@@ -89,7 +89,7 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 .plrow{display:grid;grid-template-columns:78px 1fr;gap:4px 8px;align-items:center;margin-block:8px;font-size:.84rem}
 .plrow select{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:5px 8px}
 .plrow input[type=range]{grid-column:1/-1}
-.selbar{position:absolute;inset-inline:12px;inset-block-start:52px;display:flex;align-items:center;gap:10px;background:#ff7a2f;color:#1a0c02;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.86rem;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
+.selbar{position:absolute;inset-inline:12px;margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 24px);inset-block-start:52px;display:flex;align-items:center;gap:8px;background:#ff7a2f;color:#1a0c02;border-radius:999px;padding:3px 6px 3px 6px;padding-inline:12px 4px;font-weight:700;font-size:.74rem;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
 .selbar[hidden]{display:none}
 body.client .adm{display:none!important}
 body:not(.client) .cli{display:none!important}
@@ -125,7 +125,7 @@ body.home:not(.locked) #home{display:block}
 .cabbox .chips{margin-block:6px}
 .cabbox .lab{font-size:.8rem;color:var(--mut);margin-block-start:8px}
 .cabbox .acts{display:flex;flex-wrap:wrap;gap:6px;margin-block-start:8px}
-.selbar button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.7);border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer}
+.selbar button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.7);border-radius:999px;padding:1px 9px;font-weight:700;cursor:pointer}
 .tg small{display:block;color:var(--mut);font-size:.76rem}
 .tg input:disabled+span,.tg:has(input:disabled){opacity:.55}
 </style>
@@ -141,6 +141,7 @@ body.home:not(.locked) #home{display:block}
 <div class="sec adm"><h3>أبعاد الغرفة <small>بالمتر</small></h3>
 <div class="rng"><label for="width">العرض</label><input type="range" id="width" min="2.4" max="6.5" step="0.1"><output id="width-o" class="cn"></output></div>
 <div class="rng"><label for="depth">العمق</label><input type="range" id="depth" min="2.4" max="5.5" step="0.1"><output id="depth-o" class="cn"></output></div>
+<div class="rng"><label for="height">طول الحيطة</label><input type="range" id="height" min="2.5" max="3.5" step="0.05"><output id="height-o" class="cn"></output></div>
 </div>
 <div class="sec"><h3>لون الدواليب <small>ألوميتال</small></h3><div class="sw" id="finishes" role="radiogroup" aria-label="لون الدواليب"></div><div class="cap" id="finish-name"></div></div>
 <div class="sec"><h3>سطح الشغل (التوب)</h3><div class="sw" id="tops" role="radiogroup" aria-label="سطح الشغل"></div><div class="cap" id="top-name"></div></div>
@@ -363,7 +364,7 @@ var WALLS=[{id:'warm',n:'أوف وايت',c:0xeeeae3},{id:'grey',n:'رمادي �
 function ids(a){return a.map(function(x){return x.id})}
 function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return a[0]}
 
-var S={layout:'L',width:3.8,depth:3.6,finish:'anthracite',top:'quartz',handle:'profile',floor:'light',wall:'warm',uppers:true,fridge:true,island:false,night:false,placeAuto:true,place:{},cab:{},cw:{},open:{},washer:false,win:{wall:'auto',sill:1.0,w:1.5,pos:null}};
+var S={layout:'L',width:3.8,depth:3.6,height:2.7,finish:'anthracite',top:'quartz',handle:'profile',floor:'light',wall:'warm',uppers:true,fridge:true,island:false,night:false,placeAuto:true,place:{},cab:{},cw:{},open:{},washer:false,win:{wall:'auto',sill:1.0,w:1.5,pos:null}};
 var LAST={total:0};
 
 /* ============ الحالة والواجهة ============ */
@@ -413,19 +414,20 @@ function markGroup(sel,val){
 }
 function syncUI(){
   syncWinUI();markGroup('#layouts',S.layout);markGroup('#finishes',S.finish);markGroup('#tops',S.top);markGroup('#handles',S.handle);markGroup('#floors',S.floor);markGroup('#walls',S.wall);
-  $('#width').value=S.width;$('#depth').value=S.depth;
+  $('#width').value=S.width;$('#depth').value=S.depth;$('#height').value=S.height;$('#height-o').textContent=S.height.toFixed(2)+' م';
   $('#width-o').textContent=S.width.toFixed(1)+' م';$('#depth-o').textContent=S.depth.toFixed(1)+' م';
   $('#chk-uppers').checked=S.uppers;$('#chk-fridge').checked=S.fridge;$('#chk-washer').checked=S.washer;$('#chk-island').checked=S.island;$('#chk-night').checked=S.night;
   var ii=islandInfo();$('#chk-island').disabled=!ii.ok;
   $('#island-hint').textContent=ii.ok?'':'محتاجة عمق غرفة 3.4 م أو أكتر ومساحة كفاية';
   $('#finish-name').textContent=byId(FINISHES,S.finish).n;$('#top-name').textContent=byId(TOPS,S.top).n;
   syncPlaceUI();
-  $('#dims').innerHTML='الغرفة <span class="cn">'+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م</span>';
+  $('#dims').innerHTML='الغرفة <span class="cn">'+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م</span> • طول الحيطة <span class="cn">'+S.height.toFixed(2)+' م</span>';
 }
 var pending=false;
 function update(){normalize();syncUI();if(!pending){pending=true;requestAnimationFrame(function(){pending=false;rebuild()})}}
 $('#width').addEventListener('input',function(e){S.width=+e.target.value;update()});
 $('#depth').addEventListener('input',function(e){S.depth=+e.target.value;update()});
+$('#height').addEventListener('input',function(e){S.height=+e.target.value;update()});
 [['uppers','#chk-uppers'],['fridge','#chk-fridge'],['washer','#chk-washer'],['island','#chk-island'],['night','#chk-night']].forEach(function(p){
   $(p[1]).addEventListener('change',function(e){S[p[0]]=e.target.checked;update()});
 });
@@ -782,7 +784,7 @@ function buildRun(o){
     /* ---- upper cabinet / hood ---- */
     if(isH){
       var hw=Math.min(.9,mw);RB(gH,hw,.05,.5,.008,MSTEEL(),cx,1.525,.25);B(gH,hw-.06,.004,.44,MBLK(),cx,1.499,.25,false);
-      RB(gH,.28,2.7-1.55,.25,.006,MSTEEL(),cx,(1.55+2.7)/2,.125);
+      RB(gH,.28,S.height-1.55,.25,.006,MSTEEL(),cx,(1.55+S.height)/2,.125);
     }else if(o.uppers&&TYc<1.2&&!winHit(c.x,c.x+c.w)){
       CTX={run:o.key,ci:ci,part:'u',name:''};
       var uKey=o.key+':'+ci+':u',uc=S.cab[uKey]||{},uh=typeof uc.h==='number'?clampN(uc.h,.3,1):.7,ud=typeof uc.d==='number'?clampN(uc.d,.2,.45):.33,y0=1.45,y1=y0+uh;
@@ -853,7 +855,7 @@ function clearRoot(){
 function wallGroup(x,z,ry){var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;root.add(g);return g}
 function rebuild(){
   clearRoot();
-  var W=S.width,D=S.depth,P=CONFIG.prices,night=S.night,WH=2.7;
+  var W=S.width,D=S.depth,P=CONFIG.prices,night=S.night,WH=S.height;
   scene.background.set(night?0x111317:0xe9e7e2);
   hemi.intensity=night?.04:.12;sun.intensity=night?0:1.35;
   var R=Math.max(W,D);sun.position.set(W/2+R*.7,6.5,D+R*.6);sun.target.position.set(W/2,0,D/2);
@@ -947,7 +949,7 @@ function rebuild(){
   renderQuote();
 }
 /* --- appliance placement (fridge / sink / hob): panel, AI and drag in 3D --- */
-var RUNS=[],SEL=null,CSEL=null,selGroup=null;
+var RUNS=[],SEL=null,CSEL=null,selGroup=null,BARKEY='',BARTIMER=0;
 var RUN_NAMES={back:'الحيطة اللي قدامك',left:'الحيطة الشمال',right:'الحيطة اليمين'};
 var APPL_NAMES={fridge:'الثلاجة',sink:'الحوض',hob:'الهوب (الشعلات)',oven:'الفرن',washer:'الغسالة'},APPLS=['fridge','sink','hob','oven','washer'];
 function runsAvail(){var d=LAY();return {back:!!d.back,left:!!d.left,right:!!d.right}}
@@ -975,9 +977,10 @@ function syncPlaceUI(){
     sel.value=P[k].run;rg.value=P[k].t;
     var off=(k==='fridge'&&!S.fridge)||(k==='washer'&&!S.washer);sel.disabled=off;rg.disabled=off;
   });
-  var bar=$('#selbar');bar.hidden=!(SEL||CSEL);
-  if(SEL)$('#seltxt').textContent='تحريك: '+APPL_NAMES[SEL]+' — اسحبها لأي مكان';
-  else if(CSEL&&CELLS[CSEL])$('#seltxt').textContent=cabName(CELLS[CSEL])+' — دوس عليه تاني يقفل، والتعديل من تحت';
+  var bar=$('#selbar'),bk=SEL||CSEL||'';
+  if(bk!==BARKEY){BARKEY=bk;clearTimeout(BARTIMER);bar.hidden=!bk;if(bk)BARTIMER=setTimeout(function(){bar.hidden=true},5000)}
+  if(SEL)$('#seltxt').textContent='اسحب '+APPL_NAMES[SEL]+' لمكانها';
+  else if(CSEL&&CELLS[CSEL])$('#seltxt').textContent=cabName(CELLS[CSEL])+' — التعديل من تحت';
 }
 APPLS.forEach(function(k){
   $('#pl-'+k+'-run').addEventListener('change',function(e){commitPlace(k,e.target.value,resolvePlace()[k].t)});
@@ -1092,7 +1095,7 @@ function renderQuote(){
   LAST.rows.forEach(function(r){var li=document.createElement('li');var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('span');b.className='num';b.textContent=fmt(r[1])+' ج.م';li.appendChild(a);li.appendChild(b);bk.appendChild(li)});
   var li=document.createElement('li');li.className='t';var a=document.createElement('span');a.textContent='الإجمالي التقديري';var b=document.createElement('span');b.className='num';b.textContent=fmt(T)+' ج.م';li.appendChild(a);li.appendChild(b);bk.appendChild(li);
   var sm=$('#summary');sm.innerHTML='';
-  [['أبعاد الغرفة',S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م'],['الشكل',byId(LAYOUTS,S.layout).n],['لون الدواليب',byId(FINISHES,S.finish).n],['سطح الشغل',byId(TOPS,S.top).n],['المقابض',byId(HANDLES,S.handle).n],['الأرضية',byId(FLOORS,S.floor).n],['وحدات علوية',S.uppers?'نعم':'لا'],['ثلاجة',S.fridge?'نعم':'لا'],['جزيرة',S.island?'نعم':'لا']].forEach(function(r){
+  [['أبعاد الغرفة',S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م'],['طول الحيطة',S.height.toFixed(2)+' م'],['الشكل',byId(LAYOUTS,S.layout).n],['لون الدواليب',byId(FINISHES,S.finish).n],['سطح الشغل',byId(TOPS,S.top).n],['المقابض',byId(HANDLES,S.handle).n],['الأرضية',byId(FLOORS,S.floor).n],['وحدات علوية',S.uppers?'نعم':'لا'],['ثلاجة',S.fridge?'نعم':'لا'],['جزيرة',S.island?'نعم':'لا']].forEach(function(r){
     var dt=document.createElement('dt');dt.textContent=r[0];var dd=document.createElement('dd');dd.textContent=r[1];sm.appendChild(dt);sm.appendChild(dd)});
   updateMsg();
 }
@@ -1100,7 +1103,7 @@ function buildText(){
   var n=$('#cust-name').value.trim(),p=$('#cust-phone').value.trim();
   var L=['طلب عرض سعر مطبخ ألوميتال — '+CONFIG.brand];
   if(n)L.push('الاسم: '+n);if(p)L.push('الموبايل: '+p);
-  L.push('أبعاد الغرفة: '+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م','الشكل: '+byId(LAYOUTS,S.layout).n,'لون الدواليب: '+byId(FINISHES,S.finish).n,'سطح الشغل: '+byId(TOPS,S.top).n,'المقابض: '+byId(HANDLES,S.handle).n,'الأرضية: '+byId(FLOORS,S.floor).n,'وحدات علوية: '+(S.uppers?'نعم':'لا'),'ثلاجة: '+(S.fridge?'نعم':'لا'),'جزيرة: '+(S.island?'نعم':'لا'),'التقدير المبدئي: حوالي '+fmt(LAST.total)+' ج.م (تقديري)');
+  L.push('أبعاد الغرفة: '+S.width.toFixed(1)+' × '+S.depth.toFixed(1)+' م','طول الحيطة: '+S.height.toFixed(2)+' م','الشكل: '+byId(LAYOUTS,S.layout).n,'لون الدواليب: '+byId(FINISHES,S.finish).n,'سطح الشغل: '+byId(TOPS,S.top).n,'المقابض: '+byId(HANDLES,S.handle).n,'الأرضية: '+byId(FLOORS,S.floor).n,'وحدات علوية: '+(S.uppers?'نعم':'لا'),'ثلاجة: '+(S.fridge?'نعم':'لا'),'جزيرة: '+(S.island?'نعم':'لا'),'التقدير المبدئي: حوالي '+fmt(LAST.total)+' ج.م (تقديري)');
   return L.join('\n');
 }
 function updateMsg(){
@@ -1120,7 +1123,7 @@ function pose(name){
   var cx=S.width/2,cz=S.depth/2,R=Math.max(S.width,S.depth);
   if(name==='top')return {p:[cx,R*1.7+1.5,cz+.01],t:[cx,0,cz]};
   if(name==='front')return {p:[cx,1.45,S.depth+R*.55+1.0],t:[cx,1.15,cz*.4]};
-  return {p:[cx+S.width*.34,2.7+R*.25,S.depth+R*.95+1.3],t:[cx,.8,cz*.7]};
+  return {p:[cx+S.width*.34,S.height+R*.25,S.depth+R*.95+1.3],t:[cx,.8,cz*.7]};
 }
 var tween=null,curCam='3d';
 function goCam(name,instant){
@@ -1263,7 +1266,7 @@ window.__kitchen={pick:function(x,y){setNdc({clientX:x,clientY:y});return pickHi
 
 /* ===== مشاريع العملاء + وضع العميل ===== */
 var MODE='admin',PNAME='',CKEY='',CLIENT0=null,PKEY='kitchen_projects_v1',AKEY='kitchen_active_v1',ACTIVE=null,saveT=0;
-var SAVE_KEYS=['layout','width','depth','finish','top','handle','floor','wall','uppers','fridge','island','night','placeAuto','place','cab','cw','washer','win'];
+var SAVE_KEYS=['layout','width','depth','height','finish','top','handle','floor','wall','uppers','fridge','island','night','placeAuto','place','cab','cw','washer','win'];
 var DEF=snap();
 function snap(){var o={};SAVE_KEYS.forEach(function(k){o[k]=JSON.parse(JSON.stringify(S[k]))});return o}
 function b64e(str){var b=new TextEncoder().encode(str),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -1273,7 +1276,7 @@ function num(v,a,b){v=+v;return isFinite(v)?clampN(v,a,b):null}
 function clean(inp){
   var o={};inp=inp&&typeof inp==='object'?inp:{};
   [['layout',LAYOUTS],['finish',FINISHES],['top',TOPS],['handle',HANDLES],['floor',FLOORS],['wall',WALLS]].forEach(function(p){if(ids(p[1]).indexOf(inp[p[0]])>=0)o[p[0]]=inp[p[0]]});
-  var w=num(inp.width,2.4,6.5),d=num(inp.depth,2.4,5.5);if(w!=null)o.width=Math.round(w*10)/10;if(d!=null)o.depth=Math.round(d*10)/10;
+  var w=num(inp.width,2.4,6.5),d=num(inp.depth,2.4,5.5);var ht=num(inp.height,2.5,3.5);if(ht!=null)o.height=Math.round(ht*100)/100;if(w!=null)o.width=Math.round(w*10)/10;if(d!=null)o.depth=Math.round(d*10)/10;
   ['uppers','fridge','island','night','placeAuto','washer'].forEach(function(k){if(typeof inp[k]==='boolean')o[k]=inp[k]});
   if(inp.win&&typeof inp.win==='object'){var wi=inp.win,wo={wall:['auto','back','left','right','none'].indexOf(wi.wall)>=0?wi.wall:'auto',sill:num(wi.sill,.4,1.4),w:num(wi.w,.5,2.4),pos:wi.pos==null?null:num(wi.pos,0,1)};if(wo.sill==null)wo.sill=1.0;if(wo.w==null)wo.w=1.5;o.win=wo}
   if(inp.place&&typeof inp.place==='object'){o.place={};APPLS.forEach(function(k){var p=inp.place[k];if(p&&['back','left','right'].indexOf(p.run)>=0&&num(p.t,0,1)!=null)o.place[k]={run:p.run,t:num(p.t,0,1)}})}
