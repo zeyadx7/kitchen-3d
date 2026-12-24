@@ -695,13 +695,13 @@ function buildRun(o){
     if(c.k==='f'){
       RB(gF,.7,1.88,.6,.012,MSTEEL(),cx,.945,.3);B(gF,.7,.006,.005,MBLK(),cx,.68,.602,false);
       [[1.25,.55],[.42,.32]].forEach(function(qq){CYL(gF,.009,.009,qq[1],MCHROME(),cx-.28,qq[0],.64,12);[-1,1].forEach(function(s){var st=CYL(gF,.005,.005,.04,MCHROME(),cx-.28,qq[0]+s*(qq[1]/2-.03),.62,8);st.rotation.x=Math.PI/2})});
-      AO(gF,.76,.28,cx,.004,.74,-Math.PI/2,.5);LABELS.push({run:o.key,x:cx,y:1.88,z:.6,t:'ثلاجة '+Math.round(c.w*100)+'×188'});
+      AO(gF,.76,.28,cx,.004,.74,-Math.PI/2,.5);LABELS.push({run:o.key,x:cx,y:1.88,ay:.95,z:.6,t:'ثلاجة '+Math.round(c.w*100)+'×188'});
       if(o.uppers&&!winHit(c.x,c.x+c.w)){B(gF,.7,.3,.55,car,cx,2.05,.275);RB(gF,.7,.018,.57,.003,fin,cx,2.209,.285);RB(gF,.69,.296,.02,.003,fin,cx,2.05,.56);addH(gF,S.handle,cx,.69,2.2,1.9,.57,true)}
       return;
     }
     var ci=c.i,mt=meta[ci],isH=mt.isH,isS=mt.isS,isO=mt.isO,isW=mt.isW,mw=c.w,w=mw-.004,dh=mt.dh,dd=mt.dd,TYc=H0+dh,zc=dd+.01,zf=dd+.02;regX[ci]=cx;topY[ci]=mt.tall?-1:TYc+.04;
     var tg=isW?gW:(isO?gO:(isH?gH:(isS?gS:g)));
-    if(isW){LABELS.push({run:o.key,x:cx,y:TYc+.04,z:.6,t:'غسالة '+Math.round(mw*100)});
+    if(isW){LABELS.push({run:o.key,x:cx,y:TYc+.04,ay:(H0+TYc)/2,z:.6,t:'غسالة '+Math.round(mw*100)});
       var wwd=Math.min(mw-.01,.6),wbh=TYc-H0-.004,wm=std('washbody',{color:0xf0f0ee,roughness:.32,metalness:.08});
       B(gW,wwd,wbh,.56,wm,cx,H0+wbh/2,.29);
       if(mw-.004>wwd+.01){var fw2=(mw-.004-wwd)/2;[-1,1].forEach(function(sg){RB(gW,fw2,wbh,.58,.003,fin,cx+sg*(wwd/2+fw2/2),H0+wbh/2,.29)})}
@@ -717,7 +717,7 @@ function buildRun(o){
     bg=newCell(tg,bKey,cx,(H0+TYc)/2,dd/2,mw,dh,dd);
     door=isO?'oven':(bc.door||((!isS&&!isH&&ci%3===1)?'drawers':(mw>=.75?'double':'single')));
     hinge=bc.hinge||(ci%2?'R':'L');
-    CELLS[bKey]={key:bKey,col:o.key+':'+ci,part:'b',run:o.key,ci:ci,w:mw,h:H0+dh,d:dd,door:door,hinge:hinge,lock:isH||isS||isO,isO:isO,isHob:isH,appl:isO?'oven':(isS?'sink':null)};LABELS.push({run:o.key,x:cx,y:TYc+.04,z:dd+.02,t:(isO?'فرن ':(isS?'حوض ':(isH?'هوب ':'')))+Math.round(mw*100)});
+    CELLS[bKey]={key:bKey,col:o.key+':'+ci,part:'b',run:o.key,ci:ci,w:mw,h:H0+dh,d:dd,door:door,hinge:hinge,lock:isH||isS||isO,isO:isO,isHob:isH,appl:isO?'oven':(isS?'sink':null)};LABELS.push({run:o.key,x:cx,y:TYc+.04,ay:(H0+TYc)/2,z:dd+.02,t:(isO?'فرن ':(isS?'حوض ':(isH?'هوب ':'')))+Math.round(mw*100)});
     if(isO){
       var dh2=.15;carcass(bg,cx,H0,dh,mw-.003,dd,0,false);
       B(bg,mw*.86,BH-dh2-.05,.5,MOVIN(),cx,H0+.004+(BH-dh2-.01)/2,zc-.3,false);
@@ -749,7 +749,7 @@ function buildRun(o){
       var uKey=o.key+':'+ci+':u',uc=S.cab[uKey]||{},uh=typeof uc.h==='number'?clampN(uc.h,.3,1):.7,ud=typeof uc.d==='number'?clampN(uc.d,.2,.45):.33,y0=1.45,y1=y0+uh;
       var gl=n>3&&ci%4===2,udoor=uc.door||(gl?'glass':(mw>=.75?'double':'single')),uhin=uc.hinge||(ci%2?'R':'L');
       var ug=newCell(g,uKey,cx,(y0+y1)/2,ud/2,mw,uh,ud);
-      CELLS[uKey]={key:uKey,col:o.key+':'+ci,part:'u',run:o.key,ci:ci,w:mw,h:uh,d:ud,door:udoor,hinge:uhin,lock:false};LABELS.push({run:o.key,x:cx,y:1.45,z:ud+.02,t:Math.round(mw*100)+'×'+Math.round(uh*100)});
+      CELLS[uKey]={key:uKey,col:o.key+':'+ci,part:'u',run:o.key,ci:ci,w:mw,h:uh,d:ud,door:udoor,hinge:uhin,lock:false};LABELS.push({run:o.key,x:cx,y:1.45,ay:1.45+uh/2,z:ud+.02,t:Math.round(mw*100)+'×'+Math.round(uh*100)});
       carcass(ug,cx,y0,uh,mw-.003,ud,uh>.5?(udoor==='glass'?1:1):0,true);
       RB(ug,mw,.018,ud+.02,.003,fin,cx,y1+.009,(ud+.02)/2);
       mkDoors(ug,uKey,udoor,uhin,cx,w,y0+.004,y1-.004,ud+.01,ud+.02,true,fin);
@@ -1110,7 +1110,21 @@ function drawDims(x,ow,oh){
     x.beginPath();if(x.roundRect)x.roundRect(b.x,b.y,b.w,b.h,th/2);else x.rect(b.x,b.y,b.w,b.h);x.fill();
     x.fillStyle='#fff';x.fillText(t,px,py+fs*.05)}
   var gm={};RUNS.forEach(function(r){gm[r.key]=r.group});
-  LABELS.forEach(function(l){var g=gm[l.run];if(!g)return;var p=proj(g.localToWorld(new THREE.Vector3(l.x,l.y,l.z)));if(p)pill(p.x,p.y,l.t)});
+  var cen=proj(root.localToWorld(new THREE.Vector3(S.width/2,.8,S.depth/2)))||{x:ow/2,y:oh/2},off=fs*3.2;
+  function arrow(fx,fy,tx,ty){
+    var ang=Math.atan2(ty-fy,tx-fx),hl=fs*.75;
+    x.strokeStyle='#e8501a';x.fillStyle='#e8501a';x.lineWidth=Math.max(2,fs*.12);x.lineCap='round';
+    x.beginPath();x.moveTo(fx,fy);x.lineTo(tx-Math.cos(ang)*hl*.6,ty-Math.sin(ang)*hl*.6);x.stroke();
+    x.beginPath();x.moveTo(tx,ty);x.lineTo(tx-hl*Math.cos(ang-.45),ty-hl*Math.sin(ang-.45));x.lineTo(tx-hl*Math.cos(ang+.45),ty-hl*Math.sin(ang+.45));x.closePath();x.fill()}
+  var items=[];
+  LABELS.forEach(function(l){var g=gm[l.run];if(!g)return;
+    var tp=proj(g.localToWorld(new THREE.Vector3(l.x,l.ay!=null?l.ay:l.y,l.z)));if(!tp)return;
+    var dx=tp.x-cen.x,dy=tp.y-cen.y,dl=Math.hypot(dx,dy)||1;
+    items.push({l:l,tp:tp,px:tp.x+dx/dl*off,py:tp.y+dy/dl*off})});
+  items.forEach(function(it){
+    var n0=boxes.length;pill(it.px,it.py,it.l.t);
+    if(boxes.length>n0){var bb=boxes[boxes.length-1],ex=Math.max(bb.x,Math.min(it.tp.x,bb.x+bb.w)),ey=Math.max(bb.y,Math.min(it.tp.y,bb.y+bb.h));
+      if(Math.hypot(it.tp.x-ex,it.tp.y-ey)>fs*.8)arrow(ex,ey,it.tp.x,it.tp.y)}});
   var W=S.width,D=S.depth;
   var a=proj(root.localToWorld(new THREE.Vector3(W/2,.02,D+.05)));if(a)pill(a.x,a.y,'عرض الغرفة '+Math.round(W*100)+' سم','rgba(176,74,28,.92)');
   a=proj(root.localToWorld(new THREE.Vector3(W+.05,.02,D/2)));if(a)pill(a.x,a.y,'عمق الغرفة '+Math.round(D*100)+' سم','rgba(176,74,28,.92)');
