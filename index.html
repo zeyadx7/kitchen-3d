@@ -132,7 +132,6 @@ body.home:not(.locked) #home{display:block}
 <aside class="panel" aria-label="لوحة التخصيص">
 <div class="tabs" role="tablist">
 <button role="tab" id="tab-cfg" aria-selected="true" aria-controls="pane-cfg" data-tab="cfg">التخصيص</button>
-<button role="tab" id="tab-ai" class="adm" aria-selected="false" aria-controls="pane-ai" data-tab="ai">المساعد الذكي</button>
 <button role="tab" id="tab-proj" class="adm" aria-selected="false" aria-controls="pane-proj" data-tab="proj">المشاريع</button>
 </div>
 <div class="tabpane" id="pane-cfg" role="tabpanel" aria-labelledby="tab-cfg">
@@ -199,16 +198,7 @@ body.home:not(.locked) #home{display:block}
 <div class="sec"><h3>نسخة احتياطية</h3><div class="cap">المشاريع محفوظة في متصفح الجهاز ده بس. خد نسخة احتياطية من وقت للتاني.</div>
 <textarea id="proj-backup" dir="ltr" aria-label="نسخة احتياطية"></textarea><div class="chips" style="margin-block-start:6px"><button type="button" class="chip" id="proj-export">تصدير</button><button type="button" class="chip" id="proj-import">استيراد</button></div></div>
 </div>
-<div class="tabpane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
 <style>
-#pane-ai[hidden]{display:none}
-#pane-ai{display:flex;flex-direction:column;gap:10px;padding-block-end:12px}
-.msgs{flex:1;min-block-size:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-block:4px}
-.bub{max-inline-size:92%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
-.bub.u{align-self:flex-start;background:var(--acc);color:var(--acc-ink);border-end-start-radius:4px}
-.bub.a{align-self:flex-end;background:var(--chip);border-end-end-radius:4px}
-.sugg{display:flex;flex-wrap:wrap;gap:6px}
-.sugg button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
 .cf{display:flex;gap:8px}
 .cf input{flex:1;min-inline-size:0;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 12px}
 .btn{border:0;background:var(--acc);color:var(--acc-ink);border-radius:12px;padding:9px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
@@ -216,10 +206,6 @@ body.home:not(.locked) #home{display:block}
 .btn.alt{background:var(--chip);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
 </style>
-<div class="msgs" id="msgs" aria-live="polite"></div>
-<div class="sugg" id="sugg"></div>
-<form class="cf" id="chat-form" autocomplete="off"><input id="chat-input" type="text" dir="auto" placeholder="اسأل أو قوله عايز تغيّر إيه…" aria-label="رسالة للمساعد"><button class="btn" type="submit" id="chat-send">إرسال</button></form>
-</div>
 </aside>
 
 <section class="stage" id="stage" aria-label="المعاينة ثلاثية الأبعاد">
@@ -433,7 +419,7 @@ $('#height').addEventListener('input',function(e){S.height=+e.target.value;updat
 });
 document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});
-  $('#pane-cfg').hidden=b.dataset.tab!=='cfg';$('#pane-ai').hidden=b.dataset.tab!=='ai';$('#pane-proj').hidden=b.dataset.tab!=='proj';
+  $('#pane-cfg').hidden=b.dataset.tab!=='cfg';$('#pane-proj').hidden=b.dataset.tab!=='proj';
 })});
 
 /* ============ مشهد three.js ============ */
@@ -1403,55 +1389,6 @@ bootMode();if(MODE==='admin'&&ACTIVE)renderProj();
 
 normalize();syncUI();applyQuality(QMODE==='auto'?startLevel():QMODE,true);rebuild();goCam('3d',true);if(QMODE==='auto')startMeasure();$('#load').hidden=true;requestAnimationFrame(loop);
 
-/* ============ المساعد الذكي ============ */
-var sampleFn=null,history=[],busy=false,msgs=$('#msgs');
-function bubble(cls,text){var d=document.createElement('div');d.className='bub '+cls;d.dir='auto';d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-bubble('a','أهلاً! أنا مساعد الورشة. اسألني عن أنواع الألوميتال والتصميم والمقاسات، أو قولي عايز تغيّر إيه في المطبخ وأنا أغيّره قدامك.');
-['اقترح عليا مطبخ مودرن لغرفة 3.5 × 3 متر','غيّر اللون لكحلي وخلّيه بدون مقابض','إيه مميزات الألوميتال عن الخشب في المطابخ؟','ضيف جزيرة في النص'].forEach(function(t){
-  var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){send(t)});$('#sugg').appendChild(b)});
-(async function(){try{if(window.claude&&window.claude.use)sampleFn=await window.claude.use('sample')}catch(e){sampleFn=null}})();
-
-var SYS='إنت مساعد ذكي لورشة مطابخ ألوميتال (ألومنيوم) في مصر، جوه موقع بيعرض المطبخ 3D للعميل. رد بالعامية المصرية مع المصطلحات الإنجليزية الفنية زي ما الناس بتتكلم، وخلي الرد قصير ومباشر (٢ إلى ٥ جمل) من غير تنسيق مارك داون.\n'
-+'لو العميل طلب تغيير في التصميم (لون، شكل، أبعاد، مقابض، جزيرة، إلخ) استخدم أداة update_kitchen فعلاً، وبعدين قوله اللي اتغيّر باختصار. لو طلب اقتراح تصميم لمقاس معين، طبّقه بالأداة واشرح ليه.\n'
-+'معلومات تقدر تعتمد عليها: الألوميتال مابيتأثرش بالرطوبة والمية ولا بيتنفّخ زي الـ MDF، وضد السوس والصدأ مع المعالجة الصح، وعمره طويل ويتنضف بسهولة؛ عيبه إن شكله الصناعي محتاج اختيار ألوان وتشطيبات كويسة وإن التصميمات المنحنية محدودة.\n'
-+'قواعد تصميم عامة: عرض الممر بين الوحدات من ٩٠ لـ ١٢٠ سم، ارتفاع التوب حوالي ٨٦ سم، المسافة بين الهوب والشفاط ٦٠ لـ ٧٠ سم، مثلث الشغل (حوض – هوب – ثلاجة) يكون مريح من غير مسافات طويلة. الجزيرة محتاجة عمق غرفة ٣.٤ م أو أكتر.\n'
-+'الأسعار: الموقع بيحسب تقدير مبدئي تجريبي (هتلاقيه في نتيجة الأداة). ماتخترعش أسعار تانية ولا مدد تسليم ولا ضمانات، وقول دايماً إن السعر النهائي بعد المعاينة والقياس في المكان. لو سألك عن حاجة مش متأكد منها قول إن الورشة هتأكدها.';
-var TOOL={name:'update_kitchen',description:'Change the 3D kitchen design shown to the customer. Pass only the fields to change. Dimensions are in meters.',inputSchema:{type:'object',properties:{
-  layout:{type:'string',enum:ids(LAYOUTS),description:'straight | L | Lr (mirrored L) | U | parallel | straightI | LI | UI (I = with island)'},
-  width:{type:'number',description:'room width m, 2.4-6.5'},depth:{type:'number',description:'room depth m, 2.4-5.5'},
-  finish:{type:'string',enum:ids(FINISHES)},top:{type:'string',enum:ids(TOPS)},handle:{type:'string',enum:ids(HANDLES),description:'profile = handleless aluminium profile'},
-  floor:{type:'string',enum:ids(FLOORS)},wall:{type:'string',enum:ids(WALLS)},
-  uppers:{type:'boolean'},fridge:{type:'boolean'},island:{type:'boolean'},night:{type:'boolean'},
-  fridge_run:{type:'string',enum:['back','left','right']},fridge_pos:{type:'number',description:'0..1 along the wall; back wall: 0=left end,1=right end; side walls: 0=near the room entrance,1=back corner'},
-  sink_run:{type:'string',enum:['back','left','right']},sink_pos:{type:'number'},hob_run:{type:'string',enum:['back','left','right']},hob_pos:{type:'number',description:'cooktop + oven position, same scale'}},additionalProperties:false},
-  execute:function(inp){
-    var warn=[];inp=inp||{};
-    ['layout','finish','top','handle','floor','wall'].forEach(function(k){if(inp[k]!=null){var list={layout:LAYOUTS,finish:FINISHES,top:TOPS,handle:HANDLES,floor:FLOORS,wall:WALLS}[k];if(ids(list).indexOf(inp[k])>=0)S[k]=inp[k];else warn.push('bad '+k)}});
-    ['width','depth'].forEach(function(k){if(typeof inp[k]==='number'&&isFinite(inp[k]))S[k]=inp[k]});
-    ['uppers','fridge','night'].forEach(function(k){if(typeof inp[k]==='boolean')S[k]=inp[k]});
-    if(typeof inp.island==='boolean'){S.island=inp.island;}
-    ['fridge','sink','hob'].forEach(function(k){if(inp[k+'_run']!=null||typeof inp[k+'_pos']==='number'){var cur=resolvePlace()[k];var rr=inp[k+'_run']||cur.run;if(!runsAvail()[rr]){warn.push(k+': wall '+rr+' does not exist in this layout');rr=cur.run}
-      if(S.placeAuto){S.place=resolvePlace();S.placeAuto=false}S.place[k]={run:rr,t:Math.max(0,Math.min(1,typeof inp[k+'_pos']==='number'?inp[k+'_pos']:cur.t))}}});
-    normalize();
-    if(inp.island===true&&!S.island)warn.push('island not possible: needs depth >= 3.4 m and enough width');
-    syncUI();rebuild();
-    return {ok:true,state:Object.assign({},S,{place:resolvePlace()}),estimate_egp:Math.round(LAST.total/100)*100,warnings:warn};
-  }};
-async function send(text){
-  text=(text||'').trim();if(busy||!text)return;
-  if(!sampleFn){bubble('u',text);bubble('a','المساعد مش متاح في العرض ده. جرّب تفتح الصفحة من لينك الموقع نفسه.');return}
-  busy=true;$('#chat-send').disabled=true;$('#chat-input').value='';
-  bubble('u',text);var out=bubble('a','…');
-  var input=history.slice(-10).concat([{role:'user',content:SYS+'\n\nالحالة الحالية للمطبخ (JSON): '+JSON.stringify(Object.assign({},S,{place:resolvePlace()}))+'\n\nرسالة العميل:\n'+text}]);
-  try{
-    var r=await sampleFn(input,{cache:false,tools:[TOOL],onText:function(e){if(e&&e.text){out.textContent=e.text;msgs.scrollTop=msgs.scrollHeight}}});
-    var t=((r&&r.text)||'').trim()||'تمام، اتعدّل ✓';out.textContent=t;history.push({role:'user',content:text},{role:'assistant',content:t});
-  }catch(e){
-    out.textContent=e&&e.code==='not_granted'?'محتاج موافقتك علشان المساعد يشتغل.':e&&e.code==='rate_limited'?'الطلبات كترت، استنى شوية وجرّب تاني.':'حصلت مشكلة، جرّب تاني.';
-  }
-  busy=false;$('#chat-send').disabled=false;msgs.scrollTop=msgs.scrollHeight;
-}
-$('#chat-form').addEventListener('submit',function(e){e.preventDefault();send($('#chat-input').value)});
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
