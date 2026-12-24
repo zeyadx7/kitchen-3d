@@ -20,23 +20,44 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div id="login" role="dialog" aria-label="تسجيل الدخول"><form class="card" id="lg-form" autocomplete="on">
+<div id="login" role="dialog" aria-label="تسجيل الدخول"><form class="card" id="lg-form" autocomplete="on" novalidate>
 <h2 id="lg-title">تسجيل دخول الورشة</h2><div class="cap" id="lg-sub"></div>
+<input type="text" id="lg-name" placeholder="اسم الورشة" aria-label="اسم الورشة" dir="auto" maxlength="60" autocomplete="organization" hidden>
+<input type="tel" id="lg-wa" placeholder="رقم واتساب (01xxxxxxxxx)" aria-label="رقم واتساب" dir="ltr" autocomplete="tel" hidden>
+<input type="email" id="lg-email" placeholder="الإيميل" aria-label="الإيميل" dir="ltr" autocomplete="username">
 <input type="password" id="lg-pw" placeholder="كلمة السر" autocomplete="current-password" dir="ltr" aria-label="كلمة السر">
 <input type="password" id="lg-pw2" placeholder="اكتب كلمة السر تاني" autocomplete="new-password" dir="ltr" aria-label="تأكيد كلمة السر" hidden>
 <label class="tg"><span>افضل مسجّل دخول على الجهاز ده</span><input type="checkbox" id="lg-rem" checked></label>
 <div class="err" id="lg-err" role="alert"></div>
 <button class="btn" type="submit" id="lg-go">دخول</button>
-<div class="cap">لو نسيت كلمة السر: امسح بيانات الموقع من إعدادات المتصفح (المشاريع المحفوظة هنا هتتمسح، فخد نسخة احتياطية الأول).</div>
+<button type="button" class="chip" id="lg-switch">ورشة جديدة؟ اعمل حساب</button>
+<button type="button" class="linkbtn" id="lg-forgot">نسيت كلمة السر؟</button>
 </form></div>
+<div id="sub" role="dialog" aria-label="الاشتراك"><div class="card"><h2 id="sub-title">الاشتراك خلص</h2><div id="sub-text"></div>
+<a class="btn" id="sub-wa" target="_blank" rel="noopener" hidden>كلّمنا على واتساب</a>
+<div class="cap">حسابك: <bdi dir="ltr" id="sub-email"></bdi></div>
+<button type="button" class="chip" id="sub-verify" hidden>ابعت رابط تفعيل الإيميل</button>
+<button type="button" class="chip" id="sub-retry">اتفعّل؟ جرّب تاني</button>
+<button type="button" class="chip" id="sub-logout">تسجيل خروج</button></div></div>
 <div id="home"><div class="hwrap">
 <div class="hbar"><h2 style="margin:0;flex:1;font-size:1.3rem">مشاريع العملاء</h2><span class="cap" id="home-count"></span><button type="button" class="chip" id="home-logout">تسجيل خروج</button></div>
+<div class="cap" id="acc-line" role="status"></div>
+<div class="card" id="admin-card" hidden><h2 style="font-size:1rem">لوحة الأدمن — اشتراكات الورش</h2><button type="button" class="chip" id="admin-load">عرض / تحديث</button><div id="admin-list"></div></div>
 <div class="card"><div class="hbar"><input type="text" id="home-name" dir="auto" placeholder="اسم العميل / المشروع الجديد" aria-label="اسم المشروع الجديد" style="flex:1;min-inline-size:160px"><button type="button" class="btn" id="home-new">＋ مشروع جديد</button></div>
 <label class="tg"><span>اخفي المشاريع اللي خلصت</span><input type="checkbox" id="home-hide"></label>
 <div id="home-list"></div><div class="cap" id="home-empty" hidden>لسه مفيش مشاريع. اكتب اسم العميل وأضف.</div>
 <div class="cap" id="home-status" role="status">علّم على المربع لما المطبخ يخلص، ودوس على اسم العميل تدخل على مطبخه.</div>
 <input type="text" id="home-linkbox" readonly hidden dir="ltr" aria-label="لينك العميل"></div>
-<div class="card"><h2 style="font-size:1rem">نسخة احتياطية</h2><div class="cap">المشاريع محفوظة في متصفح الجهاز ده بس. خد نسخة احتياطية من وقت للتاني.</div>
+<details class="card" id="set-card"><summary>إعدادات الورشة (الاسم، اللوجو، الواتساب، الأسعار)</summary>
+<label class="fld">اسم الورشة<input type="text" id="set-name" dir="auto" maxlength="60"></label>
+<label class="fld">واتساب بالصيغة الدولية<input type="text" id="set-wa" dir="ltr" inputmode="numeric" placeholder="201001234567"></label>
+<label class="fld">اللوجو<input type="file" id="set-logo" accept="image/*"></label>
+<div class="hbar"><img id="set-logo-prev" alt="لوجو الورشة" hidden><button type="button" class="chip" id="set-logo-del" hidden>شيل اللوجو</button></div>
+<div class="cap">الأسعار بالجنيه</div><div class="pgrid" id="set-prices"></div>
+<button type="button" class="btn" id="set-save">حفظ الإعدادات</button><div class="cap" id="set-status" role="status"></div>
+<button type="button" class="chip" id="set-verify" hidden>فعّل الإيميل</button></details>
+<div class="card"><h2 style="font-size:1rem">نسخة احتياطية</h2><div class="cap">المشاريع محفوظة أونلاين على حساب الورشة، وتقدر تفتحها من أي جهاز.</div>
+<button type="button" class="btn" id="local-up" hidden>ارفع المشاريع المحفوظة على الجهاز ده</button>
 <textarea id="home-backup" dir="ltr" aria-label="نسخة احتياطية"></textarea><div class="hbar"><button type="button" class="chip" id="home-export">تصدير</button><button type="button" class="chip" id="home-import">استيراد</button></div></div>
 </div></div>
 
@@ -96,6 +117,20 @@ body:not(.client) .cli{display:none!important}
 body.noprice .pricebar small,body.noprice #price-total,body.noprice .bk,body.noprice .note{display:none}
 .rbtn{position:absolute;inset-block-start:52px;inset-inline-end:12px;border:0;background:#ff7a2f;color:#1a0c02;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.18);font-size:.8rem;z-index:3}
 #pane-proj[hidden]{display:none}
+#login [hidden],#sub [hidden],#home [hidden]{display:none!important}
+.linkbtn{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:.84rem}
+#sub{position:fixed;inset:0;z-index:310;background:var(--bg);overflow:auto;display:none;padding:24px 16px;place-items:center}
+body.expired #sub{display:grid}
+.card input[type=email],.card input[type=tel],.fld input{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;inline-size:100%;text-align:start}
+.card input[dir=ltr]{text-align:end}
+.card a.btn{text-align:center;text-decoration:none}
+.fld{display:grid;gap:4px;font-size:.84rem;min-inline-size:0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+#set-card summary{cursor:pointer;font-weight:700}
+#set-logo-prev,.logo img{max-inline-size:64px;max-block-size:64px;border-radius:10px;object-fit:contain}
+.logo img{inline-size:100%;block-size:100%}
+.wsrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:10px;border-block-end:1px dashed var(--line)}
+.wsrow>div{flex:1;min-inline-size:200px;overflow-wrap:anywhere}
 #login,#home{position:fixed;inset:0;z-index:300;background:var(--bg);overflow:auto;display:none;padding:24px clamp(14px,4vw,40px)}
 #home{z-index:200}
 body.locked #login{display:grid;place-items:center}
@@ -307,7 +342,10 @@ var $=function(s){return document.querySelector(s)};
 
 /* ============ إعدادات الورشة — عدّلها هنا ============ */
 var CONFIG={
-  shareBase:'https://zeyadx7.github.io/kitchen-3d/',
+  shareBase:'',                      // سيبها فاضية = نفس عنوان الموقع
+  ownerWhatsapp:'',                  // رقم صاحب المنصة لتجديد الاشتراكات
+  firebase:{apiKey:'AIzaSyAGU9ddG4NbkcQRtlzp9MLy9BhfeSUQ6Jk',authDomain:'kitchen-designer-2b49f.firebaseapp.com',projectId:'kitchen-designer-2b49f',storageBucket:'kitchen-designer-2b49f.firebasestorage.app',messagingSenderId:'366577644404',appId:'1:366577644404:web:6f16036d1fb915ef5bb221'},
+  sdk:'https://www.gstatic.com/firebasejs/10.12.2/',
   brand:'ورشة الألومنيوم',          // اسم الورشة
   whatsapp:'',                       // رقم واتساب بالصيغة الدولية بدون + مثال: 201001234567
   prices:{                           // أسعار تجريبية بالجنيه — غيّرها بأسعارك الحقيقية
@@ -1275,9 +1313,25 @@ function clean(inp){
 }
 function applyState(st){var c=clean(st);Object.assign(S,JSON.parse(JSON.stringify(DEF)),c);if(!S.place)S.place={};S.open={};CSEL=null;SEL=null}
 function baseUrl(){return location.href.split('#')[0]}
-function linkFor(name,price,st){return (CONFIG.shareBase||baseUrl())+'#v=1&d='+b64e(JSON.stringify({n:name,p:price?1:0,s:st}))}
-function loadP(){try{var a=JSON.parse(localStorage.getItem(PKEY));return Array.isArray(a)?a:[]}catch(e){return[]}}
-function saveP(a){try{localStorage.setItem(PKEY,JSON.stringify(a))}catch(e){}}
+function linkFor(name,price,st){var o={n:name,p:price?1:0,s:st,b:CONFIG.brand,w:CONFIG.whatsapp};if(price)o.pr=CONFIG.prices;return (CONFIG.shareBase||baseUrl())+'#v=1&d='+b64e(JSON.stringify(o))}
+var PC=[],PSIG={},PT={},PCOL=null;
+function copy(o){return JSON.parse(JSON.stringify(o))}
+function loadP(){return copy(PC)}
+function docOf(p){return {name:String(p.name||'مشروع').slice(0,60),price:!!p.price,done:!!p.done,state:JSON.stringify(p.state||{}),updated:p.updated||Date.now()}}
+function sayStatus(t){$(ACTIVE?'#proj-status':'#home-status').textContent=t}
+function saveFail(){sayStatus('⚠ ماتحفظش — راجع النت أو الاشتراك')}
+function flushP(id){var t=PT[id];if(!t)return;clearTimeout(t.h);delete PT[id];t.run()}
+function flushAll(){Object.keys(PT).forEach(flushP)}
+function queueP(id,doc){
+  if(PT[id])clearTimeout(PT[id].h);
+  var run=function(){if(PCOL)PCOL.doc(id).set(doc).then(function(){if(ACTIVE===id)sayStatus('اتحفظ أونلاين ✓')},saveFail)};
+  PT[id]={run:run,h:setTimeout(function(){flushP(id)},900)};
+}
+function saveP(a){
+  PC=copy(a);var seen={};
+  PC.forEach(function(p){seen[p.id]=1;var d=docOf(p),sig=JSON.stringify(d);if(PSIG[p.id]!==sig){PSIG[p.id]=sig;queueP(p.id,d)}});
+  Object.keys(PSIG).forEach(function(id){if(!seen[id]){delete PSIG[id];if(PT[id]){clearTimeout(PT[id].h);delete PT[id]}if(PCOL)PCOL.doc(id).delete().catch(saveFail)}});
+}
 function getP(id){var a=loadP();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function afterBuild(){
@@ -1286,7 +1340,7 @@ function afterBuild(){
 }
 function saveActive(){
   if(!ACTIVE)return;var a=loadP(),p=null;a.forEach(function(x){if(x.id===ACTIVE)p=x});if(!p)return;
-  p.state=snap();p.updated=Date.now();saveP(a);$('#proj-status').textContent='اتحفظ تلقائي ✓';
+  var now=snap();if(JSON.stringify(now)===JSON.stringify(p.state))return;p.state=now;p.updated=Date.now();saveP(a);$('#proj-status').textContent='بيتحفظ…';
 }
 function setActive(id){ACTIVE=id;try{localStorage.setItem(AKEY,id||'')}catch(e){}}
 function renderProj(){
@@ -1319,25 +1373,157 @@ function renderHome(){
     var x=document.createElement('button');x.type='button';x.className='chip';x.textContent='حذف';x.addEventListener('click',function(){delProj(p.id)});
     r.appendChild(l);r.appendChild(x);ul.appendChild(r)});
 }
-/* login (محلي على الجهاز) */
-var AUTHK='kitchen_auth_v1',PWK='kitchen_pw_v1';
-function sha(t){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode('alum|'+t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}catch(e){return Promise.resolve('h'+hash32('alum|'+t))}}
-function stored(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)||''}catch(e){return ''}}
-function isAuthed(){var pw=stored(PWK);return !!pw&&stored(AUTHK)===pw}
-function setupLogin(){
-  var has=!!stored(PWK);$('#lg-title').textContent=has?'تسجيل دخول الورشة':'اعمل كلمة سر للورشة';
-  $('#lg-sub').textContent=has?'':'أول مرة: اختار كلمة سر (4 حروف أو أكتر). هتدخل بيها وتفضل مسجّل على الجهاز ده.';
-  $('#lg-pw2').hidden=has;$('#lg-go').textContent=has?'دخول':'حفظ ودخول';$('#lg-err').textContent='';
+/* ===== الحسابات والاشتراكات (Firebase) ===== */
+var auth=null,db=null,USER=null,SHOP=null,SIGNUP=false,PENDING=null,ISADMIN=false,LOGO='',DAY=864e5;
+var DEFPRICES=copy(CONFIG.prices),DEFBRAND=CONFIG.brand;
+var PRICEF=[['baseM','متر السفلي'],['upperM','متر العلوي'],['sink','حوض + خلاط'],['hood','شفاط + فتحة هوب'],['topM.marble','توب رخام (متر)'],['topM.granite','توب جرانيت (متر)'],['topM.quartz','توب كوارتز (متر)'],['topM.wood','توب خشب (متر)'],['handleM.profile','مقبض بروفيل (متر)'],['handleM.bar','مقبض بار (متر)'],['handleM.black','مقبض أسود (متر)'],['handleM.knob','مقبض زرار (متر)']];
+function pget(o,k){return k.split('.').reduce(function(a,b){return a==null?a:a[b]},o)}
+function pset(o,k,v){var a=k.split('.');if(a[1])o[a[0]][a[1]]=v;else o[k]=v}
+function cleanPrices(inp){var out=copy(DEFPRICES);PRICEF.forEach(function(f){var v=pget(inp,f[0]);if(typeof v==='number'&&isFinite(v)&&v>=0&&v<=1e6)pset(out,f[0],v)});return out}
+function applyShop(d){
+  d=d||{};CONFIG.brand=String(d.name||DEFBRAND).slice(0,60);
+  CONFIG.whatsapp=/^\d{8,15}$/.test(d.whatsapp||'')?d.whatsapp:'';
+  CONFIG.prices=cleanPrices(d.prices);
+  LOGO=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(d.logo||'')?d.logo:'';
+  $('#brand-name').textContent=CONFIG.brand;
+  var box=document.querySelector('.brand .logo');box.innerHTML='<i></i>';
+  if(LOGO){var im=document.createElement('img');im.src=LOGO;im.alt='';box.innerHTML='';box.appendChild(im)}
 }
-$('#lg-form').addEventListener('submit',function(e){
-  e.preventDefault();var has=!!stored(PWK),pw=$('#lg-pw').value,err=$('#lg-err');err.textContent='';
-  if(!has){if(pw.length<4){err.textContent='كلمة السر لازم 4 حروف على الأقل';return}if(pw!==$('#lg-pw2').value){err.textContent='الكلمتين مش زي بعض';return}}
-  sha(pw).then(function(h){
-    if(has&&h!==stored(PWK)){err.textContent='كلمة السر غلط';return}
-    try{if(!has)localStorage.setItem(PWK,h);($('#lg-rem').checked?localStorage:sessionStorage).setItem(AUTHK,h)}catch(x){}
-    $('#lg-pw').value=$('#lg-pw2').value='';document.body.classList.remove('locked');route()});
+function waNum(v){v=String(v||'').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,'');if(/^01\d{9}$/.test(v))v='2'+v;return /^\d{8,15}$/.test(v)?v:''}
+function screen(n){var b=document.body.classList;b.remove('locked','expired');b.add('home');if(n==='login')b.add('locked');if(n==='sub')b.add('expired')}
+function loadScript(u){return new Promise(function(ok,no){var t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=no;document.head.appendChild(t)})}
+function lgErr(t){$('#lg-err').textContent=t}
+function busy(on){$('#lg-go').disabled=on;if(on)lgErr('')}
+function setupLogin(){
+  $('#lg-title').textContent=SIGNUP?'ورشة جديدة':'تسجيل دخول الورشة';
+  $('#lg-sub').textContent=SIGNUP?'بعد ما تعمل الحساب هنفعّلهولك مع الاشتراك.':'';
+  ['#lg-name','#lg-wa','#lg-pw2'].forEach(function(q){$(q).hidden=!SIGNUP});
+  $('#lg-pw').autocomplete=SIGNUP?'new-password':'current-password';
+  $('#lg-go').textContent=SIGNUP?'اعمل الحساب':'دخول';$('#lg-forgot').hidden=SIGNUP;
+  $('#lg-switch').textContent=SIGNUP?'عندي حساب — دخول':'ورشة جديدة؟ اعمل حساب';lgErr('');
+}
+var AUTHERR={'auth/invalid-email':'الإيميل مكتوب غلط','auth/email-already-in-use':'الإيميل ده عليه حساب. اعمل دخول أو "نسيت كلمة السر"','auth/weak-password':'كلمة السر لازم 6 حروف على الأقل','auth/invalid-credential':'الإيميل أو كلمة السر غلط','auth/user-not-found':'الإيميل أو كلمة السر غلط','auth/wrong-password':'الإيميل أو كلمة السر غلط','auth/too-many-requests':'محاولات كتير. استنى شوية وجرّب تاني','auth/network-request-failed':'مفيش اتصال بالنت'};
+function authMsg(e){return AUTHERR[e&&e.code]||'حصلت مشكلة. جرّب تاني'}
+function startCloud(){
+  screen('login');setupLogin();busy(true);lgErr('');$('#lg-go').textContent='بيحمّل…';
+  loadScript(CONFIG.sdk+'firebase-app-compat.js').then(function(){return Promise.all([loadScript(CONFIG.sdk+'firebase-auth-compat.js'),loadScript(CONFIG.sdk+'firebase-firestore-compat.js')])}).then(function(){
+    firebase.initializeApp(CONFIG.firebase);auth=firebase.auth();db=firebase.firestore();auth.languageCode='ar';
+    auth.onAuthStateChanged(function(u){USER=u;busy(false);setupLogin();if(u)enter();else screen('login')});
+  }).catch(function(){lgErr('مقدرتش أتصل بالسيرفر. اتأكد من النت وحدّث الصفحة.')});
+}
+function shopRef(){return db.collection('workshops').doc(USER.uid)}
+function ms(t){return t&&t.toMillis?t.toMillis():0}
+function endOf(d){return ms(d.paidUntil)}
+// بعد تفعيل الإيميل لازم نجيب token جديد علشان القواعد تشوفه
+function fresh(){return USER.reload?USER.reload().then(function(){USER=auth.currentUser;return USER.getIdToken(true)}).catch(function(){}):Promise.resolve()}
+function enter(){
+  busy(true);
+  var ref=shopRef();
+  return fresh().then(function(){return ref.get()}).then(function(s){
+    if(s.exists)return s;
+    var p=PENDING||{};
+    return ref.set({email:USER.email,name:p.name||DEFBRAND,whatsapp:p.whatsapp||'',logo:'',prices:copy(DEFPRICES),createdAt:firebase.firestore.FieldValue.serverTimestamp(),paidUntil:null,blocked:false}).then(function(){return ref.get()});
+  }).then(function(s){
+    PENDING=null;SHOP=s.data();applyShop(SHOP);
+    return db.collection('workshops').limit(1).get().then(function(){ISADMIN=true},function(){ISADMIN=false});
+  }).then(function(){
+    PCOL=shopRef().collection('projects');return PCOL.get();
+  }).then(function(q){
+    PC=[];PSIG={};
+    q.forEach(function(doc){var d=doc.data(),st={};try{st=snap2(clean(JSON.parse(d.state)))}catch(e){st=copy(DEF)}
+      var p={id:doc.id,name:d.name,price:!!d.price,done:!!d.done,state:st,updated:d.updated};PC.push(p);PSIG[p.id]=JSON.stringify(docOf(p))});
+    PC.sort(function(a,b){return a.id<b.id?-1:1});
+    busy(false);screen('home');fillAccount();route();update();
+  }).catch(function(e){
+    busy(false);
+    if(e&&e.code==='permission-denied')showExpired();
+    else{screen('login');lgErr('مقدرتش أحمّل بيانات الورشة. حدّث الصفحة.')}
+  });
+}
+function showExpired(){
+  var stop=SHOP&&SHOP.blocked;
+  var fresh1=SHOP&&!SHOP.paidUntil;
+  $('#sub-title').textContent=stop?'الحساب متوقف':fresh1?'الحساب مستني التفعيل':'الاشتراك خلص';
+  $('#sub-text').textContent=stop?'تواصل معانا علشان نشغّل الحساب.':fresh1?'اشترك علشان نفعّل الحساب وتبدأ شغلك.':'جدّد الاشتراك الشهري علشان تكمل شغلك.';
+  $('#sub-email').textContent=USER.email;$('#sub-verify').hidden=USER.emailVerified;
+  var w=$('#sub-wa');w.hidden=!CONFIG.ownerWhatsapp;if(CONFIG.ownerWhatsapp)w.href='https://wa.me/'+CONFIG.ownerWhatsapp+'?text='+encodeURIComponent((fresh1?'عايز أفعّل حساب الورشة: ':'عايز أجدد اشتراك الورشة: ')+USER.email);
+  screen('sub');
+}
+function fillAccount(){
+  var left=Math.ceil((endOf(SHOP)-Date.now())/DAY);
+  $('#acc-line').textContent=ISADMIN?'حساب الأدمن':'اشتراكك شغال — باقي '+Math.max(0,left)+' يوم';
+  $('#set-name').value=CONFIG.brand;$('#set-wa').value=CONFIG.whatsapp;showLogo(LOGO);
+  var g=$('#set-prices');g.innerHTML='';
+  PRICEF.forEach(function(f){var l=document.createElement('label');l.className='fld';l.textContent=f[1];var i=document.createElement('input');i.type='number';i.min='0';i.dir='ltr';i.dataset.k=f[0];i.value=pget(CONFIG.prices,f[0]);l.appendChild(i);g.appendChild(l)});
+  $('#admin-card').hidden=!ISADMIN;$('#set-verify').hidden=USER.emailVerified;
+  var old=localProjects();$('#local-up').hidden=!old.length;
+  if(old.length)$('#local-up').textContent='ارفع المشاريع المحفوظة على الجهاز ده ('+old.length+')';
+}
+var NEWLOGO='';
+function showLogo(v){NEWLOGO=v;var i=$('#set-logo-prev');i.hidden=!v;if(v)i.src=v;else i.removeAttribute('src');$('#set-logo-del').hidden=!v}
+$('#set-logo').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;var url=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){var k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);showLogo(c.toDataURL('image/png'));$('#set-status').textContent='دوس حفظ الإعدادات'};
+  im.onerror=function(){$('#set-status').textContent='الملف ده مش صورة'};im.src=url;
 });
-$('#home-logout').addEventListener('click',function(){try{localStorage.removeItem(AUTHK);sessionStorage.removeItem(AUTHK)}catch(e){}setActive(null);document.body.classList.add('locked','home');setupLogin()});
+$('#set-logo-del').addEventListener('click',function(){showLogo('');$('#set-logo').value=''});
+$('#set-save').addEventListener('click',function(){
+  var st=$('#set-status'),raw=$('#set-wa').value.trim(),w=waNum(raw);if(raw&&!w){st.textContent='رقم الواتساب مش مظبوط';return}
+  var pr=copy(DEFPRICES);document.querySelectorAll('#set-prices input').forEach(function(i){if(i.value!=='')pset(pr,i.dataset.k,+i.value)});
+  var d={name:$('#set-name').value.trim()||DEFBRAND,whatsapp:w,logo:NEWLOGO,prices:cleanPrices(pr)};st.textContent='بيتحفظ…';
+  shopRef().update(d).then(function(){Object.assign(SHOP,d);applyShop(SHOP);$('#set-wa').value=w;update();st.textContent='اتحفظ ✓'},function(){st.textContent='ماتحفظش — راجع النت أو الاشتراك'});
+});
+function verify(btn){USER.sendEmailVerification().then(function(){btn.textContent='بعتنا الرابط على إيميلك. افتحه وبعدين ادخل تاني'},function(e){btn.textContent=authMsg(e)})}
+$('#set-verify').addEventListener('click',function(){verify(this)});
+$('#sub-verify').addEventListener('click',function(){verify(this)});
+$('#sub-retry').addEventListener('click',function(){location.reload()});
+function logout(){flushAll();auth.signOut().then(function(){try{window.history.replaceState(null,'',baseUrl())}catch(e){}location.reload()})}
+$('#sub-logout').addEventListener('click',logout);
+$('#home-logout').addEventListener('click',logout);
+function localProjects(){try{var a=JSON.parse(localStorage.getItem(PKEY));return Array.isArray(a)?a:[]}catch(e){return[]}}
+$('#local-up').addEventListener('click',function(){
+  var old=localProjects(),a=loadP();
+  old.forEach(function(p){if(p&&typeof p==='object')a.push({id:newId(),name:String(p.name||'مشروع').slice(0,60),price:!!p.price,done:!!p.done,state:snap2(clean(p.state)),updated:p.updated||Date.now()})});
+  saveP(a);flushAll();try{localStorage.setItem(PKEY+'_uploaded',localStorage.getItem(PKEY));localStorage.removeItem(PKEY)}catch(e){}
+  this.hidden=true;renderHome();$('#home-status').textContent='اترفع '+old.length+' مشروع';
+});
+function dstr(t){return new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}
+function adminList(){
+  var box=$('#admin-list');box.textContent='بيحمّل…';
+  db.collection('workshops').get().then(function(q){
+    box.innerHTML='';
+    q.forEach(function(doc){
+      var d=doc.data(),end=endOf(d),on=!d.blocked&&end>Date.now(),r=document.createElement('div');r.className='wsrow';
+      var info=document.createElement('div');
+      [d.name,d.email,d.whatsapp,d.blocked?'متوقف':!d.paidUntil?'مستني التفعيل':on?'شغال لحد '+dstr(end):'خلص '+dstr(end)].forEach(function(t,i){if(!t)return;var l=document.createElement('div');if(i===1||i===2){var b=document.createElement('bdi');b.dir='ltr';b.textContent=t;l.appendChild(b)}else l.textContent=t;if(i)l.className='cap';info.appendChild(l)});
+      r.appendChild(info);
+      function act(label,ask,data){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.addEventListener('click',function(){if(!confirm(ask))return;doc.ref.update(data()).then(adminList,function(){alert('مانفعش. اتأكد إن إيميل الأدمن متفعّل.')})});r.appendChild(b)}
+      act('+ شهر','تضيف 30 يوم لـ "'+d.name+'"؟',function(){return {paidUntil:firebase.firestore.Timestamp.fromMillis(Math.max(Date.now(),end)+30*DAY)}});
+      act(d.blocked?'تشغيل':'إيقاف',(d.blocked?'تشغّل':'توقف')+' حساب "'+d.name+'"؟',function(){return {blocked:!d.blocked}});
+      box.appendChild(r);
+    });
+  },function(){box.textContent='مقدرتش أحمّل القائمة'});
+}
+$('#admin-load').addEventListener('click',adminList);
+$('#lg-switch').addEventListener('click',function(){SIGNUP=!SIGNUP;setupLogin()});
+$('#lg-forgot').addEventListener('click',function(){
+  var em=$('#lg-email').value.trim();if(!em){lgErr('اكتب إيميلك الأول');return}
+  auth.sendPasswordResetEmail(em).then(function(){lgErr('لو الإيميل عليه حساب، هيوصلك رابط تغيير كلمة السر')},function(e){lgErr(authMsg(e))});
+});
+$('#lg-form').addEventListener('submit',function(e){
+  e.preventDefault();if(!auth)return;var em=$('#lg-email').value.trim(),pw=$('#lg-pw').value;
+  if(!em||!pw){lgErr('اكتب الإيميل وكلمة السر');return}
+  if(SIGNUP){
+    var n=$('#lg-name').value.trim(),w=waNum($('#lg-wa').value);
+    if(!n){lgErr('اكتب اسم الورشة');return}if(!w){lgErr('اكتب رقم واتساب صحيح');return}
+    if(pw!==$('#lg-pw2').value){lgErr('الكلمتين مش زي بعض');return}
+    PENDING={name:n,whatsapp:w};
+  }
+  busy(true);
+  auth.setPersistence($('#lg-rem').checked?'local':'session').then(function(){return SIGNUP?auth.createUserWithEmailAndPassword(em,pw):auth.signInWithEmailAndPassword(em,pw)})
+    .then(function(){$('#lg-pw').value=$('#lg-pw2').value=''},function(x){busy(false);PENDING=null;lgErr(authMsg(x))});
+});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&PCOL){saveActive();flushAll()}});
 $('#home-btn').addEventListener('click',function(){goHome()});
 $('#home-hide').addEventListener('change',renderHome);
 $('#home-new').addEventListener('click',function(){var v=$('#home-name').value.trim();var n=addProj(v,JSON.parse(JSON.stringify(DEF)));$('#home-name').value='';openProj(n.id)});
@@ -1354,14 +1540,10 @@ function copyLink(p){
 }
 function bootMode(){
   var m=/^#v=1&d=([\w-]+)/.exec(location.hash);
-  if(!m){
-    document.body.classList.add('home');
-    if(isAuthed())route();else{document.body.classList.add('locked');setupLogin()}
-    return;
-  }
+  if(!m){startCloud();return}
   MODE='client';document.body.classList.add('client');
   var ok=false;
-  try{var d=JSON.parse(b64d(m[1]));applyState(d.s);PNAME=String(d.n||'').slice(0,60);if(!d.p)document.body.classList.add('noprice');ok=true}catch(e){}
+  try{var d=JSON.parse(b64d(m[1]));applyState(d.s);applyShop({name:d.b,whatsapp:d.w,prices:d.pr});PNAME=String(d.n||'').slice(0,60);if(!d.p)document.body.classList.add('noprice');ok=true}catch(e){}
   if(!ok){$('#cli-msg').textContent='اللينك مش سليم. اطلب من الورشة لينك جديد.';document.body.classList.add('noprice');return}
   CLIENT0={finish:S.finish,top:S.top,floor:S.floor,wall:S.wall};CKEY='kc_'+hash32(m[1]);
   try{var sv=JSON.parse(localStorage.getItem(CKEY));if(sv){var c=clean(sv);['finish','top','floor','wall'].forEach(function(k){if(c[k])S[k]=c[k]})}}catch(e){}
