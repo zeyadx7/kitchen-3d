@@ -188,6 +188,7 @@ body.home:not(.locked) #home{display:block}
 </div>
 <div class="sec"><h3>تركيبات جاهزة <small>ابدأ بواحدة وعدّل براحتك</small></h3><div class="combos" id="combos" role="group" aria-label="تركيبات ألوان جاهزة"></div></div>
 <div class="sec"><h3>لون الدواليب <small>ألوميتال</small></h3><div class="sw" id="finishes" role="radiogroup" aria-label="لون الدواليب"></div><div class="cap" id="finish-name"></div>
+<div class="cap" style="font-size:.72rem">كود RAL أقرب لون عالمي، واللون على الشاشة تقريبي. راجع عينة قبل التنفيذ.</div>
 <div class="chips" id="sheens" role="radiogroup" aria-label="لمعة الدواليب" style="margin-block-start:8px"></div>
 <div id="two-box" style="margin-block-start:10px"><label class="tg"><span>لون مختلف للدواليب العلوية</span><input type="checkbox" id="chk-two"></label>
 <div id="two-rows"><div class="sw" id="finishes-u" role="radiogroup" aria-label="لون الدواليب العلوية"></div><div class="cap" id="finish-u-name"></div>
@@ -400,28 +401,28 @@ var LAYOUTS=[
  {id:'UI',n:'U + جزيرة',back:1,left:1,right:1,island:1}];
 function LAY(){return byId(LAYOUTS,S.layout)||LAYOUTS[1]}
 var FINISHES=[
- {id:'white',n:'أبيض',color:0xeeede9,css:'#f1f0ec',metal:0,rough:.45,cc:.15},
- {id:'anthracite',n:'رمادي أنثراسيت',color:0x3a3e44,css:'#3a3e44',metal:.1,rough:.4,cc:.35},
+ {id:'white',n:'أبيض',ral:'9010',color:0xf7f9ef,css:'#f7f9ef',metal:0,rough:.45,cc:.15},
+ {id:'anthracite',n:'رمادي أنثراسيت',ral:'7016',color:0x373f43,css:'#373f43',metal:.1,rough:.4,cc:.35},
  {id:'champagne',n:'شامبين',color:0xcbb895,css:'#c8b595',metal:.9,rough:.75,brushed:1},
- {id:'navy',n:'كحلي',color:0x1f3a5f,css:'#1f3a5f',metal:.05,rough:.35,cc:.5},
- {id:'olive',n:'أخضر زيتي',color:0x5d6b4b,css:'#5d6b4b',metal:.05,rough:.45,cc:.25},
+ {id:'navy',n:'كحلي',ral:'5003',color:0x2a3756,css:'#2a3756',metal:.05,rough:.35,cc:.5},
+ {id:'olive',n:'أخضر زيتي',ral:'6003',color:0x4b573e,css:'#4b573e',metal:.05,rough:.45,cc:.25},
  {id:'walnut',n:'خشب جوز',css:'linear-gradient(90deg,#5a3a24,#7a5233,#5a3a24)',metal:0,rough:.5,cc:.15,wood:['#6b4529','rgba(30,16,6,','rgba(160,110,70,']},
  {id:'oak',n:'بلوط فاتح',css:'linear-gradient(90deg,#c9a46e,#dcbb86,#c9a46e)',metal:0,rough:.5,cc:.1,wood:['#d0ac78','rgba(110,76,40,','rgba(245,222,180,']},
  {id:'alu',n:'ألومنيوم طبيعي',color:0xc4c9cf,css:'linear-gradient(135deg,#d9dde2,#9aa1aa,#d9dde2)',metal:1,rough:.75,brushed:1},
- {id:'warmgrey',n:'رمادي دافئ',color:0xa39a90,css:'#a39a90',metal:0,rough:.42,cc:.25},
- {id:'darkgrey',n:'رمادي ناعم داكن',color:0x55585c,css:'#55585c',metal:0,rough:.42,cc:.25},
- {id:'black',n:'أسود صافي',color:0x111113,css:'#111113',metal:0,rough:.25,cc:.6},
- {id:'purewhite',n:'أبيض ناصع',color:0xfbfbfa,css:'#fbfbfa',metal:0,rough:.25,cc:.6},
- {id:'offwhite',n:'أوف وايت',color:0xece5d6,css:'#ece5d6',metal:0,rough:.42,cc:.25},
- {id:'lightblue',n:'أزرق فاتح',color:0x9cc3da,css:'#9cc3da',metal:0,rough:.42,cc:.25},
- {id:'turquoise',n:'أزرق فيروزي',color:0x1fa3b0,css:'#1fa3b0',metal:0,rough:.42,cc:.25},
- {id:'aqua',n:'أخضر مائي',color:0x8fccc0,css:'#8fccc0',metal:0,rough:.42,cc:.25},
- {id:'softgreen',n:'أخضر ناعم',color:0xb5caa6,css:'#b5caa6',metal:0,rough:.42,cc:.25},
- {id:'greygreen',n:'أخضر رمادي',color:0x8a988a,css:'#8a988a',metal:0,rough:.42,cc:.25},
- {id:'forest',n:'أخضر الغابة',color:0x2f4a34,css:'#2f4a34',metal:0,rough:.42,cc:.25},
- {id:'canary',n:'أصفر كناري',color:0xf7e03c,css:'#f7e03c',metal:0,rough:.42,cc:.25},
- {id:'sunny',n:'أصفر مشمس',color:0xf2b824,css:'#f2b824',metal:0,rough:.42,cc:.25},
- {id:'pink',n:'وردي باهت',color:0xdfbcb8,css:'#dfbcb8',metal:0,rough:.42,cc:.25}
+ {id:'warmgrey',n:'رمادي دافئ',ral:'7030',color:0x939388,css:'#939388',metal:0,rough:.42,cc:.25},
+ {id:'darkgrey',n:'رمادي ناعم داكن',ral:'7015',color:0x51565c,css:'#51565c',metal:0,rough:.42,cc:.25},
+ {id:'black',n:'أسود صافي',ral:'9005',color:0x0a0a0d,css:'#0a0a0d',metal:0,rough:.25,cc:.6},
+ {id:'purewhite',n:'أبيض ناصع',ral:'9016',color:0xf7fbf5,css:'#f7fbf5',metal:0,rough:.25,cc:.6},
+ {id:'offwhite',n:'أوف وايت',ral:'9001',color:0xefebdc,css:'#efebdc',metal:0,rough:.42,cc:.25},
+ {id:'lightblue',n:'أزرق فاتح',ral:'5024',color:0x6a93b0,css:'#6a93b0',metal:0,rough:.42,cc:.25},
+ {id:'turquoise',n:'أزرق فيروزي',ral:'5018',color:0x21888f,css:'#21888f',metal:0,rough:.42,cc:.25},
+ {id:'aqua',n:'أخضر مائي',ral:'6027',color:0x81c0bb,css:'#81c0bb',metal:0,rough:.42,cc:.25},
+ {id:'softgreen',n:'أخضر ناعم',ral:'6019',color:0xb7d9b1,css:'#b7d9b1',metal:0,rough:.42,cc:.25},
+ {id:'greygreen',n:'أخضر رمادي',ral:'7033',color:0x818979,css:'#818979',metal:0,rough:.42,cc:.25},
+ {id:'forest',n:'أخضر الغابة',ral:'6020',color:0x354733,css:'#354733',metal:0,rough:.42,cc:.25},
+ {id:'canary',n:'أصفر كناري',ral:'1016',color:0xf1dd38,css:'#f1dd38',metal:0,rough:.42,cc:.25},
+ {id:'sunny',n:'أصفر مشمس',ral:'1023',color:0xf7b500,css:'#f7b500',metal:0,rough:.42,cc:.25},
+ {id:'pink',n:'وردي باهت',ral:'3015',color:0xe1a6ad,css:'#e1a6ad',metal:0,rough:.42,cc:.25}
 ];
 var SHEENS=[{id:'matte',n:'مطفي (Matte)'},{id:'gloss',n:'لامع (Gloss)'}];
 var TOPS=[{id:'marble',n:'رخام أبيض',css:'linear-gradient(135deg,#f3f2ef,#d7d5d1,#f3f2ef)'},{id:'granite',n:'جرانيت أسود',css:'#1c1d20'},{id:'quartz',n:'كوارتز رمادي',css:'#9a9da2'},{id:'wood',n:'خشب بوتشر',css:'linear-gradient(90deg,#a87b4a,#c19661,#a87b4a)'}];
@@ -450,7 +451,7 @@ function normalize(){
 }
 function mkRadio(box,list,key,mode){
   list.forEach(function(it){
-    var b=document.createElement('button');b.type='button';b.dataset.id=it.id;b.setAttribute('role','radio');b.setAttribute('aria-label',it.n);b.title=it.n;
+    var b=document.createElement('button');b.type='button';b.dataset.id=it.id;b.setAttribute('role','radio');var nm=it.n+(it.ral?' (RAL '+it.ral+')':'');b.setAttribute('aria-label',nm);b.title=nm;
     if(mode==='sw'){b.className='swb';b.style.background=it.css||('#'+('000000'+it.color.toString(16)).slice(-6))}
     else if(mode==='chip'){b.className='chip';b.textContent=it.n}
     b.addEventListener('click',function(){S[key]=it.id;update()});
@@ -619,7 +620,7 @@ function glossShader(sh){
   sh.fragmentShader.replace('#include <tonemapping_fragment>','{vec3 gN=normalize(inverseTransformDirection(normal,viewMatrix));vec3 gI=normalize(gWP-cameraPosition);float gC=clamp(dot(-gI,gN),0.,1.);float gF=.11+.5*pow(1.-gC,4.);gl_FragColor.rgb=mix(gl_FragColor.rgb,gRefl(gWP+gN*.01,reflect(gI,gN)),gF);}\n#include <tonemapping_fragment>');
 }
 function isMetal(f){return f.metal>=.5}
-function finLabel(up){var q=finOf(up);return q.f.n+(isMetal(q.f)?'':(q.gloss?' لامع':' مطفي'))}
+function finLabel(up){var q=finOf(up);return q.f.n+(isMetal(q.f)?'':(q.gloss?' لامع':' مطفي'))+(q.f.ral?' (RAL '+q.f.ral+')':'')}
 function finText(){return (S.uppers&&S.finishU!=='same')?'سفلي '+finLabel(false)+' / علوي '+finLabel(true):finLabel(false)}
 /* تركيبات جاهزة: [الاسم، السفلي، العلوي، التوب] */
 var COMBOS=[['كلاسيك هادي','olive','offwhite','wood'],['مودرن','anthracite','purewhite','quartz'],['فخم','navy','white','marble'],['دافي','walnut','offwhite','granite'],['ناعم','pink','offwhite','wood'],['طبيعي','forest','oak','marble']];
