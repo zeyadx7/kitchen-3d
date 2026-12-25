@@ -110,6 +110,13 @@ input[type=range]{inline-size:100%;accent-color:var(--acc)}
 .plrow{display:grid;grid-template-columns:78px 1fr;gap:4px 8px;align-items:center;margin-block:8px;font-size:.84rem}
 .plrow select{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:5px 8px}
 .plrow input[type=range]{grid-column:1/-1}
+.combos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.combo{border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:5px;cursor:pointer;font-size:.76rem;font-weight:600;line-height:1.4}
+.combo[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}
+.combo i{display:block;block-size:16px}
+.combo i:first-child{border-start-start-radius:7px;border-start-end-radius:7px}
+.combo i:nth-child(2){block-size:6px}
+.combo i:nth-child(3){block-size:20px;border-end-start-radius:7px;border-end-end-radius:7px;margin-block-end:4px}
 #win-wall,#fan-wall{background:#000;color:#fff;border:1px solid var(--line);border-radius:8px;padding-block:6px;padding-inline:10px}
 #win-wall option,#fan-wall option{background:#000;color:#fff}
 .selbar{position:absolute;inset-inline:12px;margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 24px);inset-block-start:52px;display:flex;align-items:center;gap:8px;background:#ff7a2f;color:#1a0c02;border-radius:999px;padding:3px 6px 3px 6px;padding-inline:12px 4px;font-weight:700;font-size:.74rem;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
@@ -179,6 +186,7 @@ body.home:not(.locked) #home{display:block}
 <div class="rng"><label for="depth">العمق</label><input type="range" id="depth" min="2.4" max="5.5" step="0.1"><output id="depth-o" class="cn"></output></div>
 <div class="rng"><label for="height">طول الحيطة</label><input type="range" id="height" min="2.5" max="3.5" step="0.05"><output id="height-o" class="cn"></output></div>
 </div>
+<div class="sec"><h3>تركيبات جاهزة <small>ابدأ بواحدة وعدّل براحتك</small></h3><div class="combos" id="combos" role="group" aria-label="تركيبات ألوان جاهزة"></div></div>
 <div class="sec"><h3>لون الدواليب <small>ألوميتال</small></h3><div class="sw" id="finishes" role="radiogroup" aria-label="لون الدواليب"></div><div class="cap" id="finish-name"></div>
 <div class="chips" id="sheens" role="radiogroup" aria-label="لمعة الدواليب" style="margin-block-start:8px"></div>
 <div id="two-box" style="margin-block-start:10px"><label class="tg"><span>لون مختلف للدواليب العلوية</span><input type="checkbox" id="chk-two"></label>
@@ -613,7 +621,16 @@ function glossShader(sh){
 function isMetal(f){return f.metal>=.5}
 function finLabel(up){var q=finOf(up);return q.f.n+(isMetal(q.f)?'':(q.gloss?' لامع':' مطفي'))}
 function finText(){return (S.uppers&&S.finishU!=='same')?'سفلي '+finLabel(false)+' / علوي '+finLabel(true):finLabel(false)}
+/* تركيبات جاهزة: [الاسم، السفلي، العلوي، التوب] */
+var COMBOS=[['كلاسيك هادي','olive','offwhite','wood'],['مودرن','anthracite','purewhite','quartz'],['فخم','navy','white','marble'],['دافي','walnut','offwhite','granite'],['ناعم','pink','offwhite','wood'],['طبيعي','forest','oak','marble']];
+COMBOS.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='combo';
+  [byId(FINISHES,c[2]),byId(TOPS,c[3]),byId(FINISHES,c[1])].forEach(function(x){var i=document.createElement('i');i.style.background=x.css;b.appendChild(i)});
+  b.appendChild(document.createTextNode(c[0]));b.title='سفلي '+byId(FINISHES,c[1]).n+' / علوي '+byId(FINISHES,c[2]).n+' / توب '+byId(TOPS,c[3]).n;
+  b.addEventListener('click',function(){S.finish=c[1];S.finishU=c[2];S.top=c[3];S.sheen=S.sheenU='matte';update()});
+  $('#combos').appendChild(b)});
 function syncTwoUI(){
+  [].forEach.call($('#combos').children,function(b,i){var c=COMBOS[i];b.setAttribute('aria-pressed',String(S.finish===c[1]&&S.finishU===c[2]&&S.top===c[3]))});
   var two=S.finishU!=='same',lo=byId(FINISHES,S.finish);
   $('#chk-two').checked=two;$('#two-box').hidden=!S.uppers;$('#two-rows').hidden=!two;
   $('#finish-name').textContent=(two&&S.uppers?'السفلي: ':'')+finLabel(false);$('#sheens').hidden=isMetal(lo);markGroup('#sheens',S.sheen);
