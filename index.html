@@ -202,6 +202,8 @@ body.home:not(.locked) #home{display:block}
 <div class="plrow"><b>الثلاجة</b><select id="pl-fridge-run" aria-label="حيطة الثلاجة"></select><input type="range" id="pl-fridge-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الثلاجة على الحيطة"></div>
 <div class="plrow"><b>الحوض</b><select id="pl-sink-run" aria-label="حيطة الحوض"></select><input type="range" id="pl-sink-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الحوض على الحيطة"></div>
 <div class="plrow"><b>الهوب (الشعلات)</b><select id="pl-hob-run" aria-label="حيطة الهوب"></select><input type="range" id="pl-hob-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الهوب على الحيطة"></div>
+<div class="plrow" id="hood-row"><b>الشفاط</b><select id="pl-hood-run" aria-label="حيطة الشفاط"></select><input type="range" id="pl-hood-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الشفاط على الحيطة"></div>
+<div class="rw" id="hood-wrow"><label for="hood-w">مقاس الشفاط</label><input type="range" id="hood-w" min="50" max="120" step="5" dir="ltr"><output id="hood-w-o" class="cn"></output></div>
 <div class="plrow"><b>الفرن</b><select id="pl-oven-run" aria-label="حيطة الفرن"></select><input type="range" id="pl-oven-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الفرن على الحيطة"></div>
 <div class="plrow"><b>الغسالة</b><select id="pl-washer-run" aria-label="حيطة الغسالة"></select><input type="range" id="pl-washer-t" min="0" max="1" step="0.01" dir="ltr" aria-label="مكان الغسالة على الحيطة"></div>
 <button type="button" class="chip" id="pl-reset" style="margin-block-start:6px">رجّع الترتيب الافتراضي</button>
@@ -217,6 +219,8 @@ body.home:not(.locked) #home{display:block}
 <label class="tg"><span>وحدات علوية (علوي)</span><input type="checkbox" id="chk-uppers"></label>
 <label class="tg"><span>ثلاجة</span><input type="checkbox" id="chk-fridge"></label>
 <label class="tg"><span>غسالة</span><input type="checkbox" id="chk-washer"></label>
+<label class="tg"><span>هوب (شعلات)</span><input type="checkbox" id="chk-hob"></label>
+<label class="tg"><span>شفاط</span><input type="checkbox" id="chk-hood"></label>
 <label class="tg"><span>جزيرة في النص<small id="island-hint"></small></span><input type="checkbox" id="chk-island"></label>
 <label class="tg"><span>إضاءة ليلية</span><input type="checkbox" id="chk-night"></label>
 </div>
@@ -357,7 +361,8 @@ var CONFIG={
     topM:{marble:4200,granite:3000,quartz:3400,wood:2400},   // المتر الطولي للتوب
     handleM:{profile:350,bar:250,black:280,knob:150},        // إضافة المقابض لكل متر سفلي
     sink:4000,                       // حوض + خلاط
-    hood:5500                        // شفاط + فتحة الهوب
+    hood:5000,                       // الشفاط
+    hob:500                          // فتحة الهوب
   }
 };
 $('#brand-name').textContent=CONFIG.brand;
@@ -390,7 +395,7 @@ var WALLS=[{id:'warm',n:'أوف وايت',c:0xeeeae3},{id:'grey',n:'رمادي �
 function ids(a){return a.map(function(x){return x.id})}
 function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return a[0]}
 
-var S={layout:'L',width:3.8,depth:3.6,height:2.7,finish:'anthracite',top:'quartz',handle:'profile',floor:'light',wall:'warm',uppers:true,fridge:true,island:false,night:false,placeAuto:true,place:{},cab:{},cw:{},open:{},washer:false,win:{wall:'auto',sill:1.0,w:1.5,pos:null}};
+var S={layout:'L',width:3.8,depth:3.6,height:2.7,finish:'anthracite',top:'quartz',handle:'profile',floor:'light',wall:'warm',uppers:true,fridge:true,island:false,night:false,placeAuto:true,place:{},cab:{},cw:{},open:{},washer:false,hob:true,hood:{on:true,run:'auto',t:.5,w:null},win:{wall:'auto',sill:1.0,w:1.5,pos:null}};
 var LAST={total:0};
 
 /* ============ الحالة والواجهة ============ */
@@ -442,7 +447,7 @@ function syncUI(){
   syncWinUI();markGroup('#layouts',S.layout);markGroup('#finishes',S.finish);markGroup('#tops',S.top);markGroup('#handles',S.handle);markGroup('#floors',S.floor);markGroup('#walls',S.wall);
   $('#width').value=S.width;$('#depth').value=S.depth;$('#height').value=S.height;$('#height-o').textContent=S.height.toFixed(2)+' م';
   $('#width-o').textContent=S.width.toFixed(1)+' م';$('#depth-o').textContent=S.depth.toFixed(1)+' م';
-  $('#chk-uppers').checked=S.uppers;$('#chk-fridge').checked=S.fridge;$('#chk-washer').checked=S.washer;$('#chk-island').checked=S.island;$('#chk-night').checked=S.night;
+  $('#chk-uppers').checked=S.uppers;$('#chk-fridge').checked=S.fridge;$('#chk-washer').checked=S.washer;$('#chk-hob').checked=S.hob;$('#chk-hood').checked=S.hood.on;$('#chk-island').checked=S.island;$('#chk-night').checked=S.night;
   var ii=islandInfo();$('#chk-island').disabled=!ii.ok;
   $('#island-hint').textContent=ii.ok?'':'محتاجة عمق غرفة 3.4 م أو أكتر ومساحة كفاية';
   $('#finish-name').textContent=byId(FINISHES,S.finish).n;$('#top-name').textContent=byId(TOPS,S.top).n;
@@ -454,7 +459,7 @@ function update(){normalize();syncUI();if(!pending){pending=true;requestAnimatio
 $('#width').addEventListener('input',function(e){S.width=+e.target.value;update()});
 $('#depth').addEventListener('input',function(e){S.depth=+e.target.value;update()});
 $('#height').addEventListener('input',function(e){S.height=+e.target.value;update()});
-[['uppers','#chk-uppers'],['fridge','#chk-fridge'],['washer','#chk-washer'],['island','#chk-island'],['night','#chk-night']].forEach(function(p){
+[['uppers','#chk-uppers'],['fridge','#chk-fridge'],['washer','#chk-washer'],['hob','#chk-hob'],['island','#chk-island'],['night','#chk-night']].forEach(function(p){
   $(p[1]).addEventListener('change',function(e){S[p[0]]=e.target.checked;update()});
 });
 document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
@@ -715,6 +720,7 @@ function buildRun(o){
   function away(i){return (i+1<n)?i+1:(i-1>=0?i-1:-1)}
   if(hi>=0&&hi===si)hi=away(si);
   if(oi>=0&&oi===si)oi=away(si);
+  var hoodCell=hi;if(!o.hob)hi=-1;
   var wi=o.washerT!=null?Math.max(0,Math.min(n-1,Math.round(o.washerT*(n-1)))):-1;
   if(wi>=0&&(wi===si||wi===hi||wi===oi)){var bw=-1,bd=99;for(var t2=0;t2<n;t2++)if(t2!==si&&t2!==hi&&t2!==oi&&Math.abs(t2-wi)<bd){bd=Math.abs(t2-wi);bw=t2}wi=bw}
   var win=o.win||null;
@@ -744,6 +750,21 @@ function buildRun(o){
       if(winHit(sx0,sx1)){var wa=Math.max(sx0,win.a),wb=Math.min(sx1,win.b);
         tile(sx0,wa,yb0,yb1);tile(wb,sx1,yb0,yb1);tile(wa,wb,yb0,Math.min(yb1,win.sill-.01))}
       else tile(sx0,sx1,yb0,yb1)}
+  }
+  /* hood: its own position and width; upper cabinets shrink around it */
+  var HD=null;
+  if(o.hood){
+    var total=x,fc=null,hc=null;cells.forEach(function(c){if(c.k==='f')fc=c;else if(c.i===hoodCell)hc=c});
+    var hw=Math.min(o.hood.w||(hc&&o.hood.auto?Math.min(.9,hc.w):HOODW),total);
+    var hx=(o.hood.auto&&hc)?hc.x+hc.w/2:hw/2+o.hood.t*(total-hw);
+    hx=clampN(hx,hw/2,total-hw/2);
+    if(fc&&hx+hw/2>fc.x&&hx-hw/2<fc.x+fc.w){var lf=fc.x-hw/2,rt=fc.x+fc.w+hw/2,lok=lf>=hw/2-.001,rok=rt<=total-hw/2+.001;
+      if(lok&&(!rok||hx<fc.x+fc.w/2))hx=lf;else if(rok)hx=rt}
+    HD={x:hx,w:hw,a:hx-hw/2,b:hx+hw/2};
+    var hg=o.hob?gH:g;
+    RB(hg,hw,.05,.5,.008,MSTEEL(),hx,1.525,.25);B(hg,hw-.06,.004,.44,MBLK(),hx,1.499,.25,false);
+    RB(hg,Math.min(.28,hw),S.height-1.55,.25,.006,MSTEEL(),hx,(1.55+S.height)/2,.125);
+    LABELS.push({run:o.key,x:hx,y:1.55,ay:1.52,z:.5,t:'شفاط '+Math.round(hw*100)});
   }
   /* tops: merge neighbouring standard cells, others on their own */
   var cur=null;
@@ -808,20 +829,20 @@ function buildRun(o){
       var lv=RB(gS,.012,.012,.07,.005,MCHROME(),cx+.03,TYc+.15,.08);lv.rotation.x=.4;
     }
     /* ---- upper cabinet / hood ---- */
-    if(isH){
-      var hw=Math.min(.9,mw);RB(gH,hw,.05,.5,.008,MSTEEL(),cx,1.525,.25);B(gH,hw-.06,.004,.44,MBLK(),cx,1.499,.25,false);
-      RB(gH,.28,S.height-1.55,.25,.006,MSTEEL(),cx,(1.55+S.height)/2,.125);
-    }else if(o.uppers&&TYc<1.2&&!winHit(c.x,c.x+c.w)){
+    var ux0=c.x,ux1=c.x+c.w;
+    if(HD&&HD.b>ux0+.01&&HD.a<ux1-.01){var lw=HD.a-ux0,rw=ux1-HD.b;if(lw>=rw)ux1=ux0+lw;else ux0=ux1-rw}
+    if(o.uppers&&TYc<1.2&&ux1-ux0>=.25&&!winHit(ux0,ux1)){
+      var um=ux1-ux0,uw=um-.004,ucx=(ux0+ux1)/2;
       CTX={run:o.key,ci:ci,part:'u',name:''};
       var uKey=o.key+':'+ci+':u',uc=S.cab[uKey]||{},uh=typeof uc.h==='number'?clampN(uc.h,.3,1):.7,ud=typeof uc.d==='number'?clampN(uc.d,.2,.45):.33,y0=1.45,y1=y0+uh;
-      var gl=n>3&&ci%4===2,udoor=uc.door||(gl?'glass':(mw>=.75?'double':'single')),uhin=uc.hinge||(ci%2?'R':'L');
-      var ug=newCell(g,uKey,cx,(y0+y1)/2,ud/2,mw,uh,ud);
-      CELLS[uKey]={key:uKey,col:o.key+':'+ci,part:'u',run:o.key,ci:ci,w:mw,h:uh,d:ud,door:udoor,hinge:uhin,lock:false};LABELS.push({run:o.key,x:cx,y:1.45,ay:1.45+uh/2,z:ud+.02,t:Math.round(mw*100)+'×'+Math.round(uh*100)});
-      carcass(ug,cx,y0,uh,mw-.003,ud,uh>.5?(udoor==='glass'?1:1):0,true);
-      RB(ug,mw,.018,ud+.02,.003,fin,cx,y1+.009,(ud+.02)/2);
-      mkDoors(ug,uKey,udoor,uhin,cx,w,y0+.004,y1-.004,ud+.01,ud+.02,true,fin);
-      AO(g,mw,.17,cx,1.45-.085,.0135,0,.5);
-      B(g,mw-.04,.008,.015,MLED(),cx,1.448,ud-.03,false);
+      var gl=n>3&&ci%4===2,udoor=uc.door||(gl?'glass':(um>=.75?'double':'single')),uhin=uc.hinge||(ci%2?'R':'L');
+      var ug=newCell(g,uKey,ucx,(y0+y1)/2,ud/2,um,uh,ud);
+      CELLS[uKey]={key:uKey,col:o.key+':'+ci,part:'u',run:o.key,ci:ci,w:um,h:uh,d:ud,door:udoor,hinge:uhin,lock:false};LABELS.push({run:o.key,x:ucx,y:1.45,ay:1.45+uh/2,z:ud+.02,t:Math.round(um*100)+'×'+Math.round(uh*100)});
+      carcass(ug,ucx,y0,uh,um-.003,ud,uh>.5?(udoor==='glass'?1:1):0,true);
+      RB(ug,um,.018,ud+.02,.003,fin,ucx,y1+.009,(ud+.02)/2);
+      mkDoors(ug,uKey,udoor,uhin,ucx,uw,y0+.004,y1-.004,ud+.01,ud+.02,true,fin);
+      AO(g,um,.17,ucx,1.45-.085,.0135,0,.5);
+      B(g,um-.04,.008,.015,MLED(),ucx,1.448,ud-.03,false);
     }
   });
   if(o.props){
@@ -933,7 +954,7 @@ function rebuild(){
   var m={base:0,upper:0,top:0};
   var Lside=D-(hasB?.6:0),PL=resolvePlace();RUNS=[];
   function winFor(key){var w=WIN[key];if(!w)return null;var off=(key==='right'&&hasB)?.6:0;return {a:w.a-off,b:w.b-off,sill:w.sill}}
-  function ropts(key,L,ex){var f=(S.fridge&&PL.fridge.run===key)?PL.fridge.t:null;var o={key:key,L:L,uppers:S.uppers,fridgeT:f,sinkT:PL.sink.run===key?PL.sink.t:null,hobT:PL.hob.run===key?PL.hob.t:null,ovenT:PL.oven.run===key?PL.oven.t:null,washerT:(S.washer&&PL.washer.run===key)?PL.washer.t:null,win:winFor(key)};for(var k in ex)o[k]=ex[k];return o}
+  function ropts(key,L,ex){var f=(S.fridge&&PL.fridge.run===key)?PL.fridge.t:null;var o={key:key,L:L,uppers:S.uppers,fridgeT:f,sinkT:PL.sink.run===key?PL.sink.t:null,hobT:PL.hob.run===key?PL.hob.t:null,hob:S.hob,hood:(S.hood.on&&hoodRun(runsAvail(),PL)===key)?{auto:S.hood.run==='auto'||!runsAvail()[S.hood.run],t:S.hood.t,w:S.hood.w}:null,ovenT:PL.oven.run===key?PL.oven.t:null,washerT:(S.washer&&PL.washer.run===key)?PL.washer.t:null,win:winFor(key)};for(var k in ex)o[k]=ex[k];return o}
   if(hasB){var back=buildRun(ropts('back',W,{props:(hasL||hasR)?['kettle','plant']:['kettle','plant','bowl','boards']}));
   root.add(back.g);RUNS.push({key:'back',L:W,group:back.g});m.base+=back.U;m.top+=back.U;if(S.uppers)m.upper+=back.U}
   if(hasL){
@@ -968,7 +989,8 @@ function rebuild(){
    ['سطح الشغل — '+byId(TOPS,S.top).n,m.top*P.topM[S.top]],
    ['المقابض',m.base*P.handleM[S.handle]],
    ['حوض + خلاط',P.sink],
-   ['هوب + فتحة شفاط',P.hood]
+   ['فتحة هوب',S.hob?P.hob:0],
+   ['شفاط',S.hood.on?P.hood:0]
   ].filter(function(r){return r[1]>0});
   var tot=rows.reduce(function(a,r){return a+r[1]},0);
   LAST={total:tot,rows:rows,metrics:m};if(CSEL&&!CELLS[CSEL])CSEL=null;drawSel();syncPlaceUI();syncCabUI();syncWinUI();afterBuild();
@@ -1001,8 +1023,9 @@ function syncPlaceUI(){
     var keys=Object.keys(av).filter(function(x){return av[x]}),sig=keys.join();
     if(sel.dataset.sig!==sig){sel.innerHTML='';keys.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=RUN_NAMES[x];sel.appendChild(o)});sel.dataset.sig=sig}
     sel.value=P[k].run;rg.value=P[k].t;
-    var off=(k==='fridge'&&!S.fridge)||(k==='washer'&&!S.washer);sel.disabled=off;rg.disabled=off;
+    var off=(k==='fridge'&&!S.fridge)||(k==='washer'&&!S.washer)||(k==='hob'&&!S.hob);sel.disabled=off;rg.disabled=off;
   });
+  syncHoodUI(av,P);
   var bar=$('#selbar'),bk=SEL||CSEL||'';
   if(bk!==BARKEY){BARKEY=bk;clearTimeout(BARTIMER);bar.hidden=!bk;if(bk)BARTIMER=setTimeout(function(){bar.hidden=true},5000)}
   if(SEL)$('#seltxt').textContent='اسحب '+APPL_NAMES[SEL]+' لمكانها';
@@ -1012,6 +1035,21 @@ APPLS.forEach(function(k){
   $('#pl-'+k+'-run').addEventListener('change',function(e){commitPlace(k,e.target.value,resolvePlace()[k].t)});
   $('#pl-'+k+'-t').addEventListener('input',function(e){commitPlace(k,resolvePlace()[k].run,+e.target.value)});
 });
+/* --- hood --- */
+var HOODW=.6;
+function hoodRun(av,P){var r=S.hood.run;return r==='auto'?P.hob.run:(av[r]?r:P.hob.run)}
+function syncHoodUI(av,P){
+  var sel=$('#pl-hood-run'),keys=['auto'].concat(Object.keys(av).filter(function(x){return av[x]})),sig=keys.join();
+  if(sel.dataset.sig!==sig){sel.innerHTML='';keys.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x==='auto'?'فوق الهوب (تلقائي)':RUN_NAMES[x];sel.appendChild(o)});sel.dataset.sig=sig}
+  sel.value=(S.hood.run!=='auto'&&!av[S.hood.run])?'auto':S.hood.run;
+  $('#pl-hood-t').value=sel.value==='auto'?P.hob.t:S.hood.t;
+  var w=Math.round((S.hood.w||HOODW)*100);$('#hood-w').value=w;$('#hood-w-o').textContent=w+' سم';
+  $('#hood-row').hidden=$('#hood-wrow').hidden=!S.hood.on;
+}
+$('#chk-hood').addEventListener('change',function(e){S.hood.on=e.target.checked;update()});
+$('#pl-hood-run').addEventListener('change',function(e){var v=e.target.value;if(v!=='auto'&&S.hood.run==='auto')S.hood.t=resolvePlace().hob.t;S.hood.run=v;update()});
+$('#pl-hood-t').addEventListener('input',function(e){S.hood.run=hoodRun(runsAvail(),resolvePlace());S.hood.t=+e.target.value;update()});
+$('#hood-w').addEventListener('input',function(e){S.hood.w=+e.target.value/100;update()});
 function winDefaults(){var w=S.win;return {wall:w.wall,sill:w.sill}}
 function syncWinUI(){
   var w=S.win,sw=$('#win-wall');sw.value=w.wall;$('#win-rows').hidden=w.wall==='none';
@@ -1197,7 +1235,7 @@ function cutHTML(){
       g[k].forEach(function(r){h+='<tr><td>'+esc2(r.n)+'</td><td>'+esc2(r.m)+'</td><td class="cn"><bdi dir="ltr">'+r.l+' × '+r.w+'</bdi></td><td class="cn">'+r.q+'</td></tr>'});h+='</tbody></table>'});
   }
   h+='<h3>إكسسوارات (تقديري)</h3><table><tbody><tr><td>مفصلات</td><td class="cn">'+ACC.hinge+'</td></tr><tr><td>أيادي / مقابض</td><td class="cn">'+ACC.handle+'</td></tr><tr><td>سكك أدراج (طقم)</td><td class="cn">'+ACC.slide+'</td></tr><tr><td>مسامير رفوف</td><td class="cn">'+ACC.pin+'</td></tr></tbody></table>';
-  var ap=['الأجهزة (مش من تصنيع الورشة): '];var al=[];if(S.fridge)al.push('ثلاجة 72×188');al.push('فرن','هوب');al.push('حوض');if(S.washer)al.push('غسالة');
+  var ap=['الأجهزة (مش من تصنيع الورشة): '];var al=[];if(S.fridge)al.push('ثلاجة 72×188');al.push('فرن');if(S.hob)al.push('هوب');if(S.hood.on)al.push('شفاط '+Math.round((S.hood.w||HOODW)*100)+' سم');al.push('حوض');if(S.washer)al.push('غسالة');
   h+='<p class="note">'+ap[0]+al.join('، ')+'</p><p class="note">المقاسات مقروءة من الموديل (سمك الجسم 18مم، الضهر 12مم، الواجهة 20مم) — القطع تقريبية وراجعها قبل القص. أطوال/عرض مقاسات الأدراج والرفوف بدون الدهانات أو الحواف.</p>';
   return h;
 }
@@ -1292,7 +1330,7 @@ window.__kitchen={pick:function(x,y){setNdc({clientX:x,clientY:y});return pickHi
 
 /* ===== مشاريع العملاء + وضع العميل ===== */
 var MODE='admin',PNAME='',CKEY='',CLIENT0=null,PKEY='kitchen_projects_v1',AKEY='kitchen_active_v1',ACTIVE=null,saveT=0;
-var SAVE_KEYS=['layout','width','depth','height','finish','top','handle','floor','wall','uppers','fridge','island','night','placeAuto','place','cab','cw','washer','win'];
+var SAVE_KEYS=['layout','width','depth','height','finish','top','handle','floor','wall','uppers','fridge','island','night','placeAuto','place','cab','cw','washer','win','hob','hood'];
 var DEF=snap();
 function snap(){var o={};SAVE_KEYS.forEach(function(k){o[k]=JSON.parse(JSON.stringify(S[k]))});return o}
 function b64e(str){var b=new TextEncoder().encode(str),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -1303,9 +1341,10 @@ function clean(inp){
   var o={};inp=inp&&typeof inp==='object'?inp:{};
   [['layout',LAYOUTS],['finish',FINISHES],['top',TOPS],['handle',HANDLES],['floor',FLOORS],['wall',WALLS]].forEach(function(p){if(ids(p[1]).indexOf(inp[p[0]])>=0)o[p[0]]=inp[p[0]]});
   var w=num(inp.width,2.4,6.5),d=num(inp.depth,2.4,5.5);var ht=num(inp.height,2.5,3.5);if(ht!=null)o.height=Math.round(ht*100)/100;if(w!=null)o.width=Math.round(w*10)/10;if(d!=null)o.depth=Math.round(d*10)/10;
-  ['uppers','fridge','island','night','placeAuto','washer'].forEach(function(k){if(typeof inp[k]==='boolean')o[k]=inp[k]});
+  ['uppers','fridge','island','night','placeAuto','washer','hob'].forEach(function(k){if(typeof inp[k]==='boolean')o[k]=inp[k]});
   if(inp.win&&typeof inp.win==='object'){var wi=inp.win,wo={wall:['auto','back','left','right','none'].indexOf(wi.wall)>=0?wi.wall:'auto',sill:num(wi.sill,.4,1.4),w:num(wi.w,.5,2.4),pos:wi.pos==null?null:num(wi.pos,0,1)};if(wo.sill==null)wo.sill=1.0;if(wo.w==null)wo.w=1.5;o.win=wo}
   if(inp.place&&typeof inp.place==='object'){o.place={};APPLS.forEach(function(k){var p=inp.place[k];if(p&&['back','left','right'].indexOf(p.run)>=0&&num(p.t,0,1)!=null)o.place[k]={run:p.run,t:num(p.t,0,1)}})}
+  if(inp.hood&&typeof inp.hood==='object'){var hd=inp.hood;o.hood={on:hd.on!==false,run:['auto','back','left','right'].indexOf(hd.run)>=0?hd.run:'auto',t:num(hd.t,0,1),w:hd.w==null?null:num(hd.w,.5,1.2)};if(o.hood.t==null)o.hood.t=.5}
   o.cab={};if(inp.cab&&typeof inp.cab==='object')Object.keys(inp.cab).forEach(function(k){
     if(!/^(back|left|right):\d{1,2}:[bu]$/.test(k))return;var c=inp.cab[k]||{},r={};
     if(num(c.h,.3,2.1)!=null)r.h=num(c.h,.3,2.1);if(num(c.d,.2,.7)!=null)r.d=num(c.d,.2,.7);
@@ -1378,7 +1417,7 @@ function renderHome(){
 /* ===== الحسابات والاشتراكات (Firebase) ===== */
 var auth=null,db=null,USER=null,SHOP=null,SIGNUP=false,PENDING=null,ISADMIN=false,LOGO='',DAY=864e5;
 var DEFPRICES=copy(CONFIG.prices),DEFBRAND=CONFIG.brand;
-var PRICEF=[['baseM','متر السفلي'],['upperM','متر العلوي'],['sink','حوض + خلاط'],['hood','شفاط + فتحة هوب'],['topM.marble','توب رخام (متر)'],['topM.granite','توب جرانيت (متر)'],['topM.quartz','توب كوارتز (متر)'],['topM.wood','توب خشب (متر)'],['handleM.profile','مقبض بروفيل (متر)'],['handleM.bar','مقبض بار (متر)'],['handleM.black','مقبض أسود (متر)'],['handleM.knob','مقبض زرار (متر)']];
+var PRICEF=[['baseM','متر السفلي'],['upperM','متر العلوي'],['sink','حوض + خلاط'],['hood','شفاط'],['hob','فتحة هوب'],['topM.marble','توب رخام (متر)'],['topM.granite','توب جرانيت (متر)'],['topM.quartz','توب كوارتز (متر)'],['topM.wood','توب خشب (متر)'],['handleM.profile','مقبض بروفيل (متر)'],['handleM.bar','مقبض بار (متر)'],['handleM.black','مقبض أسود (متر)'],['handleM.knob','مقبض زرار (متر)']];
 function pget(o,k){return k.split('.').reduce(function(a,b){return a==null?a:a[b]},o)}
 function pset(o,k,v){var a=k.split('.');if(a[1])o[a[0]][a[1]]=v;else o[k]=v}
 function cleanPrices(inp){var out=copy(DEFPRICES);PRICEF.forEach(function(f){var v=pget(inp,f[0]);if(typeof v==='number'&&isFinite(v)&&v>=0&&v<=1e6)pset(out,f[0],v)});return out}
